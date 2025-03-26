@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+
+class UserController extends Controller
+{
+    // Menampilkan daftar user
+    public function index()
+    {
+        $users = User::paginate(10); // Menampilkan 10 data per halaman
+        return view('layouts.admin.data-user', compact('users'));
+    }
+
+    // Menampilkan form tambah user
+    public function create()
+    {
+        return view('layouts.admin.add-user');
+    }
+
+    // Menyimpan user baru
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:4',
+            'role' => 'required|in:admin,user',
+        ]);
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => $request->role,
+        ]);
+
+        return redirect()->route('users.index')->with('add_success', 'User berhasil ditambahkan!');
+    }
+
+    // Menampilkan form edit user
+    public function edit($id)
+    {
+        $user = User::findOrFail($id);
+        return view('layouts.admin.edit-user', compact('user'));
+    }
+
+    // Menyimpan perubahan user
+    public function update(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => "required|email|unique:users,email,$id",
+            'role' => 'required|in:admin,user',
+        ]);
+
+        $user->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'role' => $request->role,
+        ]);
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+            $user->save();
+        }
+
+        return redirect()->route('users.index')->with('edit_success', 'User berhasil diperbarui!');
+    }
+
+    // Menghapus user
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('users.index')->with('delete_success', 'User berhasil dihapus!');
+    }
+}
