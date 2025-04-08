@@ -11,7 +11,7 @@ class UserController extends Controller
     // Menampilkan daftar user
     public function index()
     {
-        $users = User::paginate(10); // Menampilkan 10 data per halaman
+        $users = User::paginate(10);
         return view('layouts.admin.data-user', compact('users'));
     }
 
@@ -24,21 +24,23 @@ class UserController extends Controller
     // Menyimpan user baru
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
-            'password' => 'required|min:4',
+            'password' => 'required|string|min:8',
             'role' => 'required|in:admin,user',
         ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => $request->role,
-        ]);
+        $user = new User();
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->password = bcrypt($validated['password']);
+        $user->role = $validated['role'];
+        $user->save();
 
-        return redirect()->route('users.index')->with('add_success', 'User berhasil ditambahkan!');
+        return response()->json([
+            'message' => 'User berhasil ditambahkan!'
+        ]);
     }
 
     // Menampilkan form edit user
@@ -53,25 +55,24 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => "required|email|unique:users,email,$id",
+            'email' => 'required|email|max:255',
+            'password' => 'nullable|string|min:8',
             'role' => 'required|in:admin,user',
         ]);
 
-        $user->update([
-            'name' => $request->name,
-            'email' => $request->email,
-            'role' => $request->role,
-        ]);
-
-        if ($request->filled('password')) {
-            $user->password = Hash::make($request->password);
-            $user->save();
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        if (!empty($validated['password'])) {
+            $user->password = bcrypt($validated['password']);
         }
+        $user->role = $validated['role'];
+        $user->save();
 
-        return redirect()->route('users.index')->with('edit_success', 'User berhasil diperbarui!');
+        return response()->json(['message' => 'User updated successfully']);
     }
+
 
     // Menghapus user
     public function destroy($id)
@@ -79,6 +80,6 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $user->delete();
 
-        return redirect()->route('users.index')->with('delete_success', 'User berhasil dihapus!');
+        return response()->json(['message' => 'User deleted successfully']);
     }
 }
