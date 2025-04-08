@@ -5,11 +5,11 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('auth.login');
+    return view('auth.user.login');
 });
 
-Route::get('/register', function () {
-    return view('auth.register');
+Route::get('/login-admin', function () {
+    return view('auth.admin.login');
 });
 
 Route::get('/admin', function () {
@@ -29,8 +29,6 @@ Route::post('/register', [AuthController::class, 'submitRegistration'])->name('r
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
-
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
