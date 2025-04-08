@@ -5,11 +5,11 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('auth.login');
+    return view('auth.user.login');
 });
 
-Route::get('/register', function () {
-    return view('auth.register');
+Route::get('/login-admin', function () {
+    return view('auth.admin.login');
 });
 
 Route::get('/admin', function () {

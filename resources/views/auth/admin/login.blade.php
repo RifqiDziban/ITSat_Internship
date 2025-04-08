@@ -12,7 +12,7 @@
     <div class="flex min-h-screen w-full flex-wrap items-stretch bg-white dark:bg-gray-800 max-md:pb-20 max-md:pt-32">
         <div class="grow md:flex md:w-1/2 md:flex-col md:items-center md:justify-center md:py-20">
             <div class="w-full px-4 text-center text-xs lg:w-1/2">
-                <h1 class="mb-8 text-3xl font-bold text-gray-800 dark:text-white">Hi, Interns!</h1>
+                <h1 class="mb-8 text-3xl font-bold text-gray-800 dark:text-white">Hi, Admin!</h1>
                 <p class="mb-6 text-gray-600 dark:text-gray-400">Please login to continue</p>
 
                 <form class="flex flex-col gap-6" action="{{ route('login.submit') }}" method="POST">
@@ -62,8 +62,6 @@
                     <button class="lqd-btn group inline-flex items-center justify-center gap-1.5 font-medium rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl lqd-btn-primary bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:bg-indigo-700 focus-visible:shadow-indigo-300/10 px-5 py-3" type="submit">
                         Login
                     </button>
-
-                    <p class="text-sm font-light text-gray-500 dark:text-gray-400">Belum punya akun? <a class="font-medium text-indigo-600 hover:underline dark:text-indigo-500" href="{{ url('/register') }}">Daftar</a></p>
                 </form>
             </div>
         </div>
