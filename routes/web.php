@@ -30,8 +30,6 @@ Route::post('/register', [AuthController::class, 'submitRegistration'])->name('r
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
 
-
-
 Route::middleware('auth')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
