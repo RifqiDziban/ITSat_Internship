@@ -58,7 +58,7 @@
                     @if (session('gagal'))
                         <p class="text-sm text-red-500">{{ session('gagal') }}</p>
                     @endif
-
+                    <input type="hidden" name="role" value="user">
                     <button class="lqd-btn group inline-flex items-center justify-center gap-1.5 font-medium rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl lqd-btn-primary bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:bg-indigo-700 focus-visible:shadow-indigo-300/10 px-5 py-3" type="submit">
                         Login
                     </button>
