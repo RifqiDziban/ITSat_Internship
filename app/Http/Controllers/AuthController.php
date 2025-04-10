@@ -8,42 +8,34 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    function showRegistration(){
-        return view('auth.register');
-    }
-
-    function submitRegistration(Request $request) {
-        $user = new User();
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = bcrypt($request->password);
-        $user->role = $request->role; // Menyimpan role (admin/user)
-        $user->save();
-
-        return redirect()->route('registration.submit')->with('success', 'Registrasi berhasil! Silakan login.');
-    }
 
     function showLogin() {
         return view('auth.login');
     }
 
     public function submitLogin(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
-        ]);
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+        'role' => 'required|in:admin,user', // Validasi role yang dikirim dari form
+    ]);
 
-        if (Auth::attempt($credentials)) {
-            $user = Auth::user();
+    if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
+        $user = Auth::user();
 
-            if ($user->role === 'admin') {
-                return redirect()->route('admin'); // Redirect ke admin layout
-            } else {
-                return redirect()->route('user'); // Redirect ke user layout
-            }
+        if ($user->role !== $credentials['role']) {
+            Auth::logout();
+            return back()->with('gagal', 'Anda tidak memiliki akses di halaman ini.');
         }
 
-        return back()->withErrors(['login' => 'Email atau password salah'])->withInput();
+        // Redirect sesuai role
+        return $user->role === 'admin'
+            ? redirect()->route('admin')
+            : redirect()->route('user');
     }
+
+    return back()->with('gagal', 'Email atau password salah')->withInput();
+}
+
 }
