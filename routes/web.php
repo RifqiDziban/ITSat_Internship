@@ -27,10 +27,8 @@ Route::get('/user', function () {
     return view('components.user-layout');
 })->middleware('auth')->name('user');
 
-
 Route::get('/register', [AuthController::class, 'showRegistration'])->name('registration.show');
 Route::post('/register', [AuthController::class, 'submitRegistration'])->name('registration.submit');
-
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
