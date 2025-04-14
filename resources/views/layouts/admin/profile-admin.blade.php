@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <form class="max-w-2xl mx-auto p-6 bg-white rounded-xl shadow-md space-y-8">
+    <form class="mx-auto p-6 bg-white rounded-xl shadow-md space-y-8">
         <div class="flex items-center gap-6">
             <div class="flex flex-col items-center">
                 <img src="https://via.placeholder.com/150" alt="Profile Photo" class="w-30 h-30 rounded-full object-cover border-2">

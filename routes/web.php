@@ -7,9 +7,20 @@ use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
-// Login dan register khusus
+
 Route::get('/', fn () => view('auth.user.login'));
 Route::get('/login-admin', fn () => view('auth.admin.login'));
+
+Route::get('/admin', fn () => view('components.admin-layout'))->middleware('auth')->name('admin');
+Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
+
+Route::get('/admin/profile', [AdminProfileController::class, 'update'])->middleware('auth')->name('profile-admin');
+Route::get('/user/profile', [UserProfileController::class, 'update'])->middleware('auth')->name('profile-user');
+
+Route::get('/user', fn () => view('components.user-layout'))->middleware('auth')->name('user');
+
+Route::get('/register', [AuthController::class, 'showRegistration'])->name('registration.show');
+Route::post('/register', [AuthController::class, 'submitRegistration'])->name('registration.submit');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
