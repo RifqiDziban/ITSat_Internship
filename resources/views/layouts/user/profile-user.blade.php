@@ -2,9 +2,7 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <form class="max-w-2xl mx-auto p-6 bg-white rounded-xl shadow-md space-y-8">
-        
-        <!-- Profile Photo and Buttons -->
+    <form class="mx-auto p-6 bg-white rounded-xl shadow-md space-y-8">
         <div class="flex items-center gap-6">
             <div class="flex flex-col items-center">
                 <img src="https://via.placeholder.com/150" alt="Profile Photo" class="w-30 h-30 rounded-full object-cover border-2">
@@ -15,8 +13,6 @@
                 </button>
             </div>
         </div>
-
-        <!-- Form Fields -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
                 <label class="block text-gray-900 mb-1">Nama Lengkap</label>
@@ -62,7 +58,6 @@
                 <input type="password" name="password" class="w-full border border-gray-300 rounded-md p-2 shadow-sm focus:ring focus:ring-indigo-200 focus:border-indigo-400" placeholder="Password" />
             </div>
         </div>
-
         <div class="flex justify-end">
             <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-lg hover:bg-blue-500 transition-all duration-300">
                 Update

@@ -34,7 +34,6 @@ class AuthController extends Controller
             }
 
             Auth::logoutOtherDevices($credentials['password']);
-
             RateLimiter::clear($this->throttleKey($request));
 
             return $user->role === 'admin'
@@ -43,7 +42,6 @@ class AuthController extends Controller
         }
 
         RateLimiter::hit($this->throttleKey($request));
-
         return back()->with('gagal', 'Email atau password salah')->withInput();
     }
 
@@ -64,17 +62,11 @@ class AuthController extends Controller
     }
 
     public function logout(Request $request)
-{
-    Auth::logout();
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-    // Invalidate the session
-    $request->session()->invalidate();
-
-    // Regenerate token agar session tidak bisa reused
-    $request->session()->regenerateToken();
-
-    return redirect('/login')->with('status', 'Berhasil logout');
-}
-
-
+        return redirect('/login')->with('status', 'Berhasil logout');
+    }
 }
