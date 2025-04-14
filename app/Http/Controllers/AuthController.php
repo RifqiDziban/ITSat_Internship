@@ -2,40 +2,79 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-
-    function showLogin() {
-        return view('auth.login');
+    public function showLogin()
+    {
+        return view('auth.user.login');
     }
 
     public function submitLogin(Request $request)
-{
-    $credentials = $request->validate([
-        'email' => 'required|email',
-        'password' => 'required',
-        'role' => 'required|in:admin,user', // Validasi role yang dikirim dari form
-    ]);
+    {
+        $this->ensureIsNotRateLimited($request);
 
-    if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
-        $user = Auth::user();
+        $credentials = $request->validate([
+            'email' => 'required|email:rfc,dns',
+            'password' => 'required|string|min:6|max:100',
+            'role' => 'required|in:admin,user',
+        ]);
 
-        if ($user->role !== $credentials['role']) {
-            Auth::logout();
-            return back()->with('gagal', 'Anda tidak memiliki akses di halaman ini.');
+        if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
+            $user = Auth::user();
+
+            if ($user->role !== $credentials['role']) {
+                Auth::logout();
+                RateLimiter::hit($this->throttleKey($request));
+                return back()->with('gagal', 'Anda tidak memiliki akses di halaman ini.');
+            }
+
+            Auth::logoutOtherDevices($credentials['password']);
+
+            RateLimiter::clear($this->throttleKey($request));
+
+            return $user->role === 'admin'
+                ? redirect()->route('admin')
+                : redirect()->route('user');
         }
 
-        // Redirect sesuai role
-        return $user->role === 'admin'
-            ? redirect()->route('admin')
-            : redirect()->route('user');
+        RateLimiter::hit($this->throttleKey($request));
+
+        return back()->with('gagal', 'Email atau password salah')->withInput();
     }
 
-    return back()->with('gagal', 'Email atau password salah')->withInput();
+    protected function ensureIsNotRateLimited(Request $request): void
+    {
+        if (RateLimiter::tooManyAttempts($this->throttleKey($request), 5)) {
+            throw ValidationException::withMessages([
+                'email' => __('Terlalu banyak percobaan login. Silakan coba lagi dalam :seconds detik.', [
+                    'seconds' => RateLimiter::availableIn($this->throttleKey($request))
+                ]),
+            ]);
+        }
+    }
+
+    protected function throttleKey(Request $request): string
+    {
+        return strtolower($request->input('email')) . '|' . $request->ip();
+    }
+
+    public function logout(Request $request)
+{
+    Auth::logout();
+
+    // Invalidate the session
+    $request->session()->invalidate();
+
+    // Regenerate token agar session tidak bisa reused
+    $request->session()->regenerateToken();
+
+    return redirect('/login')->with('status', 'Berhasil logout');
 }
+
 
 }
