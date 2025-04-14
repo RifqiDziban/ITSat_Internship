@@ -11,3 +11,4 @@ class UserProfileController extends Controller
         return view('layouts.user.profile-user');
     }
 }
+

@@ -5,27 +5,19 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
-Route::get('/', function () {
-    return view('auth.user.login');
-});
 
-Route::get('/login-admin', function () {
-    return view('auth.admin.login');
-});
+Route::get('/', fn () => view('auth.user.login'));
+Route::get('/login-admin', fn () => view('auth.admin.login'));
 
-Route::get('/admin', function () {
-    return view('components.admin-layout');
-})->middleware('auth')->name('admin');
-
+Route::get('/admin', fn () => view('components.admin-layout'))->middleware('auth')->name('admin');
 Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
 
 Route::get('/admin/profile', [AdminProfileController::class, 'update'])->middleware('auth')->name('profile-admin');
 Route::get('/user/profile', [UserProfileController::class, 'update'])->middleware('auth')->name('profile-user');
 
-Route::get('/user', function () {
-    return view('components.user-layout');
-})->middleware('auth')->name('user');
+Route::get('/user', fn () => view('components.user-layout'))->middleware('auth')->name('user');
 
 Route::get('/register', [AuthController::class, 'showRegistration'])->name('registration.show');
 Route::post('/register', [AuthController::class, 'submitRegistration'])->name('registration.submit');
@@ -33,7 +25,27 @@ Route::post('/register', [AuthController::class, 'submitRegistration'])->name('r
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
 
-Route::middleware('auth')->group(function () {
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+// Middleware hanya untuk user
+Route::middleware(['auth', 'userOnly'])->group(function () {
+    Route::get('/user', fn () => view('components.user-layout'))->name('user');
+
+    // Profile user
+    Route::get('/user/profile', [UserProfileController::class, 'update'])->name('profile-user');
+    Route::post('/user/profile', [UserProfileController::class, 'store'])->name('profile-user.store');
+});
+
+// Middleware hanya untuk admin
+Route::middleware(['auth', 'adminOnly'])->group(function () {
+    Route::get('/admin', fn () => view('components.admin-layout'))->name('admin');
+
+    // Profile admin
+    Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
+    Route::post('/admin/profile', [AdminProfileController::class, 'store'])->name('profile-admin.store');
+    Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
+
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
@@ -42,13 +54,3 @@ Route::middleware('auth')->group(function () {
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 });
 
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/profile/update', [UserProfileController::class, 'update'])->name('profile.update');
-    Route::post('/profile/store', [UserProfileController::class, 'store'])->name('profile.store');
-});
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/profile/update', [AdminProfileController::class, 'update'])->name('profile.update');
-    Route::post('/profile/store', [AdminProfileController::class, 'store'])->name('profile.store');
-});
