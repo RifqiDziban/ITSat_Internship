@@ -63,10 +63,15 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        // Pengecekan role dilakukan sebelum logout
+        $role = Auth::user()->role ?? 'user'; // Default 'user' jika Auth::user() null
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login')->with('status', 'Berhasil logout');
+        // Redirect berdasarkan role user
+        return redirect()->route($role === 'admin' ? 'login-admin' : 'login')
+                         ->with('status', 'Berhasil logout');
     }
 }
