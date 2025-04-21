@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DaftarPerencanaanKegiatanController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\UserLogKegiatanController;
@@ -51,8 +53,13 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
 Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin', fn() => view('components.admin-layout'))->name('admin');
 
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard-admin');
+
     Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
     Route::post('/admin/profile', [AdminProfileController::class, 'store'])->name('profile-admin.store');
+
+    Route::get('/admin/daftar-perencanaan', [DaftarPerencanaanKegiatanController::class, 'index'])->name('daftar-perencanaan');
+    Route::get('/admin/daftar-perencanaan/edit', [DaftarPerencanaanKegiatanController::class, 'editPerencanaan'])->name('edit-perencanaan');
 
     Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
 

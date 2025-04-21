@@ -1,17 +1,38 @@
 @extends('components.admin-layout')
 
 @section('content')
+<div class="container mx-auto px-4 py-6">
+    <form class="mx-auto p-4 bg-white shadow-md space-y-5 text-xl font-extrabold">
+        <i class="fas fa-user mr-3"></i>Profil Admin
+    </form>
+</div>
 <div class="container mx-auto px-4 py-8">
     <form id="profileForm" action="{{ route('profile-admin.store') }}" method="POST" enctype="multipart/form-data" class="mx-auto p-6 bg-white rounded-xl shadow-md space-y-8">
         @csrf
-        <div class="flex items-center gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-6">
             <div class="flex flex-col items-center">
-                <!-- Menampilkan foto profil -->
-                <img id="profileImage" src="{{ $profile->photo_profile ? Storage::url($profile->photo_profile) : 'https://via.placeholder.com/150' }}" alt="Profile Photo" class="w-30 h-30 rounded-full object-cover border-2">
+                <img
+                    id="profileImage"
+                    src="{{ $profile->photo_profile ? Storage::url($profile->photo_profile) : 'https://via.placeholder.com/150' }}"
+                    alt="Profile Photo"
+                    class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-2 border-gray-300 shadow"
+                >
             </div>
-            <div class="flex gap-4">
-                <!-- Input untuk memilih foto -->
-                <input type="file" name="photo_profile" id="photoProfile" class="py-2 px-4 rounded" accept="image/*">
+            <div class="flex flex-col items-center sm:items-start gap-2">
+                <input
+                    type="file"
+                    name="photo_profile"
+                    id="photoProfile"
+                    accept="image/*"
+                    class="hidden"
+                >
+                <button
+                    type="button"
+                    onclick="document.getElementById('photoProfile').click();"
+                    class="inline-flex items-center px-4 py-3 bg-blue-700 text-white text-sm font-medium rounded-md shadow hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                    Update Foto
+                </button>
             </div>
         </div>
 
@@ -22,7 +43,7 @@
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">Email</label>
-                <input type="email" name="email" value="{{ old('email', Auth::user()->email) }}" disabled class="w-full border border-gray-300 rounded-md p-2 shadow-sm">
+                <input type="email" name="email" value="{{ old('email', Auth::user()->email) }}" disabled class="w-full border bg-gray-200 border-gray-300 rounded-md p-2 shadow-sm">
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">No Handphone</label>
@@ -62,48 +83,44 @@
         </div>
     </form>
 
-    <!-- Alert Container -->
-    <div id="alertContainer" class="fixed top-5 right-5 w-96 hidden">
-        <div id="successAlert" class="bg-green-500 text-white p-4 rounded-lg shadow-md mb-4 opacity-0 transition-all duration-500">
-            <strong>Success!</strong> Foto profil telah diperbarui.
-        </div>
-        <div id="errorAlert" class="bg-red-500 text-white p-4 rounded-lg shadow-md mb-4 opacity-0 transition-all duration-500">
-            <strong>Error!</strong> Terjadi kesalahan saat memperbarui foto profil.
-        </div>
-    </div>
-</div>
-@endsection
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    $(document).ready(function () {
+        $('#profileForm').on('submit', function (e) {
+            e.preventDefault();
 
-@section('scripts')
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-$(document).ready(function () {
-    $('#profileForm').on('submit', function (e) {
-        e.preventDefault();
+            let formData = new FormData(this);
+            let actionUrl = $(this).attr('action');
 
-        let formData = new FormData(this);
-        let actionUrl = $(this).attr('action');
-
-        $.ajax({
-            url: actionUrl,
-            method: 'POST',
-            data: formData,
-            contentType: false,
-            processData: false,
-            success: function (response) {
-                $('#successAlert').removeClass('opacity-0 hidden').addClass('opacity-100');
-                setTimeout(() => {
-                    $('#successAlert').removeClass('opacity-100').addClass('opacity-0');
-                }, 3000);
-            },
-            error: function (xhr) {
-                $('#errorAlert').removeClass('opacity-0 hidden').addClass('opacity-100');
-                setTimeout(() => {
-                    $('#errorAlert').removeClass('opacity-100').addClass('opacity-0');
-                }, 3000);
-            }
+            $.ajax({
+                url: actionUrl,
+                method: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    Swal.fire({
+                        title: 'Berhasil!',
+                        text: 'Profil berhasil diperbarui.',
+                        icon: 'success',
+                        confirmButtonColor: '#2563eb',
+                        confirmButtonText: 'Oke',
+                        timer: 2500,
+                        timerProgressBar: true
+                    });
+                },
+                error: function (xhr) {
+                    Swal.fire({
+                        title: 'Gagal!',
+                        text: 'Terjadi kesalahan saat memperbarui data.',
+                        icon: 'error',
+                        confirmButtonColor: '#dc2626',
+                        confirmButtonText: 'Tutup'
+                    });
+                }
+            });
         });
     });
-});
-</script>
+    </script>
+</div>
 @endsection
