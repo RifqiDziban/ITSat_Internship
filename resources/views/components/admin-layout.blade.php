@@ -99,7 +99,7 @@
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('data-absen-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
                         <i class="fas fa-user-check mr-3"></i> Absensi
                     </a>
                     <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
@@ -239,7 +239,7 @@
             </main>
 
             <footer class="w-full bg-white text-right p-4">
-                Built by <a target="_blank" href="" class="underline">Proding</a>.
+                Built by <a target="_blank" href="" class="underline">PKL POLINELA</a>
             </footer>
         </div>
 

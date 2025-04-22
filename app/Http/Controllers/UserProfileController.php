@@ -18,7 +18,6 @@ class UserProfileController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama_lengkap' => 'required',
             'no_handphone' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required|date',
@@ -31,7 +30,6 @@ class UserProfileController extends Controller
         $profile = Auth::user()->profile()->updateOrCreate(
             ['user_id' => Auth::id()],
             [
-                'nama_lengkap' => $request->nama_lengkap,
                 'no_handphone' => $request->no_handphone,
                 'tempat_lahir' => $request->tempat_lahir,
                 'tanggal_lahir' => $request->tanggal_lahir,
@@ -41,14 +39,12 @@ class UserProfileController extends Controller
             ]
         );
 
-        // Mengupdate password jika ada perubahan
         if ($request->password) {
             $user = Auth::user();
             $user->password = Hash::make($request->password);
             $user->save();
         }
 
-        // Mengupload foto profil jika ada
         if ($request->hasFile('photo_profile')) {
             $path = $request->file('photo_profile')->store('profiles', 'public');
             $profile->photo_profile = $path;

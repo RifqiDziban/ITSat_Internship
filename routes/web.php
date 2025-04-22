@@ -1,39 +1,70 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserDashboardController;
+use App\Http\Controllers\UserLogKegiatanController;
+use App\Http\Controllers\UserPenilaianController;
+use App\Http\Controllers\UserPerencanaanKegiatanController;
 use App\Http\Controllers\UserProfileController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AbsensiUserController;
+use App\Http\Controllers\AbsensiAdminController;
 use Illuminate\Support\Facades\Auth;
 
+// Halaman login
+Route::get('/', fn() => view('auth.user.login'))->name('login-user');;
+Route::get('/login-admin', fn() => view('auth.admin.login'))->name('login-admin');
 
-Route::get('/', fn () => view('auth.user.login'));
-Route::get('/login-admin', fn () => view('auth.admin.login'))->name('login-admin');
-
+// Login & Register
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
-
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::get('/register', [AuthController::class, 'showRegistration'])->name('registration.show');
+Route::post('/register', [AuthController::class, 'submitRegistration'])->name('registration.submit');
+
+// USER ROUTES
 Route::middleware(['auth', 'userOnly'])->group(function () {
-    Route::get('/user', fn () => view('components.user-layout'))->name('user');
+    Route::get('/user', fn() => view('components.user-layout'))->name('user');
 
     Route::get('/user/profile', [UserProfileController::class, 'update'])->name('profile-user');
     Route::post('/user/profile', [UserProfileController::class, 'store'])->name('profile-user.store');
 
+    Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('dashboard-user');
 
+    Route::get('/user/perencanaan-kegiatan', [UserPerencanaanKegiatanController::class, 'index'])->name('perencanaan-user');
+
+    Route::get('/user/log-kegiatan', [UserLogKegiatanController::class, 'index'])->name('log-kegiatan-user');
+
+    Route::get('/absensi', [AbsensiUserController::class, 'index'])->name('absensi-user');
+    Route::get('/absensi/create', [AbsensiUserController::class, 'create'])->name('add-absensi-user');
+    Route::post('/absensi', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
+
+    Route::get('/user/jurnal', [UserLogKegiatanController::class, 'viewJurnal'])->name('jurnal-user');
+    Route::get('/user/jurnal/add', [UserLogKegiatanController::class, 'createJurnal'])->name('add-jurnal-user');
+    Route::get('/user/jurnal/edit', [UserLogKegiatanController::class, 'editJurnal'])->name('edit-jurnal-user');
+
+    Route::get('/user/nilai', [UserPenilaianController::class, 'viewNilai'])->name('nilai-user');
+    Route::get('/user/sertifikat', [UserPenilaianController::class, 'viewSertifikat'])->name('sertifikat-user');
 });
 
+// ADMIN ROUTES
 Route::middleware(['auth', 'adminOnly'])->group(function () {
-    Route::get('/admin', fn () => view('components.admin-layout'))->name('admin');
-
-
-    Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
+    Route::get('/admin', fn() => view('components.admin-layout'))->name('admin');
 
     Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
     Route::post('/admin/profile', [AdminProfileController::class, 'store'])->name('profile-admin.store');
+
+    Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
+
+    Route::get('/admin/absensi/{userId}', [AbsensiAdminController::class, 'index'])->name('absensi-admin');
+    Route::get('/absensi/{id}/edit', [AbsensiAdminController::class, 'edit'])->name('edit-absensi-admin');
+    Route::put('/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
+    Route::delete('/absensi/{id}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
+
+    Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
@@ -42,4 +73,3 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 });
-

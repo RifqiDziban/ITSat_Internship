@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class UserLogKegiatanController extends Controller
+{
+    public function index()
+    {
+        return view('layouts.user.log-kegiatan-user');
+    }
+
+    public function viewJurnal()
+    {
+        return view('layouts.user.jurnal-user');
+    }
+    public function createJurnal()
+    {
+        return view('layouts.user.add-jurnal-user');
+    }
+    public function editJurnal()
+    {
+        return view('layouts.user.edit-jurnal-user');
+    }
+}

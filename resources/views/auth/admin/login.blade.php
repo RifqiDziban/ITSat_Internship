@@ -15,7 +15,7 @@
                 <h1 class="mb-8 text-3xl font-bold text-gray-800 dark:text-white">Hi, Admin!</h1>
                 <p class="mb-6 text-gray-600 dark:text-gray-400">Please login to continue</p>
 
-                <form class="flex flex-col gap-6" action="{{ route('login.submit') }}" method="POST">
+                <form class="flex flex-col gap-6" action="{{ route('login.submit') }}" method="POST" id="loginForm">
                     @csrf
                     <div class="relative">
                         <label class="flex cursor-pointer items-center gap-2 text-xs font-medium leading-none text-gray-700 dark:text-gray-200 mb-3" for="email">
