@@ -72,6 +72,6 @@ class AuthController extends Controller
 
         // Redirect berdasarkan role user
         return redirect()->route($role === 'admin' ? 'login-admin' : 'login')
-                         ->with('status', 'Berhasil logout');
+            ->with('status', 'Berhasil logout');
     }
 }
