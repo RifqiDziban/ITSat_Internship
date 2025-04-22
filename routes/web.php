@@ -29,7 +29,7 @@ Route::post('/register', [AuthController::class, 'submitRegistration'])->name('r
 
 // USER ROUTES
 Route::middleware(['auth', 'userOnly'])->group(function () {
-    Route::get('/user', fn() => view('components.user-layout'))->name('user');
+    Route::get('/user', fn() => view('layouts.user.dashboard-user'))->name('user');
 
     Route::get('/user/profile', [UserProfileController::class, 'update'])->name('profile-user');
     Route::post('/user/profile', [UserProfileController::class, 'store'])->name('profile-user.store');
@@ -54,7 +54,7 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
 
 // ADMIN ROUTES
 Route::middleware(['auth', 'adminOnly'])->group(function () {
-    Route::get('/admin', fn() => view('components.admin-layout'))->name('admin');
+    Route::get('/admin', fn() => view('layouts.admin.dashboard-admin'))->name('admin');
 
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard-admin');
 
