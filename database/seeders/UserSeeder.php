@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
             'name' => 'imel',
             'email' => 'imel@gmail.com',
             'email_verified_at' => now(),
-            'password' => Hash::make('+_)(0987POIUlkjh'),
+            'password' => Hash::make('0p0p0p0p0p'),
             'role' => 'user',
             'remember_token' => Str::random(10),
             'created_at' => now(),

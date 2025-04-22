@@ -19,7 +19,6 @@ class AdminProfileController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama_lengkap' => 'required',
             'no_handphone' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required|date',
@@ -32,7 +31,6 @@ class AdminProfileController extends Controller
         $profile = Auth::user()->profile()->updateOrCreate(
             ['user_id' => Auth::id()],
             [
-                'nama_lengkap' => $request->nama_lengkap,
                 'no_handphone' => $request->no_handphone,
                 'tempat_lahir' => $request->tempat_lahir,
                 'tanggal_lahir' => $request->tanggal_lahir,
