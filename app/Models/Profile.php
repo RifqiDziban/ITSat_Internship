@@ -12,7 +12,6 @@ class Profile extends Model
     protected $fillable = [
         'user_id',
         'photo_profile',
-        'nama_lengkap',
         'no_handphone',
         'tempat_lahir',
         'tanggal_lahir',
@@ -23,6 +22,11 @@ class Profile extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);  // Relasi ke model User
+        return $this->belongsTo(User::class);
+    }
+
+    public function absensi()
+    {
+        return $this->belongsTo(Absensi::class);
     }
 }
