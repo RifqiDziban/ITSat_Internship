@@ -42,7 +42,7 @@ class AuthController extends Controller
         }
 
         RateLimiter::hit($this->throttleKey($request));
-        return back()->with('gagal', 'Email atau password salah')->withInput();
+        return back()->with('gagal', 'Email atau password salah')->withInput(); // Ensure 'gagal' is correctly added
     }
 
     protected function ensureIsNotRateLimited(Request $request): void
@@ -63,14 +63,12 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        // Pengecekan role dilakukan sebelum logout
-        $role = Auth::user()->role ?? 'user'; // Default 'user' jika Auth::user() null
+        $role = Auth::user()->role ?? 'user';
 
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        // Redirect berdasarkan role user
         return redirect()->route($role === 'admin' ? 'login-admin' : 'login')
             ->with('status', 'Berhasil logout');
     }

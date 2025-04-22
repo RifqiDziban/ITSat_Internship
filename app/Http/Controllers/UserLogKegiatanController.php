@@ -10,18 +10,6 @@ class UserLogKegiatanController extends Controller
     {
         return view('layouts.user.log-kegiatan-user');
     }
-    public function viewAbsensi()
-    {
-        return view('layouts.user.absensi-user');
-    }
-    public function createAbsensi()
-    {
-        return view('layouts.user.add-absensi-user');
-    }
-    public function editAbsensi()
-    {
-        return view('layouts.user.edit-absensi-user');
-    }
 
     public function viewJurnal()
     {

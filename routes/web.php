@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\AuthController;
@@ -10,12 +11,12 @@ use App\Http\Controllers\UserLogKegiatanController;
 use App\Http\Controllers\UserPenilaianController;
 use App\Http\Controllers\UserPerencanaanKegiatanController;
 use App\Http\Controllers\UserProfileController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AbsensiUserController;
+use App\Http\Controllers\AbsensiAdminController;
 use Illuminate\Support\Facades\Auth;
 
 // Halaman login
-Route::get('/', fn() => view('auth.user.login'));
+Route::get('/', fn() => view('auth.user.login'))->name('login-user');;
 Route::get('/login-admin', fn() => view('auth.admin.login'))->name('login-admin');
 
 // Login & Register
@@ -38,9 +39,11 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
     Route::get('/user/perencanaan-kegiatan', [UserPerencanaanKegiatanController::class, 'index'])->name('perencanaan-user');
 
     Route::get('/user/log-kegiatan', [UserLogKegiatanController::class, 'index'])->name('log-kegiatan-user');
-    Route::get('/user/absensi', [UserLogKegiatanController::class, 'viewAbsensi'])->name('absensi-user');
-    Route::get('/user/absensi/add', [UserLogKegiatanController::class, 'createAbsensi'])->name('add-absensi-user');
-    Route::get('/user/absensi/edit', [UserLogKegiatanController::class, 'editAbsensi'])->name('edit-absensi-user');
+
+    Route::get('/absensi', [AbsensiUserController::class, 'index'])->name('absensi-user');
+    Route::get('/absensi/create', [AbsensiUserController::class, 'create'])->name('add-absensi-user');
+    Route::post('/absensi', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
+
     Route::get('/user/jurnal', [UserLogKegiatanController::class, 'viewJurnal'])->name('jurnal-user');
     Route::get('/user/jurnal/add', [UserLogKegiatanController::class, 'createJurnal'])->name('add-jurnal-user');
     Route::get('/user/jurnal/edit', [UserLogKegiatanController::class, 'editJurnal'])->name('edit-jurnal-user');
@@ -62,6 +65,13 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/daftar-perencanaan/edit', [DaftarPerencanaanKegiatanController::class, 'editPerencanaan'])->name('edit-perencanaan');
 
     Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
+
+    Route::get('/admin/absensi/{userId}', [AbsensiAdminController::class, 'index'])->name('absensi-admin');
+    Route::get('/absensi/{id}/edit', [AbsensiAdminController::class, 'edit'])->name('edit-absensi-admin');
+    Route::put('/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
+    Route::delete('/absensi/{id}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
+
+    Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');

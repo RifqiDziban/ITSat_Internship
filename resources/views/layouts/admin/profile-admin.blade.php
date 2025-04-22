@@ -39,11 +39,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
                 <label class="block text-gray-900 mb-1">Nama Lengkap</label>
-                <input type="text" name="nama_lengkap" value="{{ old('nama_lengkap', $profile->nama_lengkap) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm">
+                <input type="text" value="{{ Auth::user()->name }}" disabled class="w-full border border-gray-300 rounded-md p-2 shadow-sm bg-gray-100">
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">Email</label>
-                <input type="email" name="email" value="{{ old('email', Auth::user()->email) }}" disabled class="w-full border bg-gray-200 border-gray-300 rounded-md p-2 shadow-sm">
+                <input type="email" name="email" value="{{ Auth::user()->email }}" disabled class="w-full border border-gray-300 rounded-md p-2 shadow-sm bg-gray-100">
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">No Handphone</label>

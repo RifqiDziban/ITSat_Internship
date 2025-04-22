@@ -14,14 +14,10 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
-        // Cek jika permintaan menginginkan respons JSON (API)
         if (! $request->expectsJson()) {
-            // Cek apakah URL berasal dari admin atau user
             if ($request->is('admin') || $request->is('admin/*')) {
                 return '/login-admin';
             }
-
-            // Default arahkan ke login user
             return '/login';
         }
     }
