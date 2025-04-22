@@ -62,7 +62,7 @@
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
-            <a href="{{ url('/dashboard') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+            <a href="{{ route('dashboard-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
@@ -71,25 +71,10 @@
                 Profil
             </a>
 
-            <div x-data="{ open: false }">
-                <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-4 pl-6 pr-6 nav-item focus:outline-none">
-                    <div class="flex items-center">
-                        <i class="fas fa-table mr-3"></i> Perencanaan
-                    </div>
-                    <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
-                </button>
-                <div x-show="open" class="pl-12">
-                    <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
-                        <i class="fas fa-tasks mr-3"></i> Jobdesk
-                    </a>
-                    <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
-                        <i class="fas fa-dollar-sign mr-3"></i> Fee
-                    </a>
-                    <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
-                        <i class="fas fa-hourglass-half mr-3"></i> Lama Magang
-                    </a>
-                </div>
-            </div>
+            <a href="{{ route('daftar-perencanaan') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+                <i class="fas fa-table mr-3"></i>
+                Daftar Perencanaan
+            </a>
 
             <div x-data="{ open: false }">
                 <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-4 pl-6 pr-6 nav-item focus:outline-none">
@@ -166,32 +151,16 @@
 
             <!-- Dropdown Nav -->
             <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
-                <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                <a href="{{ route('dashboard-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
                 </a>
                 <a href="{{ route('profile-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                     <i class="fas fa-user mr-3"></i> Profil
                 </a>
-
-                <div x-data="{ open: false }">
-                    <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-2 pl-4 pr-6 nav-item focus:outline-none">
-                        <div class="flex items-center">
-                            <i class="fas fa-table mr-3"></i> Perencanaan
-                        </div>
-                        <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
-                    </button>
-                    <div x-show="open" class="pl-8">
-                        <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
-                            <i class="fas fa-tasks mr-3"></i> Jobdesk
-                        </a>
-                        <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
-                            <i class="fas fa-dollar-sign mr-3"></i> Fee
-                        </a>
-                        <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
-                            <i class="fas fa-hourglass-half mr-3"></i> Lama Magang
-                        </a>
-                    </div>
-                </div>
+                
+                <a href="{{ route('daftar-perencanaan') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                    <i class="fas fa-table mr-3"></i> Daftar Perencanaan
+                </a>
 
                 <div x-data="{ open: false }">
                     <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-2 pl-4 pr-6 nav-item focus:outline-none">
