@@ -55,17 +55,21 @@ public function index($userId = null)
         if ($request->has('keterangan') && !empty($validated['keterangan'])) {
             $absensi->keterangan = $validated['keterangan'];
         }
+
         $absensi->save();
-        return redirect()->route('absensi-admin')->with('success', 'Absensi berhasil diperbarui');
+
+        return redirect()->route('absensi-admin', ['userId' => $absensi->user_id])->with('success', 'Absensi berhasil diperbarui');
     }
 
-    public function destroy($id)
+
+    public function destroy($id, $userId)
     {
         $absensi = Absensi::findOrFail($id);
         $absensi->delete();
 
-        return redirect()->route('absensi-admin')->with('success', 'Absensi berhasil dihapus');
+        return redirect()->route('absensi-admin', ['userId' => $userId])->with('success', 'Absensi berhasil dihapus');
     }
+
 
     public function dataAbsen()
     {
