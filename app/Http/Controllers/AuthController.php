@@ -70,6 +70,6 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route($role === 'admin' ? 'login-admin' : 'login')
-                         ->with('status', 'Berhasil logout');
+            ->with('status', 'Berhasil logout');
     }
 }
