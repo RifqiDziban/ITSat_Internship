@@ -31,13 +31,14 @@
                             <a href="{{ route('edit-absensi-admin', $absensi->id) }}" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110" title="Edit">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form action="{{ route('delete-absensi-admin', $absensi->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')" style="display:inline;">
+                            <form action="{{ route('delete-absensi-admin', ['id' => $absensi->id, 'userId' => $absensi->user_id]) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')" style="display:inline;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="w-4 ml-2 transform hover:text-red-500 hover:scale-110" title="Delete">
                                     <i class="fas fa-trash"></i>
                                 </button>
                             </form>
+
                         </div>
                     </td>
                 </tr>
