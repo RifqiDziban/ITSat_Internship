@@ -40,9 +40,9 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
 
     Route::get('/user/log-kegiatan', [UserLogKegiatanController::class, 'index'])->name('log-kegiatan-user');
 
-    Route::get('/absensi', [AbsensiUserController::class, 'index'])->name('absensi-user');
-    Route::get('/absensi/create', [AbsensiUserController::class, 'create'])->name('add-absensi-user');
-    Route::post('/absensi', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
+    Route::get('/user/absensi', [AbsensiUserController::class, 'index'])->name('absensi-user');
+    Route::get('/user/absensi/create', [AbsensiUserController::class, 'create'])->name('add-absensi-user');
+    Route::post('/user/absensi', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
 
     Route::get('/user/jurnal', [UserLogKegiatanController::class, 'viewJurnal'])->name('jurnal-user');
     Route::get('/user/jurnal/add', [UserLogKegiatanController::class, 'createJurnal'])->name('add-jurnal-user');
@@ -64,20 +64,17 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/daftar-perencanaan', [DaftarPerencanaanKegiatanController::class, 'index'])->name('daftar-perencanaan');
     Route::get('/admin/daftar-perencanaan/edit', [DaftarPerencanaanKegiatanController::class, 'editPerencanaan'])->name('edit-perencanaan');
 
-    Route::get('/data-user', [UserController::class, 'index'])->name('data-user');
-
     Route::get('/admin/absensi/{userId}', [AbsensiAdminController::class, 'index'])->name('absensi-admin');
-    Route::get('/absensi/{id}/edit', [AbsensiAdminController::class, 'edit'])->name('edit-absensi-admin');
-    Route::put('/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
-    Route::delete('/absensi/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
+    Route::get('/admin/absensi/{id}/edit', [AbsensiAdminController::class, 'edit'])->name('edit-absensi-admin');
+    Route::put('/admin/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
+    Route::delete('/admin/absensi/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
+    Route::get('/admin/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
-
-    Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
-
-    Route::get('/users', [UserController::class, 'index'])->name('users.index');
-    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
-    Route::post('/users', [UserController::class, 'store'])->name('users.store');
-    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/admin/data-user', [UserController::class, 'index'])->name('data-user');
+    Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/admin/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('/admin/users', [UserController::class, 'store'])->name('users.store');
+    Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 });

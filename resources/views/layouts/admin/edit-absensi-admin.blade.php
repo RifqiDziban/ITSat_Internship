@@ -4,8 +4,8 @@
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
         <h2 class="text-lg sm:text-xl font-bold mb-2">Absensi</h2>
-        <p class="text-sm sm:text-base text-gray-600 mb-6">Data Kehadiran</p>
-        <form action="{{ route('update-absensi-admin', $absensi->id) }}" method="POST">
+        <p class="text-sm sm:text-base text-gray-600 mb-6">Edit Data Kehadiran</p>
+        <form id="editAbsensiForm" action="{{ route('update-absensi-admin', $absensi->id) }}" method="POST">
             @csrf
             @method('PUT')
             <div class="space-y-6">
@@ -42,64 +42,63 @@
                 </div>
             </div>
         </form>
-
     </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    document.getElementById('addUserForm').addEventListener('submit', function(e) {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('editAbsensiForm').addEventListener('submit', function(e) {
         e.preventDefault();
-
+        
         const form = this;
         const formData = new FormData(form);
-
-        fetch(form.action, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Accept': 'application/json'
-                },
-                body: formData
-            })
-            .then(response => {
-                if (!response.ok) {
-                    // validasi gagal
-                    return response.json().then(data => {
-                        throw data;
-                    });
-                }
-                return response.json();
-            })
-            .then(data => {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Berhasil!',
-                    text: data.message,
-                    timer: 2000,
-                    showConfirmButton: false
-                }).then(() => {
-                    window.location.href = "{{ route('users.index') }}";
+        const url = form.action;
+        
+        fetch(url, {
+            method: 'PUT',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            },
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(data => {
+                    throw data;
                 });
-            })
-            .catch(error => {
-                // Kalau error validasi
-                let messages = '';
-                if (error.errors) {
-                    Object.values(error.errors).forEach(function(msgArray) {
-                        msgArray.forEach(function(msg) {
-                            messages += msg + '<br>';
-                        });
-                    });
-                } else {
-                    messages = 'Terjadi kesalahan.';
-                }
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    html: messages
-                });
+            }
+            return response.json();
+        })
+        .then(data => {
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: data.message,
+                timer: 2000,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = "{{ route('absensi-admin', ['userId' => $absensi->user_id]) }}";
             });
+        })
+        .catch(error => {
+            let messages = '';
+            if (error.errors) {
+                Object.values(error.errors).forEach(function(msgArray) {
+                    msgArray.forEach(function(msg) {
+                        messages += msg + '<br>';
+                    });
+                });
+            } else {
+                messages = 'Terjadi kesalahan saat menyimpan.';
+            }
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                html: messages
+            });
+        });
     });
 </script>
+</div>
 @endsection

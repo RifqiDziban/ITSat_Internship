@@ -31,13 +31,15 @@
                             <a href="{{ route('edit-absensi-admin', $absensi->id) }}" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110" title="Edit">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form action="{{ route('delete-absensi-admin', ['id' => $absensi->id, 'userId' => $absensi->user_id]) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="w-4 ml-2 transform hover:text-red-500 hover:scale-110" title="Delete">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
+                            <button
+                                type="button"
+                                data-id="{{ $absensi->id }}"
+                                data-user="{{ $absensi->user_id }}"
+                                class="btn-delete w-4 ml-2 transform hover:text-red-500 hover:scale-110"
+                                title="Delete"
+                            >
+                                <i class="fas fa-trash"></i>
+                            </button>
 
                         </div>
                     </td>
@@ -46,10 +48,52 @@
             </tbody>
         </table>
     </div>
-    <a href="{{ route('data-absen-admin') }}">
-        <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-            Kembali
-        </button>
-    </a>
+    <div class="flex pt-3 justify-end">
+        <a href="{{ route('data-absen-admin') }}">
+            <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                Kembali
+            </button>
+        </a>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.btn-delete').forEach(button => {
+            button.addEventListener('click', function () {
+                const absensiId = this.getAttribute('data-id');
+                const userId = this.getAttribute('data-user');
+
+                Swal.fire({
+                    title: 'Yakin ingin menghapus?',
+                    text: "Data tidak dapat dikembalikan!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        fetch(`/admin/absensi/${absensiId}/delete/${userId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            Swal.fire('Berhasil!', data.message || 'Absensi berhasil dihapus.', 'success')
+                                .then(() => location.reload());
+                        })
+                        .catch(error => {
+                            Swal.fire('Gagal!', 'Terjadi kesalahan saat menghapus.', 'error');
+                        });
+                    }
+                });
+            });
+        });
+    });
+</script>
 </div>
 @endsection

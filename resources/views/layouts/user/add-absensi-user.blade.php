@@ -6,10 +6,8 @@
         <h2 class="text-lg sm:text-xl font-bold mb-2">Absensi</h2>
         <p class="text-sm sm:text-base text-gray-600 mb-6">Tambah Data Kehadiran</p>
 
-        <!-- Form to add attendance -->
-        <form action="{{ route('store-absensi-user') }}" method="POST">
-            @csrf  <!-- CSRF protection -->
-
+        <form id="form-absensi">
+            @csrf
             <div class="space-y-6">
                 <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
                     <div>
@@ -62,5 +60,60 @@
             </div>
         </form>
     </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('form-absensi');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("{{ route('store-absensi-user') }}", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: result.message || 'Data absensi berhasil ditambahkan!',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        window.location.href = "{{ route('absensi-user') }}";
+                    });
+
+                } else if (response.status === 422) {
+                    const data = await response.json();
+                    let messages = Object.values(data.errors).flat().join('<br>');
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validasi Gagal',
+                        html: messages
+                    });
+                } else {
+                    throw new Error('Terjadi kesalahan saat menyimpan data');
+                }
+
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: error.message
+                });
+            }
+        });
+    });
+</script>
 </div>
 @endsection
