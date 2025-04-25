@@ -10,8 +10,8 @@
         <table class="w-full table-auto">
             <thead>
                 <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                    <th class="py-3 px-6 text-left">No</th>
                     <th class="py-3 px-6 text-left">Tanggal</th>
-                    <th class="py-3 px-6 text-left">Nama</th>
                     <th class="py-3 px-6 text-left">Jam Masuk</th>
                     <th class="py-3 px-6 text-left">Jam Keluar</th>
                     <th class="py-3 px-6 text-left">Keterangan</th>
@@ -21,8 +21,8 @@
             <tbody class="text-gray-600 text-sm font-light">
                 @foreach ($absensis as $absensi)
                 <tr class="border-b border-gray-200 hover:bg-gray-100">
-                    <td class="py-3 px-6 text-left">{{ $absensi->tanggal }}</td>
-                    <td class="py-3 px-6 text-left">{{ $absensi->user->name }}</td>
+                    <td class="py-3 px-6 text-left">{{ $loop->iteration }}</td>
+                    <td class="py-3 px-6 text-left">{{ \Carbon\Carbon::parse($absensi->tanggal)->translatedFormat('d F Y') }}</td>
                     <td class="py-3 px-6 text-left">{{ $absensi->jam_masuk }}</td>
                     <td class="py-3 px-6 text-left">{{ $absensi->jam_keluar }}</td>
                     <td class="py-3 px-6 text-left">{{ $absensi->keterangan }}</td>
@@ -34,13 +34,11 @@
                             <button
                                 type="button"
                                 data-id="{{ $absensi->id }}"
-                                data-user="{{ $absensi->user_id }}"
                                 class="btn-delete w-4 ml-2 transform hover:text-red-500 hover:scale-110"
                                 title="Delete"
                             >
                                 <i class="fas fa-trash"></i>
                             </button>
-
                         </div>
                     </td>
                 </tr>
@@ -56,44 +54,51 @@
         </a>
     </div>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.btn-delete').forEach(button => {
-            button.addEventListener('click', function () {
-                const absensiId = this.getAttribute('data-id');
-                const userId = this.getAttribute('data-user');
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            $('.btn-delete').click(function () {
+                const absensiId = $(this).data('id');
+    
                 Swal.fire({
                     title: 'Yakin ingin menghapus?',
-                    text: "Data tidak dapat dikembalikan!",
+                    text: 'Data kehadiran ini akan dihapus permanen!',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, hapus',
                     cancelButtonText: 'Batal'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        fetch(`/admin/absensi/${absensiId}/delete/${userId}`, {
-                            method: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        $.ajax({
+                            url: `/admin/data-absensi/${absensiId}`,
+                            type: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                                _method: 'DELETE'
+                            },
+                            success: function (res) {
+                                Swal.fire({
+                                    title: 'Berhasil!',
+                                    text: res.message,
+                                    icon: 'success'
+                                }).then(() => {
+                                    location.reload();
+                                });
+                            },
+                            error: function () {
+                                Swal.fire({
+                                    title: 'Gagal!',
+                                    text: 'Terjadi kesalahan saat menghapus data.',
+                                    icon: 'error'
+                                });
                             }
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            Swal.fire('Berhasil!', data.message || 'Absensi berhasil dihapus.', 'success')
-                                .then(() => location.reload());
-                        })
-                        .catch(error => {
-                            Swal.fire('Gagal!', 'Terjadi kesalahan saat menghapus.', 'error');
                         });
                     }
                 });
             });
         });
-    });
-</script>
+    </script>
 </div>
 @endsection

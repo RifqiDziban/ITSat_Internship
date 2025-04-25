@@ -67,7 +67,7 @@ class AbsensiAdminController extends Controller
         $absensi->delete();
 
         return response()->json([
-            'message' => 'Absensi berhasil dihapus'
+            'message' => 'Data absensi berhasil dihapus.'
         ]);
     }
 
