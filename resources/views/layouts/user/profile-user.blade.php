@@ -86,12 +86,16 @@
             <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-lg hover:bg-blue-500 transition-all duration-300">Update</button>
         </div>
     </form>
-
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
     $(document).ready(function () {
+        // Submit form pakai AJAX
         $('#profileForm').on('submit', function (e) {
             e.preventDefault();
+
+            // Reset border dan pesan error sebelumnya
+            $('input, select').removeClass('border-red-500');
+            $('span.text-red-500').remove();
 
             let formData = new FormData(this);
             let actionUrl = $(this).attr('action');
@@ -114,17 +118,38 @@
                     });
                 },
                 error: function (xhr) {
-                    Swal.fire({
-                        title: 'Gagal!',
-                        text: 'Terjadi kesalahan saat memperbarui data.',
-                        icon: 'error',
-                        confirmButtonColor: '#dc2626',
-                        confirmButtonText: 'Tutup'
-                    });
+                    if (xhr.status === 422) {
+                        const errors = xhr.responseJSON.errors;
+                        for (let field in errors) {
+                            const errorMessage = errors[field][0];
+                            const fieldElement = $(`[name=${field}]`);
+                            fieldElement.addClass('border-red-500');
+                            fieldElement.next('span').remove();
+                            fieldElement.after(`<span class="text-red-500 text-sm">${errorMessage}</span>`);
+                        }
+                    } else {
+                        Swal.fire({
+                            title: 'Gagal!',
+                            text: 'Terjadi kesalahan server.',
+                            icon: 'error',
+                            confirmButtonColor: '#dc2626',
+                            confirmButtonText: 'Tutup'
+                        });
+                    }
                 }
             });
+        });
+
+        // ✅ Preview foto langsung saat dipilih
+        $('#photoProfile').on('change', function (e) {
+            const [file] = this.files;
+            if (file) {
+                const previewUrl = URL.createObjectURL(file);
+                $('#profileImage').attr('src', previewUrl);
+            }
         });
     });
     </script>
 </div>
 @endsection
+
