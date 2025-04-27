@@ -56,15 +56,25 @@
                             <td class="px-6 py-4 text-center text-sm text-gray-900">
                                 {{ $perencanaan->fee ? 'Rp ' . number_format($perencanaan->fee, 0, ',', '.') : '-' }}
                             </td>
-
-                            <td class="px-6 py-4 text-center text-sm text-gray-900">{{ $perencanaan->tanggal_mulai }} sd {{ $perencanaan->tanggal_akhir }}</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-900">
+                                <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                                    <span class="inline-flex items-center justify-center bg-blue-600 text-white text-sm font-semibold px-4 py-1 rounded-full min-w-[120px] text-center">
+                                        {{ \Carbon\Carbon::parse($perencanaan->tanggal_mulai)->format('d-m-Y') }}
+                                    </span>
+                                    <span class="text-sm">s.d</span>
+                                    <span class="inline-flex items-center justify-center bg-emerald-400 text-white text-sm font-semibold px-4 py-1 rounded-full min-w-[120px] text-center">
+                                        {{ \Carbon\Carbon::parse($perencanaan->tanggal_akhir)->format('d-m-Y') }}
+                                    </span>
+                                </div>
+                            </td>
                             <td class="px-6 py-4 text-center text-sm font-medium">
                                 <a href="{{ route('edit-perencanaan', $perencanaan->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
-                                <form action="{{ route('admin.perencanaan.destroy', $perencanaan->id) }}" method="POST" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
-                                </form>
+                                <button type="button"
+                                    class="text-red-600 hover:text-red-900 btn-delete"
+                                    data-id="{{ $perencanaan->id }}"
+                                    data-url="{{ route('admin.perencanaan.destroy', $perencanaan->id) }}">
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     @endforeach
@@ -72,5 +82,54 @@
             </table>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            $('.btn-delete').click(function () {
+                const id = $(this).data('id');
+                const url = $(this).data('url');
+    
+                Swal.fire({
+                    title: 'Apakah kamu yakin?',
+                    text: 'Data perencanaan ini akan dihapus secara permanen!',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6b7280',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            type: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                                _method: 'DELETE'
+                            },
+                            success: function (response) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Berhasil',
+                                    text: response.message || 'Data berhasil dihapus!',
+                                    confirmButtonColor: '#1D4ED8'
+                                }).then(() => {
+                                    location.reload();
+                                });
+                            },
+                            error: function (xhr) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Gagal',
+                                    text: 'Terjadi kesalahan saat menghapus data.',
+                                    confirmButtonColor: '#DC2626'
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </div>
 @endsection

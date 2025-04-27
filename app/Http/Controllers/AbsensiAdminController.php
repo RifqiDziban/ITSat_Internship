@@ -9,17 +9,16 @@ use Illuminate\Http\Request;
 
 class AbsensiAdminController extends Controller
 {
-public function index($userId = null)
-{
-    if ($userId) {
-        $absensis = Absensi::where('user_id', $userId)->get();
-    } else {
-        $absensis = Absensi::all();
+    public function index($userId = null)
+    {
+        if ($userId) {
+            $absensis = Absensi::where('user_id', $userId)->get();
+        } else {
+            $absensis = Absensi::all();
+        }
+
+        return view('layouts.admin.absensi-admin', compact('absensis'));
     }
-
-    return view('layouts.admin.absensi-admin', compact('absensis'));
-
-}
 
 
     public function edit($id)
@@ -67,9 +66,10 @@ public function index($userId = null)
         $absensi = Absensi::findOrFail($id);
         $absensi->delete();
 
-        return redirect()->route('absensi-admin', ['userId' => $userId])->with('success', 'Absensi berhasil dihapus');
+        return response()->json([
+            'message' => 'Data absensi berhasil dihapus.'
+        ]);
     }
-
 
     public function dataAbsen()
     {
@@ -79,10 +79,9 @@ public function index($userId = null)
     }
 
     public function show($id)
-{
-    $absensis = Absensi::where('user_id', $id)->get();
+    {
+        $absensis = Absensi::where('user_id', $id)->get();
 
-    return view('absensi-admin', compact('absensis'));
-}
-
+        return view('absensi-admin', compact('absensis'));
+    }
 }
