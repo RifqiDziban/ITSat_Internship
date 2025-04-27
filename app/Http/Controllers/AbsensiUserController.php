@@ -38,8 +38,6 @@ class AbsensiUserController extends Controller
             'keterangan' => $request->keterangan,
         ]);
 
-        return redirect()->route('absensi-user')->with('success', 'Absensi berhasil ditambahkan');
+        return response()->json(['message' => 'Absensi berhasil ditambahkan!']);
     }
-
 }
-

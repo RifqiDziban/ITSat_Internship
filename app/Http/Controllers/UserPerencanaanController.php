@@ -22,7 +22,7 @@ class UserPerencanaanController extends Controller
     // Menampilkan form untuk mengisi data perencanaan
     public function create()
     {
-        return view('layouts.user.lengkapi-perencanaan');
+        return view('layouts.user.add-perencanaan');
     }
 
     // Menyimpan data perencanaan yang baru
@@ -41,6 +41,6 @@ class UserPerencanaanController extends Controller
             'tanggal_akhir' => $validated['tanggal_akhir'],
         ]);
 
-        return redirect()->route('perencanaan-user');
+        return response()->json(['message' => 'Perencanaan berhasil ditambahkan!']);
     }
 }

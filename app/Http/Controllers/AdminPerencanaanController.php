@@ -30,12 +30,14 @@ class AdminPerencanaanController extends Controller
             'fee' => $fee
         ]);
 
-        return redirect()->route('daftar-perencanaan');
+        return response()->json(['message' => 'Perencanaan berhasil diperbarui.']);
     }
 
     public function destroy($id)
     {
-        Perencanaan::destroy($id);
-        return redirect()->route('daftar-perencanaan');
+        $perencanaan = Perencanaan::findOrFail($id);
+        $perencanaan->delete();
+
+        return response()->json(['message' => 'Data perencanaan berhasil dihapus.']);
     }
 }
