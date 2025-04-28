@@ -1,4 +1,4 @@
-{{-- resources/views/layouts/user/lengkapi-perencanaan.blade.php --}}
+{{-- resources/views/layouts/user/add-perencanaan.blade.php --}}
 @extends('components.user-layout')
 
 @section('content')

@@ -18,7 +18,7 @@ class UserPerencanaanController extends Controller
 
     public function create()
     {
-        return view('layouts.user.lengkapi-perencanaan');
+        return view('layouts.user.add-perencanaan');
     }
 
     public function store(Request $request)

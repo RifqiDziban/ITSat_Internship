@@ -57,4 +57,13 @@ class AbsensiAdminController extends Controller
         $users = User::has('absensis')->with('profile')->get();
         return view('layouts.admin.data-absen-admin', compact('users'));
     }
+
+    public function show($id)
+    {
+        $absensis = Absensi::where('user_id', $id)->get();
+
+        return view('absensi-admin', compact('absensis'));
+    }
 }
+
+

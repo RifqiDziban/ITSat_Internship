@@ -40,6 +40,5 @@ class AbsensiUserController extends Controller
 
         return redirect()->route('absensi-user')->with('success', 'Absensi berhasil ditambahkan');
     }
-
 }
 
