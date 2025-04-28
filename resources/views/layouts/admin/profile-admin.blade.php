@@ -47,35 +47,35 @@
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">No Handphone</label>
-                <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('no_handphone') border-red-500 @enderror">
+                <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('no_handphone') @enderror">
                 @error('no_handphone')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">Tempat Lahir</label>
-                <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $profile->tempat_lahir) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('tempat_lahir') border-red-500 @enderror">
+                <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $profile->tempat_lahir) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('tempat_lahir') @enderror">
                 @error('tempat_lahir')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">Tanggal Lahir</label>
-                <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('tanggal_lahir') border-red-500 @enderror">
+                <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('tanggal_lahir') @enderror">
                 @error('tanggal_lahir')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">Alamat</label>
-                <input type="text" name="alamat" value="{{ old('alamat', $profile->alamat) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('alamat') border-red-500 @enderror">
+                <input type="text" name="alamat" value="{{ old('alamat', $profile->alamat) }}" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('alamat') @enderror">
                 @error('alamat')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
             </div>
             <div>
                 <label class="block text-gray-900 mb-1">Jenis Kelamin</label>
-                <select name="gender" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('gender') border-red-500 @enderror">
+                <select name="gender" class="w-full border border-gray-300 rounded-md p-2 shadow-sm @error('gender') @enderror">
                     <option value="Laki-laki" {{ $profile->gender == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
                     <option value="Perempuan" {{ $profile->gender == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                 </select>
@@ -100,11 +100,9 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
     $(document).ready(function () {
-        // Submit form pakai AJAX
         $('#profileForm').on('submit', function (e) {
             e.preventDefault();
 
-            // Reset border dan pesan error sebelumnya
             $('input, select').removeClass('border-red-500');
             $('span.text-red-500').remove();
 
@@ -151,7 +149,6 @@
             });
         });
 
-        // ✅ Preview foto langsung saat dipilih
         $('#photoProfile').on('change', function (e) {
             const [file] = this.files;
             if (file) {
