@@ -2,7 +2,6 @@
 @extends('components.admin-layout')
 
 @section('content')
-
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
         <div class="p-6 border-b border-gray-200">
@@ -60,10 +59,10 @@
                             <td class="px-6 py-4 text-center text-sm text-gray-900">{{ $perencanaan->tanggal_mulai }} sd {{ $perencanaan->tanggal_akhir }}</td>
                             <td class="px-6 py-4 text-center text-sm font-medium">
                                 <a href="{{ route('edit-perencanaan', $perencanaan->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
-                                <form action="{{ route('admin.perencanaan.destroy', $perencanaan->id) }}" method="POST" class="inline">
+                                <form action="{{ route('admin.perencanaan.destroy', $perencanaan->id) }}" method="POST" class="inline" id="delete-form-{{ $perencanaan->id }}">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                                    <button type="button" class="text-red-600 hover:text-red-900" onclick="confirmDelete({{ $perencanaan->id }})">Delete</button>
                                 </form>
                             </td>
                         </tr>
@@ -73,4 +72,24 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Apakah Anda Yakin?',
+            text: 'Data ini akan dihapus secara permanen.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Hapus',
+            cancelButtonText: 'Batal',
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('delete-form-' + id).submit();
+            }
+        });
+    }
+</script>
 @endsection

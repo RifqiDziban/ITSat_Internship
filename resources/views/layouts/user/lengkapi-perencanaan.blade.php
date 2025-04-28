@@ -42,5 +42,88 @@
                 <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">Simpan</button>
             </div>
         </form>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            $(document).ready(function () {
+                // Submit form pakai AJAX
+                $('form').on('submit', function (e) {
+                    e.preventDefault(); // Prevent default form submission
+
+                    // Reset border dan pesan error sebelumnya
+                    $('input, select').removeClass('border-red-500');
+                    $('span.text-red-500').remove();
+
+                    // Ambil data dari form
+                    let formData = new FormData(this);
+                    let actionUrl = $(this).attr('action');
+
+                    let isValid = true;
+
+                    // Validasi jobdesk, tanggal mulai, tanggal selesai
+                    if ($('#jobdesk').val() === "") {
+                        isValid = false;
+                        $('#jobdesk').addClass('border-red-500');
+                        $('#jobdesk').after('<span class="text-red-500 text-sm">Jobdesk harus diisi</span>');
+                    }
+
+                    if ($('#tanggal_mulai').val() === "") {
+                        isValid = false;
+                        $('#tanggal_mulai').addClass('border-red-500');
+                        $('#tanggal_mulai').after('<span class="text-red-500 text-sm">Tanggal mulai harus diisi</span>');
+                    }
+
+                    if ($('#tanggal_akhir').val() === "") {
+                        isValid = false;
+                        $('#tanggal_akhir').addClass('border-red-500');
+                        $('#tanggal_akhir').after('<span class="text-red-500 text-sm">Tanggal selesai harus diisi</span>');
+                    }
+
+                    if (!isValid) {
+                        Swal.fire({
+                            title: 'Perhatian!',
+                            text: 'Mohon lengkapi semua kolom yang wajib diisi.',
+                            icon: 'warning',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'Oke',
+                        });
+                        return; // Stop form submission if validation fails
+                    }
+
+                    // Jika validasi lulus, lanjutkan dengan AJAX
+                    $.ajax({
+                        url: actionUrl,
+                        method: 'POST',
+                        data: formData,
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+                            // Jika sukses, tampilkan pemberitahuan
+                            Swal.fire({
+                                title: 'Data Telah Ditambahkan',
+                                text: 'Perencanaan magang berhasil disimpan.',
+                                icon: 'success',
+                                confirmButtonColor: '#2563eb',
+                                confirmButtonText: 'Oke',
+                                timer: 2500,
+                                timerProgressBar: true
+                            }).then(() => {
+                                // Kembali ke halaman perencanaan-user setelah notifikasi
+                                window.location.href = '{{ route("perencanaan-user") }}';
+                            });
+                        },
+                        error: function (xhr) {
+                            // Tangani error jika ada
+                            Swal.fire({
+                                title: 'Gagal!',
+                                text: 'Terjadi kesalahan saat menyimpan data.',
+                                icon: 'error',
+                                confirmButtonColor: '#dc2626',
+                                confirmButtonText: 'Tutup'
+                            });
+                        }
+                    });
+                });
+            });
+        </script>
     </div>
 @endsection

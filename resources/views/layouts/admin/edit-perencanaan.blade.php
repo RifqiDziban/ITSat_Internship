@@ -1,4 +1,3 @@
-{{-- resources/views/layouts/admin/edit-perencanaan.blade.php --}}
 @extends('components.admin-layout')
 
 @section('content')
@@ -6,7 +5,7 @@
 <div class="container mx-auto px-4 py-8">
     <h2 class="text-2xl font-semibold mb-6">Edit Perencanaan Magang</h2>
 
-    <form action="{{ route('admin.perencanaan.update', $perencanaan->id) }}" method="POST">
+    <form action="{{ route('admin.perencanaan.update', $perencanaan->id) }}" method="POST" id="editPerencanaanForm">
         @csrf
         @method('PUT')
 
@@ -17,14 +16,27 @@
 
         <div class="mb-4">
             <label for="jobdesc" class="block text-sm font-medium text-gray-700">Jobdesk</label>
-            <input type="text" id="jobdesc" name="jobdesc" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3" value="{{ $perencanaan->jobdesk }}" disabled>
+            <select id="jobdesc" name="jobdesc" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3">
+                <option value="">-- Pilih Jobdesk --</option>
+                <option value="IT Support" {{ $perencanaan->jobdesk == 'IT Support' ? 'selected' : '' }}>IT Support</option>
+                <option value="IT Operation" {{ $perencanaan->jobdesk == 'IT Operation' ? 'selected' : '' }}>IT Operation</option>
+                <option value="Full Stack Developer" {{ $perencanaan->jobdesk == 'Full Stack Developer' ? 'selected' : '' }}>Full Stack Developer</option>
+                <option value="Web Developer" {{ $perencanaan->jobdesk == 'Web Developer' ? 'selected' : '' }}>Web Developer</option>
+                <option value="Mobile Developer" {{ $perencanaan->jobdesk == 'Mobile Developer' ? 'selected' : '' }}>Mobile Developer</option>
+                <option value="Data Science" {{ $perencanaan->jobdesk == 'Data Science' ? 'selected' : '' }}>Data Science</option>
+                <option value="Data Analyst" {{ $perencanaan->jobdesk == 'Data Analyst' ? 'selected' : '' }}>Data Analyst</option>
+                <option value="System Analyst" {{ $perencanaan->jobdesk == 'System Analyst' ? 'selected' : '' }}>System Analyst</option>
+                <option value="UI/UX" {{ $perencanaan->jobdesk == 'UI/UX' ? 'selected' : '' }}>UI/UX</option>
+            </select>
         </div>
 
         <div class="mb-4">
             <label for="fee" class="block text-sm font-medium text-gray-700">Fee</label>
-            <input type="text" id="fee" name="fee" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3"
-    value="{{ $perencanaan->fee ? number_format($perencanaan->fee, 0, ',', '.') : '' }}">
-
+            <input type="text" id="fee" name="fee" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3 @error('fee') border-red-500 @enderror"
+                   value="{{ old('fee', $perencanaan->fee ? number_format($perencanaan->fee, 0, ',', '.') : '') }}">
+            @error('fee')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="flex gap-4 col-span-2">
@@ -45,8 +57,10 @@
     </form>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     const feeInput = document.getElementById('fee');
+    const form = document.querySelector('#editPerencanaanForm');
 
     // Fungsi untuk format ke Rupiah
     function formatRupiah(angka, prefix = 'Rp ') {
@@ -65,13 +79,55 @@
     // Format fee saat diketik
     feeInput.addEventListener('input', function (e) {
         e.target.value = formatRupiah(e.target.value);
+
+        // Validasi untuk memastikan fee tidak melebihi 1 Miliar
+        const numericFee = e.target.value.replace(/[^\d]/g, ''); // Hanya angka
+        if (parseInt(numericFee) > 1000000000) {
+            e.target.value = formatRupiah("1000000000"); // Set nilai maksimal jika lebih
+        }
     });
 
-    // Menghapus format "Rp" dan titik sebelum submit
-    document.querySelector('form').addEventListener('submit', function () {
-        const cleaned = feeInput.value.replace(/[^\d]/g, ''); // Menghapus "Rp" dan titik
-        feeInput.value = cleaned; // Pastikan hanya angka yang terkirim
+    // Validasi dan alert saat form disubmit
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // Mencegah pengiriman form untuk memeriksa validasi
+
+        const jobdesc = document.getElementById('jobdesc').value;
+        const start_date = document.getElementById('start_date').value;
+        const end_date = document.getElementById('end_date').value;
+        const numericFee = feeInput.value.replace(/[^\d]/g, ''); // Menghapus format
+
+        // Validasi input
+        if (!jobdesc || !start_date || !end_date) {
+            Swal.fire({
+                title: 'Perhatian!',
+                text: 'Mohon lengkapi semua kolom yang wajib diisi.',
+                icon: 'warning',
+                confirmButtonColor: '#2563eb',
+                confirmButtonText: 'Oke'
+            });
+            return; // Jika ada yang kosong, form tidak dikirim
+        }
+
+        if (parseInt(numericFee) > 1000000000) {
+            Swal.fire({
+                title: 'Perhatian!',
+                text: 'Fee melebihi batas maksimum Rp 1 Miliar.',
+                icon: 'warning',
+                confirmButtonColor: '#dc2626',
+                confirmButtonText: 'Tutup'
+            });
+        } else {
+            // Jika validasi lulus, tampilkan alert sukses dan kirim form
+            Swal.fire({
+                title: 'Berhasil!',
+                text: 'Perencanaan berhasil diperbarui.',
+                icon: 'success',
+                confirmButtonColor: '#2563eb',
+                confirmButtonText: 'Oke'
+            }).then(() => {
+                form.submit(); // Kirim form setelah sukses
+            });
+        }
     });
 </script>
-
 @endsection

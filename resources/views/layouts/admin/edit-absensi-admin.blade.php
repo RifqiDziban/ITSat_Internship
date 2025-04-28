@@ -20,15 +20,15 @@
                     </div>
                     <div>
                         <label for="jam_masuk" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Jam Masuk</label>
-                        <input type="time" name="jam_masuk" id="jam_masuk" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ $absensi->jam_masuk }}">
+                        <input type="time" name="jam_masuk" id="jam_masuk" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ old('jam_masuk', $absensi->jam_masuk) }}">
                     </div>
                     <div>
                         <label for="jam_keluar" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Jam Keluar</label>
-                        <input type="time" name="jam_keluar" id="jam_keluar" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ $absensi->jam_keluar }}">
+                        <input type="time" name="jam_keluar" id="jam_keluar" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ old('jam_keluar', $absensi->jam_keluar) }}">
                     </div>
                 </div>
                 <div class="relative h-12 pt-3 mb-4">
-                    <input type="date" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg w-full pl-10 p-5" name="tanggal" value="{{ $absensi->tanggal }}">
+                    <input type="date" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg w-full pl-10 p-5" name="tanggal" value="{{ old('tanggal', $absensi->tanggal) }}">
                 </div>
                 <div class="flex pt-5 justify-end gap-2">
                     <a href="{{ route('absensi-admin', ['userId' => $absensi->user_id]) }}">
@@ -42,10 +42,8 @@
                 </div>
             </div>
         </form>
-
     </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.getElementById('addUserForm').addEventListener('submit', function(e) {
