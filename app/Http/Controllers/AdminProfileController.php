@@ -40,7 +40,6 @@ class AdminProfileController extends Controller
             ]
         );
 
-        // Update password jika ada perubahan
         if ($request->password) {
             $user = Auth::user();
             $user->password = Hash::make($request->password);

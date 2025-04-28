@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
         <h2 class="text-lg sm:text-xl font-bold mb-2">Edit Log Kegiatan</h2>
-        
+
         <form action="#" method="POST">
             @csrf
             <div class="space-y-6">

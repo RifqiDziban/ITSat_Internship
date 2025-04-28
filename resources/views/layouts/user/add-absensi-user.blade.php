@@ -6,8 +6,10 @@
         <h2 class="text-lg sm:text-xl font-bold mb-2">Absensi</h2>
         <p class="text-sm sm:text-base text-gray-600 mb-6">Tambah Data Kehadiran</p>
 
-        <form id="form-absensi">
-            @csrf
+        <!-- Form to add attendance -->
+        <form action="{{ route('store-absensi-user') }}" method="POST">
+            @csrf  <!-- CSRF protection -->
+
             <div class="space-y-6">
                 <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
                     <div>
@@ -59,61 +61,95 @@
                 </div>
             </div>
         </form>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            $(document).ready(function () {
+                // Submit form pakai AJAX
+                $('form').on('submit', function (e) {
+                    e.preventDefault(); // Prevent default form submission
+
+                    // Reset border dan pesan error sebelumnya
+                    $('input, select').removeClass('border-red-500');
+                    $('span.text-red-500').remove();
+
+                    // Ambil data dari form
+                    let formData = new FormData(this);
+                    let actionUrl = $(this).attr('action');
+
+                    let isValid = true;
+
+                    // Validasi keterangan, jam masuk, jam keluar, tanggal
+                    if ($('#keterangan').val() === "") {
+                        isValid = false;
+                        $('#keterangan').addClass('border-red-500');
+                        $('#keterangan').after('<span class="text-red-500 text-sm">Keterangan harus diisi</span>');
+                    }
+
+                    if ($('#jam_masuk').val() === "") {
+                        isValid = false;
+                        $('#jam_masuk').addClass('border-red-500');
+                        $('#jam_masuk').after('<span class="text-red-500 text-sm">Jam masuk harus diisi</span>');
+                    }
+
+                    if ($('#jam_keluar').val() === "") {
+                        isValid = false;
+                        $('#jam_keluar').addClass('border-red-500');
+                        $('#jam_keluar').after('<span class="text-red-500 text-sm">Jam keluar harus diisi</span>');
+                    }
+
+                    if ($('input[name="tanggal"]').val() === "") {
+                        isValid = false;
+                        $('input[name="tanggal"]').addClass('border-red-500');
+                        $('input[name="tanggal"]').after('<span class="text-red-500 text-sm">Tanggal harus diisi</span>');
+                    }
+
+                    if (!isValid) {
+                        Swal.fire({
+                            title: 'Perhatian!',
+                            text: 'Mohon lengkapi semua kolom yang wajib diisi.',
+                            icon: 'warning',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'Oke',
+                        });
+                        return; // Stop form submission if validation fails
+                    }
+
+                    // Jika validasi lulus, lanjutkan dengan AJAX
+                    $.ajax({
+                        url: actionUrl,
+                        method: 'POST',
+                        data: formData,
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+                            // Jika sukses, tampilkan pemberitahuan
+                            Swal.fire({
+                                title: 'Data Telah Ditambahkan',
+                                text: 'Absensi berhasil disimpan.',
+                                icon: 'success',
+                                confirmButtonColor: '#2563eb',
+                                confirmButtonText: 'Oke',
+                                timer: 2500,
+                                timerProgressBar: true
+                            }).then(() => {
+                                // Kembali ke halaman absensi-user setelah notifikasi
+                                window.location.href = '{{ route("absensi-user") }}';
+                            });
+                        },
+                        error: function (xhr) {
+                            // Tangani error jika ada
+                            Swal.fire({
+                                title: 'Gagal!',
+                                text: 'Terjadi kesalahan saat menyimpan data.',
+                                icon: 'error',
+                                confirmButtonColor: '#dc2626',
+                                confirmButtonText: 'Tutup'
+                            });
+                        }
+                    });
+                });
+            });
+        </script>
     </div>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const form = document.getElementById('form-absensi');
-
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-
-            try {
-                const response = await fetch("{{ route('store-absensi-user') }}", {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: formData
-                });
-
-                if (response.ok) {
-                    const result = await response.json();
-
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Berhasil!',
-                        text: result.message || 'Data absensi berhasil ditambahkan!',
-                        confirmButtonText: 'OK'
-                    }).then(() => {
-                        window.location.href = "{{ route('absensi-user') }}";
-                    });
-
-                } else if (response.status === 422) {
-                    const data = await response.json();
-                    let messages = Object.values(data.errors).flat().join('<br>');
-
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Validasi Gagal',
-                        html: messages
-                    });
-                } else {
-                    throw new Error('Terjadi kesalahan saat menyimpan data');
-                }
-
-            } catch (error) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error!',
-                    text: error.message
-                });
-            }
-        });
-    });
-</script>
 </div>
 @endsection

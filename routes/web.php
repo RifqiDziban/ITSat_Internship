@@ -76,7 +76,8 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/absensi/{userId}', [AbsensiAdminController::class, 'index'])->name('absensi-admin');
     Route::get('/admin/absensi/{id}/edit', [AbsensiAdminController::class, 'edit'])->name('edit-absensi-admin');
     Route::put('/admin/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
-    Route::delete('/admin/absensi/{id}', [AbsensiAdminController::class, 'destroy'])->name('admin.absensi.destroy');
+    Route::delete('/absensi-admin/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
+
 
     Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
