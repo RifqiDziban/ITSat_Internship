@@ -22,22 +22,29 @@ class AdminPerencanaanController extends Controller
     public function update(Request $request, $id)
     {
         $perencanaan = Perencanaan::findOrFail($id);
+        $fee = preg_replace('/[^0-9]/', '', $request->fee);
 
-        // Menghapus format "Rp" dan titik
-        $fee = preg_replace('/[^0-9]/', '', $request->fee); // Hanya angka yang dipertahankan
+        if (empty($fee)) {
+            $fee = null;
+        }
+
+        if ($fee > 1000000000) {
+            return redirect()->back()->withErrors(['fee' => 'Fee melebihi batas maksimum Rp 1 Miliar'])->withInput();
+        }
 
         $perencanaan->update([
-            'fee' => $fee
+            'jobdesk' => $request->jobdesc,
+            'tanggal_mulai' => $request->start_date,
+            'tanggal_akhir' => $request->end_date,
+            'fee' => $fee,
         ]);
 
-        return response()->json(['message' => 'Perencanaan berhasil diperbarui.']);
+        return redirect()->route('daftar-perencanaan');
     }
 
     public function destroy($id)
     {
-        $perencanaan = Perencanaan::findOrFail($id);
-        $perencanaan->delete();
-
-        return response()->json(['message' => 'Data perencanaan berhasil dihapus.']);
+        Perencanaan::destroy($id);
+        return redirect()->route('daftar-perencanaan');
     }
 }
