@@ -13,8 +13,8 @@
                 <input type="text" id="nama" name="nama" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3 bg-gray-100" value="{{ $perencanaan->user->name }}" disabled>
             </div>
             <div class="mb-4">
-                <label for="jobdesk" class="block text-sm font-medium text-gray-700">Jobdesk</label>
-                <select id="jobdesk" name="jobdesk" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3">
+                <label for="jobdesc" class="block text-sm font-medium text-gray-700">jobdesk</label>
+                <select id="jobdesc" name="jobdesc" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3">
                     <option value="">-- Pilih Jobdesk --</option>
                     <option value="IT Support" {{ $perencanaan->jobdesk == 'IT Support' ? 'selected' : '' }}>IT Support</option>
                     <option value="IT Operation" {{ $perencanaan->jobdesk == 'IT Operation' ? 'selected' : '' }}>IT Operation</option>
@@ -61,9 +61,8 @@
     const feeInput = document.getElementById('fee');
     const form = document.querySelector('#editPerencanaanForm');
 
-    // Fungsi untuk format ke Rupiah
     function formatRupiah(angka, prefix = 'Rp ') {
-        const numberString = angka.replace(/[^\d]/g, ''); // Hapus karakter selain angka
+        const numberString = angka.replace(/[^\d]/g, ''); 
         const sisa = numberString.length % 3;
         let rupiah = numberString.substr(0, sisa);
         const ribuan = numberString.substr(sisa).match(/\d{3}/g);
@@ -75,28 +74,24 @@
         return prefix + rupiah;
     }
 
-    // Format fee saat diketik
     feeInput.addEventListener('input', function (e) {
         e.target.value = formatRupiah(e.target.value);
 
-        // Validasi untuk memastikan fee tidak melebihi 1 Miliar
-        const numericFee = e.target.value.replace(/[^\d]/g, ''); // Hanya angka
+        const numericFee = e.target.value.replace(/[^\d]/g, ''); 
         if (parseInt(numericFee) > 1000000000) {
-            e.target.value = formatRupiah("1000000000"); // Set nilai maksimal jika lebih
+            e.target.value = formatRupiah("1000000000"); 
         }
     });
 
-    // Validasi dan alert saat form disubmit
     form.addEventListener('submit', function (e) {
-        e.preventDefault(); // Mencegah pengiriman form untuk memeriksa validasi
+        e.preventDefault(); 
 
-        const jobdesk = document.getElementById('jobdesk').value;
+        const jobdesc = document.getElementById('jobdesc').value;
         const start_date = document.getElementById('start_date').value;
         const end_date = document.getElementById('end_date').value;
-        const numericFee = feeInput.value.replace(/[^\d]/g, ''); // Menghapus format
+        const numericFee = feeInput.value.replace(/[^\d]/g, ''); 
 
-        // Validasi input
-        if (!jobdesk || !start_date || !end_date) {
+        if (!jobdesc || !start_date || !end_date) {
             Swal.fire({
                 title: 'Perhatian!',
                 text: 'Mohon lengkapi semua kolom yang wajib diisi.',
@@ -104,7 +99,7 @@
                 confirmButtonColor: '#2563eb',
                 confirmButtonText: 'Oke'
             });
-            return; // Jika ada yang kosong, form tidak dikirim
+            return;
         }
 
         if (parseInt(numericFee) > 1000000000) {
@@ -116,7 +111,6 @@
                 confirmButtonText: 'Tutup'
             });
         } else {
-            // Jika validasi lulus, tampilkan alert sukses dan kirim form
             Swal.fire({
                 title: 'Berhasil!',
                 text: 'Perencanaan berhasil diperbarui.',
@@ -124,7 +118,7 @@
                 confirmButtonColor: '#2563eb',
                 confirmButtonText: 'Oke'
             }).then(() => {
-                form.submit(); // Kirim form setelah sukses
+                form.submit(); 
             });
         }
     });
