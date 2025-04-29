@@ -15,24 +15,24 @@
         <table class="w-full table-auto">
             <thead>
                 <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
-                    <th class="py-3 px-6 text-left">No</th>
-                    <th class="py-3 px-6 text-left">Tanggal</th>
-                    <th class="py-3 px-6 text-left">Nama</th>
-                    <th class="py-3 px-6 text-left">Jam Masuk</th>
-                    <th class="py-3 px-6 text-left">Jam Keluar</th>
-                    <th class="py-3 px-6 text-left">Keterangan</th>
+                    <th class="py-3 px-6 text-start">No</th>
+                    <th class="py-3 px-6 text-start">Nama</th>
+                    <th class="py-3 px-6 text-start">Tanggal</th>
+                    <th class="py-3 px-6 text-start">Jam Masuk</th>
+                    <th class="py-3 px-6 text-start">Jam Keluar</th>
+                    <th class="py-3 px-6 text-center">Keterangan</th>
                     <th class="py-3 px-6 text-center">Actions</th>
                 </tr>
             </thead>
             <tbody class="text-gray-600 text-sm font-light">
                 @foreach ($absensis as $absensi)
                 <tr class="border-b border-gray-200 hover:bg-gray-100">
-                    <td class="py-3 px-6 text-left">{{ $loop->iteration }}</td>
-                    <td class="py-3 px-6 text-left">{{ $absensi->tanggal }}</td>
-                    <td class="py-3 px-6 text-left">{{ $absensi->user->name }}</td>
-                    <td class="py-3 px-6 text-left">{{ $absensi->jam_masuk }}</td>
-                    <td class="py-3 px-6 text-left">{{ $absensi->jam_keluar }}</td>
-                    <td class="py-3 px-6 text-left">{{ $absensi->keterangan }}</td>
+                    <td class="py-3 px-6 text-start">{{ $loop->iteration }}</td>
+                    <td class="py-3 px-6 text-start">{{ $absensi->user->name }}</td>
+                    <td class="py-3 px-6 text-start">{{ \Carbon\Carbon::parse($absensi->tanggal)->translatedFormat('d F Y') }}</td>
+                    <td class="py-3 px-6 text-start">{{ $absensi->jam_masuk }}</td>
+                    <td class="py-3 px-6 text-start">{{ $absensi->jam_keluar }}</td>
+                    <td class="py-3 px-6 text-center">{{ $absensi->keterangan }}</td>
                     <td class="py-3 px-6 text-center">
                         <div class="flex item-center justify-center">
                             <a href="{{ route('edit-absensi-admin', $absensi->id) }}" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110" title="Edit">
