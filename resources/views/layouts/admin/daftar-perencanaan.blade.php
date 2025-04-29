@@ -1,4 +1,3 @@
-{{-- resources/views/layouts/admin/daftar-perencanaan.blade.php --}}
 @extends('components.admin-layout')
 
 @section('content')
@@ -17,7 +16,10 @@
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
-                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            No
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">
                             Nama
                         </th>
                         <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -38,6 +40,7 @@
                 <tbody class="bg-white divide-y divide-gray-200">
                     @foreach ($perencanaans as $perencanaan)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
+                            <td class="px-6 py-4 text-start">{{ $loop->iteration }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">
@@ -56,7 +59,17 @@
                                 {{ $perencanaan->fee ? 'Rp ' . number_format($perencanaan->fee, 0, ',', '.') : '-' }}
                             </td>
 
-                            <td class="px-6 py-4 text-center text-sm text-gray-900">{{ $perencanaan->tanggal_mulai }} sd {{ $perencanaan->tanggal_akhir }}</td>
+                            <td class="px-6 py-4 text-center text-sm text-gray-900">
+                                <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                                    <span class="inline-flex items-center justify-center bg-blue-600 text-white text-sm font-semibold px-4 py-1 rounded-full min-w-[120px] text-center">
+                                        {{ \Carbon\Carbon::parse($perencanaan->tanggal_mulai)->format('d-m-Y') }}
+                                    </span>
+                                    <span class="text-sm">s.d</span>
+                                    <span class="inline-flex items-center justify-center bg-emerald-400 text-white text-sm font-semibold px-4 py-1 rounded-full min-w-[120px] text-center">
+                                        {{ \Carbon\Carbon::parse($perencanaan->tanggal_akhir)->format('d-m-Y') }}
+                                    </span>
+                                </div>
+                            </td>
                             <td class="px-6 py-4 text-center text-sm font-medium">
                                 <a href="{{ route('edit-perencanaan', $perencanaan->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
                                 <form action="{{ route('admin.perencanaan.destroy', $perencanaan->id) }}" method="POST" class="inline" id="delete-form-{{ $perencanaan->id }}">

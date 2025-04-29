@@ -124,11 +124,10 @@
     </aside>
 
     <div class="relative w-full flex flex-col h-screen overflow-y-hidden">
-        <!-- Desktop Header -->
         <header class="w-full items-center bg-white py-2 px-6 hidden sm:flex">
             <div class="w-1/2"></div>
             <div x-data="{ isOpen: false }" class="relative w-1/2 flex justify-end">
-                <button @click="isOpen = !isOpen" class="relative z-10 w-12 h-12 rounded-full overflow-hidden border-4 border-gray-400 hover:border-gray-300 focus:border-gray-300 focus:outline-none">
+                <button @click="isOpen = !isOpen" class="relative z-10 w-12 h-12 rounded-full overflow-hidden border-2 border-gray-400 hover:border-gray-300 focus:border-gray-300 focus:outline-none">
                     <img
                         class="object-cover w-full h-full"
                         src="{{ auth()->user()->profile && auth()->user()->profile->photo_profile
@@ -136,14 +135,20 @@
                             : 'https://via.placeholder.com/100' }}"
                         alt="Foto {{ auth()->user()->name }}">
                 </button>
-                <div x-show="isOpen" class="absolute w-32 bg-white rounded-lg shadow-lg py-2 mt-16">
-                    <a href="{{ route('profile-admin') }}" class="block px-4 py-2 account-link hover:text-white">Account</a>
-                    <a href="/" class="block px-4 py-2 account-link hover:text-white">Sign Out</a>
+                <div x-show="isOpen" class="absolute right-0 w-40 bg-white rounded-lg shadow-lg py-2 mt-4 z-50">
+                    <a href="{{ route('profile-admin') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-500 hover:text-white transition rounded-t-lg">
+                        <i class="fas fa-user mr-2"></i> Account
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-500 hover:text-white transition rounded-b-lg">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                        </button>
+                    </form>
                 </div>
             </div>
         </header>
 
-        <!-- Mobile Header & Nav -->
         <header x-data="{ isOpen: false }" class="w-full bg-sidebar py-5 px-6 sm:hidden">
             <div class="flex items-center justify-between">
                 <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">User</a>
@@ -153,7 +158,6 @@
                 </button>
             </div>
 
-            <!-- Dropdown Nav -->
             <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
                 <a href="{{ route('dashboard-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
@@ -174,7 +178,7 @@
                         <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                     </button>
                     <div x-show="open" class="pl-8">
-                        <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href="{{ route('data-absen-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                             <i class="fas fa-user-check mr-3"></i> Absensi
                         </a>
                         <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
@@ -204,6 +208,12 @@
                     <i class="fas fa-users mr-3"></i>
                     Data Users
                 </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <i class="fas fa-sign-out-alt mr-3"></i> Logout
+                    </button>
+                </form>
             </nav>
         </header>
         <div class="w-full h-screen overflow-x-hidden border-t flex flex-col">

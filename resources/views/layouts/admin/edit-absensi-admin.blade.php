@@ -3,8 +3,8 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
-        <h2 class="text-lg sm:text-xl font-bold mb-2">Absensi</h2>
-        <p class="text-sm sm:text-base text-gray-600 mb-6">Data Kehadiran</p>
+        <h2 class="text-lg sm:text-xl font-bold mb-2">Edit Absensi</h2>
+        <p class="text-sm sm:text-base text-gray-600 mb-6">Kelola Data Kehadiran User</p>
         <form action="{{ route('update-absensi-admin', $absensi->id) }}" method="POST">
             @csrf
             @method('PUT')
@@ -32,12 +32,12 @@
                 </div>
                 <div class="flex pt-5 justify-end gap-2">
                     <a href="{{ route('absensi-admin', ['userId' => $absensi->user_id]) }}">
-                        <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-                            Kembali
+                        <button type="button" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-900 transition duration-300">
+                            Batal
                         </button>
                     </a>
-                    <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
-                        Simpan
+                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-900 transition">
+                        Simpan Perubahan
                     </button>
                 </div>
             </div>
@@ -62,7 +62,6 @@
             })
             .then(response => {
                 if (!response.ok) {
-                    // validasi gagal
                     return response.json().then(data => {
                         throw data;
                     });
@@ -81,7 +80,6 @@
                 });
             })
             .catch(error => {
-                // Kalau error validasi
                 let messages = '';
                 if (error.errors) {
                     Object.values(error.errors).forEach(function(msgArray) {
