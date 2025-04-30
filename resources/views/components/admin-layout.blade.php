@@ -101,7 +101,7 @@
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('daftar-penilaian-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
                         <i class="fas fa-graduation-cap mr-3"></i> Nilai
                     </a>
                     <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
