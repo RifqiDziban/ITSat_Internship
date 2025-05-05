@@ -35,16 +35,14 @@
                             Nama
                         </th>
                         <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Detail
+                            Data Absen
                         </th>
                     </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-200">
                     @foreach ($users as $user)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
-                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
-                                {{ $loop->iteration }}
-                            </td>
+                            <td class="px-6 py-4 text-start">{{ $loop->iteration }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">
@@ -59,7 +57,7 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('absensi-admin', $user->id) }}" class="text-blue-600 hover:text-blue-900">Detail</a>
+                                <a href="{{ route('absensi-admin', $user->id) }}" class="text-blue-600 hover:text-blue-900">Lihat</a>
                             </td>
                         </tr>
                     @endforeach

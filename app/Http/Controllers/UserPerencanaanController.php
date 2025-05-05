@@ -1,11 +1,9 @@
 <?php
 
-// app/Http/Controllers/UserPerencanaanController.php
-
 namespace App\Http\Controllers;
 
-use App\Models\Perencanaan;
 use Illuminate\Http\Request;
+use App\Models\Perencanaan;
 
 class UserPerencanaanController extends Controller
 {
@@ -16,9 +14,10 @@ class UserPerencanaanController extends Controller
         return view('layouts.user.perencanaan-user', compact('perencanaans'));
     }
 
-    public function create()
+    public function lengkapi()
     {
-        return view('layouts.user.add-perencanaan');
+        $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
+        return view('layouts.user.lengkapi-perencanaan', compact('perencanaan'));
     }
 
     public function store(Request $request)
@@ -26,7 +25,7 @@ class UserPerencanaanController extends Controller
         $validated = $request->validate([
             'jobdesk' => 'required|string',
             'tanggal_mulai' => 'required|date',
-            'tanggal_akhir' => 'required|date',
+            'tanggal_akhir' => 'required|date|after_or_equal:tanggal_mulai',
         ]);
 
         Perencanaan::create([
@@ -36,6 +35,20 @@ class UserPerencanaanController extends Controller
             'tanggal_akhir' => $validated['tanggal_akhir'],
         ]);
 
-        return redirect()->route('perencanaan-user');
+        return redirect()->route('perencanaan-user')->with('success', 'Perencanaan berhasil disimpan.');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'jobdesk' => 'required|string',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_akhir' => 'required|date|after_or_equal:tanggal_mulai',
+        ]);
+
+        $perencanaan = Perencanaan::where('user_id', auth()->id())->findOrFail($id);
+        $perencanaan->update($validated);
+
+        return redirect()->route('perencanaan-user')->with('success', 'Perencanaan berhasil diperbarui.');
     }
 }
