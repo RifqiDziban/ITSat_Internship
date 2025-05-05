@@ -5,9 +5,12 @@
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
         <h1 class="text-lg font-semibold text-gray-800 mb-4 md:mb-0">Perencanaan Kegiatan</h1>
-        <button onclick="window.location.href = '{{ route('perencanaan.create') }}'" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
-            Lengkapi
-        </button>
+
+        @if($perencanaans->isEmpty())
+            <button onclick="window.location.href = '{{ route('user.perencanaan.lengkapi') }}'" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+                Lengkapi
+            </button>
+        @endif
     </div>
 
     <div class="overflow-x-auto bg-white rounded-lg shadow">

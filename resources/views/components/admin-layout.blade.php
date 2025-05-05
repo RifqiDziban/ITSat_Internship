@@ -87,7 +87,7 @@
                     <a href="{{ route('data-absen-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
                         <i class="fas fa-user-check mr-3"></i> Absensi
                     </a>
-                    <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('jurnal-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                     </a>
                 </div>

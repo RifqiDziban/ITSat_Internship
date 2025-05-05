@@ -16,6 +16,10 @@ use App\Http\Controllers\AbsensiAdminController;
 use App\Http\Controllers\AdminPenilaianController;
 use App\Http\Controllers\AdminPerencanaanController;
 use App\Http\Controllers\UserPerencanaanController;
+
+use App\Http\Controllers\JurnalUserController;
+use App\Http\Controllers\JurnalAdminController;
+
 use Illuminate\Support\Facades\Auth;
 
 // Halaman login
@@ -39,19 +43,22 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
 
     Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('dashboard-user');
 
-    Route::get('/user/log-kegiatan', [UserLogKegiatanController::class, 'index'])->name('log-kegiatan-user');
-
     Route::get('/perencanaan-user', [UserPerencanaanController::class, 'index'])->name('perencanaan-user');
-    Route::get('/perencanaan-user/add', [UserPerencanaanController::class, 'create'])->name('perencanaan.create');
-    Route::post('/perencanaan-user', [UserPerencanaanController::class, 'store'])->name('user.perencanaan.store');
+    Route::get('/user/lengkapi-perencanaan', [UserPerencanaanController::class, 'lengkapi'])->name('user.perencanaan.lengkapi');
+    Route::post('/user/perencanaan', [UserPerencanaanController::class, 'store'])->name('user.perencanaan.store');
+    Route::put('/user/perencanaan/{id}', [UserPerencanaanController::class, 'update'])->name('user.perencanaan.update');
 
     Route::get('/user/absensi', [AbsensiUserController::class, 'index'])->name('absensi-user');
     Route::get('/user/absensi/create', [AbsensiUserController::class, 'create'])->name('add-absensi-user');
     Route::post('/user/absensi', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
 
-    Route::get('/user/jurnal', [UserLogKegiatanController::class, 'viewJurnal'])->name('jurnal-user');
-    Route::get('/user/jurnal/add', [UserLogKegiatanController::class, 'createJurnal'])->name('add-jurnal-user');
-    Route::get('/user/jurnal/edit', [UserLogKegiatanController::class, 'editJurnal'])->name('edit-jurnal-user');
+    Route::get('/jurnal-user', [JurnalUserController::class, 'index'])->name('jurnal-user');
+    Route::post('/jurnal-user', [JurnalUserController::class, 'store'])->name('jurnal-user.store');
+    Route::put('/jurnal-user/{id}/{pekan}', [JurnalUserController::class, 'update'])->name('jurnal-user.update');
+
+    Route::get('/jurnal-user/{id}/{pekan}/detail', [JurnalUserController::class, 'detail'])->name('jurnal-user.detail');
+
+    Route::get('/jurnal-user/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
 
     Route::get('/user/penilaian', [UserPenilaianController::class, 'index'])->name('penilaian-user');
     Route::get('/user/nilai', [UserPenilaianController::class, 'viewNilai'])->name('nilai-user');
@@ -79,8 +86,8 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::put('/admin/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
     Route::delete('/absensi-admin/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
 
-    Route::get('/admin/daftar-penilaian', [AdminPenilaianController::class, 'index'])->name('daftar-penilaian-admin');
 
+    Route::get('/admin/daftar-penilaian', [AdminPenilaianController::class, 'index'])->name('daftar-penilaian-admin');
     Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
@@ -89,4 +96,9 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('/jurnal-admin', [JurnalAdminController::class, 'index'])->name('jurnal-admin');
+    Route::get('/jurnal-admin/{id}', [JurnalAdminController::class, 'show'])->name('admin.jurnal-detail');
+    Route::post('/jurnal-admin/{id}/komentar', [JurnalAdminController::class, 'storeKomentar'])->name('admin.store-komentar');
+
 });

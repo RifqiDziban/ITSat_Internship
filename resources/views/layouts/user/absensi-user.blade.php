@@ -10,11 +10,6 @@
                     +
                 </button>
             </a>
-            <a href="{{ route('log-kegiatan-user') }}">
-                <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-                    Kembali
-                </button>
-            </a>
         </div>
     </div>
 

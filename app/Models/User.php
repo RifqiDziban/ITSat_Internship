@@ -39,4 +39,15 @@ class User extends Authenticatable
     {
         return $this->hasMany(Absensi::class);
     }
+
+    public function perencanaan()
+    {
+        return $this->hasOne(Perencanaan::class);
+    }
+
+    public function jurnals()
+    {
+        return $this->hasMany(Jurnal::class);
+    }
+
 }

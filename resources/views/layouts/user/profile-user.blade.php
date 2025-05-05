@@ -89,9 +89,11 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
     $(document).ready(function () {
+        // Submit form pakai AJAX
         $('#profileForm').on('submit', function (e) {
             e.preventDefault();
 
+            // Reset border dan pesan error sebelumnya
             $('input, select').removeClass('border-red-500');
             $('span.text-red-500').remove();
 
@@ -138,6 +140,7 @@
             });
         });
 
+        // ✅ Preview foto langsung saat dipilih
         $('#photoProfile').on('change', function (e) {
             const [file] = this.files;
             if (file) {
