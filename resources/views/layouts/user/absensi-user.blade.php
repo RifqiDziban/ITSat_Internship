@@ -22,6 +22,7 @@
                     <th class="py-3 px-6 text-start">Jam Masuk</th>
                     <th class="py-3 px-6 text-start">Jam Keluar</th>
                     <th class="py-3 px-6 text-center">Keterangan</th>
+                    <th class="py-3 px-6 text-start">Catatan</th>
                 </tr>
             </thead>
             <tbody class="text-gray-600 text-sm font-light">
@@ -32,6 +33,7 @@
                         <td class="py-3 px-6 text-start">{{ $absensi->jam_masuk }}</td>
                         <td class="py-3 px-6 text-start">{{ $absensi->jam_keluar }}</td>
                         <td class="py-3 px-6 text-center">{{ $absensi->keterangan }}</td>
+                        <td class="py-3 px-6 text-start">{{ $absensi->catatan }}</td>
                     </tr>
                 @endforeach
             </tbody>

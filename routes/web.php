@@ -13,7 +13,7 @@ use App\Http\Controllers\UserPenilaianController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\AbsensiUserController;
 use App\Http\Controllers\AbsensiAdminController;
-
+use App\Http\Controllers\AdminPenilaianController;
 use App\Http\Controllers\AdminPerencanaanController;
 use App\Http\Controllers\UserPerencanaanController;
 
@@ -60,6 +60,7 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
 
     Route::get('/jurnal-user/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
 
+    Route::get('/user/penilaian', [UserPenilaianController::class, 'index'])->name('penilaian-user');
     Route::get('/user/nilai', [UserPenilaianController::class, 'viewNilai'])->name('nilai-user');
     Route::get('/user/sertifikat', [UserPenilaianController::class, 'viewSertifikat'])->name('sertifikat-user');
 });
@@ -85,6 +86,8 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::put('/admin/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
     Route::delete('/absensi-admin/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
 
+
+    Route::get('/admin/daftar-penilaian', [AdminPenilaianController::class, 'index'])->name('daftar-penilaian-admin');
     Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');

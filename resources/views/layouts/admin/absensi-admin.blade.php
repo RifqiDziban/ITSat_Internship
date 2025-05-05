@@ -21,6 +21,7 @@
                     <th class="py-3 px-6 text-start">Jam Masuk</th>
                     <th class="py-3 px-6 text-start">Jam Keluar</th>
                     <th class="py-3 px-6 text-center">Keterangan</th>
+                    <th class="py-3 px-6 text-start">Catatan</th>
                     <th class="py-3 px-6 text-center">Actions</th>
                 </tr>
             </thead>
@@ -33,6 +34,7 @@
                     <td class="py-3 px-6 text-start">{{ $absensi->jam_masuk }}</td>
                     <td class="py-3 px-6 text-start">{{ $absensi->jam_keluar }}</td>
                     <td class="py-3 px-6 text-center">{{ $absensi->keterangan }}</td>
+                    <td class="py-3 px-6 text-start">{{ $absensi->catatan }}</td>
                     <td class="py-3 px-6 text-center">
                         <div class="flex item-center justify-center">
                             <a href="{{ route('edit-absensi-admin', $absensi->id) }}" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110" title="Edit">
@@ -54,7 +56,6 @@
     </div>
 </div>
 
-<!-- SweetAlert -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     @if(session('success'))
