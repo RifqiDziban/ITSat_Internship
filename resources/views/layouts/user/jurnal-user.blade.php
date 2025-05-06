@@ -45,6 +45,7 @@
                                     <span class="text-gray-500">{{ $jurnal['action'] }}</span>
                                 @endif
                             </td>
+
                         </tr>
                     @endforeach
                 </tbody>
