@@ -55,9 +55,7 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
     Route::get('/jurnal-user', [JurnalUserController::class, 'index'])->name('jurnal-user');
     Route::post('/jurnal-user', [JurnalUserController::class, 'store'])->name('jurnal-user.store');
     Route::put('/jurnal-user/{id}/{pekan}', [JurnalUserController::class, 'update'])->name('jurnal-user.update');
-
     Route::get('/jurnal-user/{id}/{pekan}/detail', [JurnalUserController::class, 'detail'])->name('jurnal-user.detail');
-
     Route::get('/jurnal-user/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
 
     Route::get('/user/penilaian', [UserPenilaianController::class, 'index'])->name('penilaian-user');
@@ -97,8 +95,15 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
+
     Route::get('/jurnal-admin', [JurnalAdminController::class, 'index'])->name('jurnal-admin');
-    Route::get('/jurnal-admin/{id}', [JurnalAdminController::class, 'show'])->name('admin.jurnal-detail');
+    Route::get('/jurnal-admin/{id}/list', [JurnalAdminController::class, 'show'])->name('admin.list-jurnal');
+    Route::get('/jurnal-admin/{id}/detail', [JurnalAdminController::class, 'showDetail'])->name('admin.detail-jurnal');
+    Route::get('/jurnal-admin/{id}/komentar', [JurnalAdminController::class, 'komentarForm'])->name('admin.komentar');
     Route::post('/jurnal-admin/{id}/komentar', [JurnalAdminController::class, 'storeKomentar'])->name('admin.store-komentar');
+    Route::get('/jurnal-admin/{id}/edit-komentar', [JurnalAdminController::class, 'editKomentar'])->name('admin.edit-komentar');
+    Route::put('/jurnal-admin/{id}/update-komentar', [JurnalAdminController::class, 'updateKomentar'])->name('admin.update-komentar');
+    Route::delete('/jurnal-admin/{id}/delete-komentar', [JurnalAdminController::class, 'deleteKomentar'])->name('admin.delete-komentar');
+
 
 });

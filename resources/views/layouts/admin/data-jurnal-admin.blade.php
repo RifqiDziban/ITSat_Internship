@@ -36,7 +36,7 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('admin.jurnal-detail', $user->id) }}" class="text-blue-600 hover:text-blue-900">Lihat Jurnal</a>
+                                <a href="{{ route('admin.list-jurnal', $user->id) }}" class="text-blue-600 hover:text-blue-900">View</a>
                             </td>
                         </tr>
                     @endforeach
