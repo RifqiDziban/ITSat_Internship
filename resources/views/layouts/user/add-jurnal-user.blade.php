@@ -7,10 +7,10 @@
             {{ isset($jurnal) ? 'Edit Log Kegiatan' : 'Tambah Log Kegiatan' }}
         </h2>
 
-        <form action="{{ isset($jurnal) ? route('jurnal-user.update', ['id' => $jurnal->id, 'pekan' => $jurnal->pekan_ke]) : route('jurnal-user.store') }}" method="POST">
+        <form action="{{ isset($jurnal) ? route('jurnal-user.update', ['id' => $jurnal->id, 'pekan' => $jurnal->pekan_ke]) : route('jurnal-user.store') }}" method="POST" id="jurnalForm">
             @csrf
             @if(isset($jurnal))
-                @method('PUT') <!-- Menandakan update data -->
+                @method('PUT')
             @endif
             <div class="space-y-6">
                 <!-- Hidden input for perencanaan_id -->
@@ -50,18 +50,23 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="task" class="block text-sm font-medium text-gray-700 mb-2">Task</label>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="task" class="block text-sm font-medium text-gray-700">Task</label>
+                            <button type="button" id="editTaskBtn" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                <i class="fas fa-edit mr-1"></i> Edit
+                            </button>
+                        </div>
                         <div class="relative">
-                            <textarea name="task" id="task" rows="4" 
-                                class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" 
-                                required>{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
+                            <textarea name="task" id="task" rows="4"
+                                class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-gray-100"
+                                required readonly>{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex pt-5 justify-end gap-2">
                     <a href="{{ route('jurnal-user') }}">
-                        <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                        <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
                             Kembali
                         </button>
                     </a>
@@ -71,6 +76,96 @@
                 </div>
             </div>
         </form>
+
+        <!-- SweetAlert Script -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function () {
+                // Fungsi untuk mengaktifkan/menonaktifkan edit task
+                $('#editTaskBtn').click(function() {
+                    const textarea = $('#task');
+                    const isReadonly = textarea.prop('readonly');
+
+                    if (isReadonly) {
+                        textarea.prop('readonly', false)
+                               .removeClass('bg-gray-100')
+                               .addClass('bg-white');
+                        $(this).html('<i class="fas fa-times mr-1"></i> Batal');
+                    } else {
+                        textarea.prop('readonly', true)
+                               .removeClass('bg-white')
+                               .addClass('bg-gray-100');
+                        $(this).html('<i class="fas fa-edit mr-1"></i> Edit');
+                    }
+                });
+
+                // Submit form pakai AJAX
+                $('#jurnalForm').on('submit', function (e) {
+                    e.preventDefault();
+
+                    // Reset border dan pesan error sebelumnya
+                    $('textarea').removeClass('border-red-500');
+                    $('span.text-red-500').remove();
+
+                    // Ambil data dari form
+                    let formData = new FormData(this);
+                    let actionUrl = $(this).attr('action');
+                    let isEdit = {{ isset($jurnal) ? 'true' : 'false' }};
+
+                    let isValid = true;
+
+                    // Validasi task
+                    if ($('#task').val().trim() === "") {
+                        isValid = false;
+                        $('#task').addClass('border-red-500');
+                        $('#task').after('<span class="text-red-500 text-sm">Task harus diisi</span>');
+                    }
+
+                    if (!isValid) {
+                        Swal.fire({
+                            title: 'Perhatian!',
+                            text: 'Mohon lengkapi semua kolom yang wajib diisi.',
+                            icon: 'warning',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'Oke',
+                        });
+                        return;
+                    }
+
+                    // Jika validasi lulus, lanjutkan dengan AJAX
+                    $.ajax({
+                        url: actionUrl,
+                        method: isEdit ? 'PUT' : 'POST',
+                        data: formData,
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+                            Swal.fire({
+                                title: isEdit ? 'Data Telah Diperbarui' : 'Data Telah Ditambahkan',
+                                text: isEdit ? 'Jurnal berhasil diperbarui.' : 'Jurnal berhasil disimpan.',
+                                icon: 'success',
+                                confirmButtonColor: '#2563eb',
+                                confirmButtonText: 'Oke',
+                                timer: 2500,
+                                timerProgressBar: true
+                            }).then(() => {
+                                window.location.href = '{{ route("jurnal-user") }}';
+                            });
+                        },
+                        error: function (xhr) {
+                            Swal.fire({
+                                title: 'Gagal!',
+                                text: isEdit ? 'Terjadi kesalahan saat memperbarui data.' : 'Terjadi kesalahan saat menyimpan data.',
+                                icon: 'error',
+                                confirmButtonColor: '#dc2626',
+                                confirmButtonText: 'Tutup'
+                            });
+                        }
+                    });
+                });
+            });
+        </script>
     </div>
 </div>
 @endsection

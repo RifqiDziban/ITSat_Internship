@@ -9,67 +9,56 @@ use Carbon\Carbon;
 
 class JurnalUserController extends Controller
 {
-        public function index()
-    {
-        $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
+    public function index()
+{
+    $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
-        if (!$perencanaan) {
-            return view('layouts.user.jurnal-user', ['message' => 'Belum ada perencanaan yang tersedia.']);
-        }
-
-
-        $startDate = Carbon::parse($perencanaan->tanggal_mulai);
-        $endDate = Carbon::parse($perencanaan->tanggal_akhir);
-
-
-        $daysBetween = $startDate->diffInDays($endDate);
-        $weeks = intdiv($daysBetween, 7);
-        if ($daysBetween % 7 != 0) {
-            $weeks++;
-        }
-
-        $jurnals = [];
-        $currentDate = Carbon::now();
-
-
-        for ($i = 0; $i < $weeks; $i++) {
-
-            $startOfWeek = $startDate->copy()->addDays($i * 7);
-
-            $endOfWeek = $startOfWeek->copy()->addDays(6);
-
-
-            if ($endOfWeek->gt($endDate)) {
-                $endOfWeek = $endDate;
-            }
-
-
-            $jurnal = Jurnal::where('user_id', auth()->id())
-                            ->where('pekan_ke', $i + 1)
-                            ->first();
-
-            $actionStatus = '';
-            if ($currentDate->between($startOfWeek, $endOfWeek)) {
-                $actionStatus = $jurnal ? 'Edit' : 'Isi';
-            } else {
-                $actionStatus = 'Tidak Bisa Diisi';
-            }
-
-
-            $jurnals[] = [
-                'pekan_ke' => $i + 1,
-                'tanggal_mulai' => $startOfWeek,
-                'tanggal_akhir' => $endOfWeek,
-                'bulan' => $startOfWeek->format('F Y'),
-                'perencanaan_id' => $perencanaan->id,
-                'action' => $actionStatus,
-                'task' => $jurnal ? $jurnal->task : null,
-            ];
-        }
-
-
-        return view('layouts.user.jurnal-user', compact('jurnals'));
+    if (!$perencanaan) {
+        return view('layouts.user.jurnal-user', ['message' => 'Belum ada perencanaan yang tersedia.']);
     }
+
+    // Pastikan tanggal dalam timezone Asia/Jakarta
+    $startDate = Carbon::parse($perencanaan->tanggal_mulai)->setTimezone('Asia/Jakarta')->startOfDay();
+    $endDate = Carbon::parse($perencanaan->tanggal_akhir)->setTimezone('Asia/Jakarta')->endOfDay();
+
+    $daysBetween = $startDate->diffInDays($endDate);
+    $weeks = intdiv($daysBetween, 7);
+    if ($daysBetween % 7 != 0) {
+        $weeks++;
+    }
+
+    $jurnals = [];
+    $currentDate = Carbon::now('Asia/Jakarta');
+
+    for ($i = 0; $i < $weeks; $i++) {
+        $startOfWeek = $startDate->copy()->addDays($i * 7);
+        $endOfWeek = $startOfWeek->copy()->addDays(6)->endOfDay();
+
+        if ($endOfWeek->gt($endDate)) {
+            $endOfWeek = $endDate;
+        }
+
+        $jurnal = Jurnal::where('user_id', auth()->id())
+                        ->where('pekan_ke', $i + 1)
+                        ->first();
+
+        // Periksa apakah tanggal saat ini berada dalam rentang minggu ini
+        $isCurrentWeek = $currentDate->between($startOfWeek, $endOfWeek);
+
+        $jurnals[] = [
+            'pekan_ke' => $i + 1,
+            'tanggal_mulai' => $startOfWeek,
+            'tanggal_akhir' => $endOfWeek,
+            'bulan' => $startOfWeek->format('F Y'),
+            'perencanaan_id' => $perencanaan->id,
+            'action' => $isCurrentWeek ? ($jurnal ? 'Edit' : 'Isi') : 'Tidak Bisa Diisi',
+            'task' => $jurnal ? $jurnal->task : null,
+            'is_current' => $isCurrentWeek // Untuk debugging
+        ];
+    }
+
+    return view('layouts.user.jurnal-user', compact('jurnals'));
+}
 
 
     public function store(Request $request)
@@ -133,7 +122,6 @@ class JurnalUserController extends Controller
 
         $startDate = Carbon::parse($perencanaan->tanggal_mulai);
         $endDate = Carbon::parse($perencanaan->tanggal_akhir);
-
 
         $startOfWeek = $startDate->copy()->addDays(($pekan - 1) * 7);
         $endOfWeek = $startOfWeek->copy()->addDays(6);
