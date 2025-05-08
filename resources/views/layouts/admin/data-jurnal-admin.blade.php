@@ -7,6 +7,7 @@
         <div class="p-6 border-b border-gray-200">
             <h2 class="text-xl font-bold text-gray-800">Daftar Jurnal User</h2>
             <p class="text-gray-500 mt-1">Kelola jurnal kegiatan user yang sudah diinputkan.</p>
+
         </div>
 
         <div class="overflow-x-auto">
