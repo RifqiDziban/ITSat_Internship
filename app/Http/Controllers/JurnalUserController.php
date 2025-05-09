@@ -14,7 +14,7 @@ class JurnalUserController extends Controller
     $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
     if (!$perencanaan) {
-        return view('layouts.user.jurnal-user', ['message' => 'Belum ada perencanaan yang tersedia.']);
+        return view('layouts.user.jurnal-user', ['message' => 'Lengkapi perencaan terlabih dahulu untuk mengakses menu ini.']);
     }
 
     // Pastikan tanggal dalam timezone Asia/Jakarta
