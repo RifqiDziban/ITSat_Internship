@@ -85,6 +85,8 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
 
 
     Route::get('/admin/daftar-penilaian', [AdminPenilaianController::class, 'index'])->name('daftar-penilaian-admin');
+    Route::get('/admin/penilaian/create', [AdminPenilaianController::class, 'create'])->name('add-penilaian-admin');
+
     Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');

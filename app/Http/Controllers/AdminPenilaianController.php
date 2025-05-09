@@ -10,4 +10,8 @@ class AdminPenilaianController extends Controller
     {
         return view('layouts.admin.daftar-penilaian-admin');
     }
+    public function create()
+    {
+        return view('layouts.admin.add-penilaian-admin');
+    }
 }
