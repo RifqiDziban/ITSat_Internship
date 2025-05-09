@@ -25,12 +25,6 @@ class Jurnal extends Model
     {
         return $this->belongsTo(Profile::class);
     }
-
-    // Pastikan nama relasi ini benar
-    public function komentar() // singular
-    {
-        return $this->hasMany(Komentar::class); // pastikan relasi hasMany
-    }
 }
 
 

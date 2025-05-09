@@ -11,9 +11,11 @@ class AbsensiAdminController extends Controller
     public function index($userId = null)
     {
         if ($userId) {
-            $absensis = Absensi::where('user_id', $userId)->get();
+            $absensis = Absensi::where('user_id', $userId)
+                ->orderBy('tanggal', 'desc')
+                ->get();
         } else {
-            $absensis = Absensi::all();
+            $absensis = Absensi::orderBy('tanggal', 'desc')->get();
         }
 
         return view('layouts.admin.absensi-admin', compact('absensis'));
@@ -27,29 +29,52 @@ class AbsensiAdminController extends Controller
 
     public function update(Request $request, $id)
     {
-        // Mencari Absensi berdasarkan ID
-        $absensi = Absensi::findOrFail($id);
-
-        // Langsung update semua data yang ada dalam form tanpa pengecekan kondisi
-        $absensi->update([
-            'tanggal' => $request->tanggal,
-            'jam_masuk' => $request->jam_masuk,
-            'jam_keluar' => $request->jam_keluar,
-            'keterangan' => $request->keterangan,
+        $request->validate([
+            'tanggal' => 'required|date',
+            'keterangan' => 'required|in:Hadir,Sakit,Izin',
+            'jam_masuk' => 'required_if:keterangan,Hadir|nullable|date_format:H:i',
+            'jam_keluar' => [
+                'required_if:keterangan,Hadir',
+                'nullable',
+                'date_format:H:i',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->keterangan === 'Hadir' && $value && $request->jam_masuk && $value <= $request->jam_masuk) {
+                        $fail('Jam keluar harus setelah jam masuk');
+                    }
+                }
+            ],
+            'catatan' => 'required_if:keterangan,Sakit,Izin|nullable|string|max:2000'
         ]);
 
-        // Redirect setelah update
+        $absensi = Absensi::findOrFail($id);
+
+        $data = [
+            'tanggal' => $request->tanggal,
+            'keterangan' => $request->keterangan,
+            'catatan' => $request->keterangan !== 'Hadir' ? $request->catatan : null,
+        ];
+
+        if ($request->keterangan === 'Hadir') {
+            $data['jam_masuk'] = $request->jam_masuk;
+            $data['jam_keluar'] = $request->jam_keluar;
+        } else {
+            $data['jam_masuk'] = null;
+            $data['jam_keluar'] = null;
+        }
+
+        $absensi->update($data);
+
         return redirect()->route('absensi-admin', ['userId' => $absensi->user_id])
             ->with('success', 'Absensi berhasil diperbarui');
     }
-
 
     public function destroy($id, $userId)
     {
         $absensi = Absensi::findOrFail($id);
         $absensi->delete();
 
-        return redirect()->route('absensi-admin', ['userId' => $userId])->with('success', 'Absensi berhasil dihapus');
+        return redirect()->route('absensi-admin', ['userId' => $userId])
+            ->with('success', 'Absensi berhasil dihapus');
     }
 
     public function dataAbsen()
@@ -60,10 +85,10 @@ class AbsensiAdminController extends Controller
 
     public function show($id)
     {
-        $absensis = Absensi::where('user_id', $id)->get();
+        $absensis = Absensi::where('user_id', $id)
+            ->orderBy('tanggal', 'desc')
+            ->get();
 
         return view('absensi-admin', compact('absensis'));
     }
 }
-
-

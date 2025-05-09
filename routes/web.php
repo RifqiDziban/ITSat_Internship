@@ -53,7 +53,9 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
 
     Route::get('/jurnal-user', [JurnalUserController::class, 'index'])->name('jurnal-user');
     Route::post('/jurnal-user', [JurnalUserController::class, 'store'])->name('jurnal-user.store');
-    Route::put('/jurnal-user/{id}/{pekan}', [JurnalUserController::class, 'update'])->name('jurnal-user.update');
+    Route::get('/jurnal-user/{jurnal}/edit', [JurnalUserController::class, 'edit'])->name('jurnal-user.edit');
+
+    Route::put('/jurnal-user/{jurnal}/update', [JurnalUserController::class, 'update'])->name('jurnal-user.update');
     Route::get('/jurnal-user/{id}/{pekan}/detail', [JurnalUserController::class, 'detail'])->name('jurnal-user.detail');
     Route::get('/jurnal-user/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
 

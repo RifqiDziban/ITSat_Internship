@@ -48,12 +48,10 @@
                                 @if ($jurnal['action'] == 'Isi')
                                     <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
                                        class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">Isi</a>
-                                @elseif ($jurnal['action'] == 'Edit')
-                                    <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
-                                       class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-yellow-500 transition duration-300">Edit</a>
-                                @else
-                                    <span class="text-gray-500">{{ $jurnal['action'] }}</span>
-                                @endif
+                                       @elseif ($jurnal['action'] == 'Edit')
+                                       <a href="{{ route('jurnal-user.edit', $jurnal['jurnal_id']) }}"
+                                          class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-yellow-500 transition duration-300">Edit</a>
+                                   @endif
                             </td>
                         </tr>
                     @endforeach

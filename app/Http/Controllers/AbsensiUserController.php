@@ -10,7 +10,10 @@ class AbsensiUserController extends Controller
 {
     public function index()
     {
-        $absensis = Absensi::where('user_id', Auth::id())->get();
+        $absensis = Absensi::where('user_id', Auth::id())
+            ->orderBy('tanggal', 'desc')
+            ->get();
+
         return view('layouts.user.absensi-user', compact('absensis'));
     }
 
@@ -20,25 +23,29 @@ class AbsensiUserController extends Controller
     }
 
     public function store(Request $request)
-    {
-        // Validate the request
-        $request->validate([
-            'tanggal' => 'required|date',
-            'jam_masuk' => 'required|date_format:H:i',
-            'jam_keluar' => 'required|date_format:H:i',
-            'keterangan' => 'required|in:Hadir,Sakit,Izin',
-        ]);
+{
+    $request->validate([
+        'tanggal' => 'required|date',
+        'keterangan' => 'required|in:Hadir,Sakit,Izin',
+        'jam_masuk' => 'required_if:keterangan,Hadir|nullable|date_format:H:i',
+        'jam_keluar' => 'required_if:keterangan,Hadir|nullable|date_format:H:i|after:jam_masuk',
+        'catatan' => 'required_if:keterangan,Sakit,Izin|nullable|string|max:2000'
+    ]);
 
-        // Store the attendance
-        Absensi::create([
-            'user_id' => Auth::id(),
-            'tanggal' => $request->tanggal,
-            'jam_masuk' => $request->jam_masuk,
-            'jam_keluar' => $request->jam_keluar,
-            'keterangan' => $request->keterangan,
-        ]);
+    $data = [
+        'user_id' => Auth::id(),
+        'tanggal' => $request->tanggal,
+        'keterangan' => $request->keterangan,
+        'catatan' => $request->keterangan !== 'Hadir' ? $request->catatan : null,
+    ];
 
-        return redirect()->route('absensi-user')->with('success', 'Absensi berhasil ditambahkan');
+    if ($request->keterangan === 'Hadir') {
+        $data['jam_masuk'] = $request->jam_masuk;
+        $data['jam_keluar'] = $request->jam_keluar;
     }
-}
 
+    Absensi::create($data);
+
+    return redirect()->route('absensi-user')->with('success', 'Absensi berhasil ditambahkan');
+}
+}

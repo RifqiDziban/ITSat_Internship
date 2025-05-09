@@ -14,7 +14,7 @@ class JurnalUserController extends Controller
     $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
     if (!$perencanaan) {
-        return view('layouts.user.jurnal-user', ['message' => 'Belum ada perencanaan yang tersedia.']);
+        return view('layouts.user.jurnal-user', ['message' => 'Lengkapi perencaan terlabih dahulu untuk mengakses menu ini.']);
     }
 
     // Pastikan tanggal dalam timezone Asia/Jakarta
@@ -51,9 +51,10 @@ class JurnalUserController extends Controller
             'tanggal_akhir' => $endOfWeek,
             'bulan' => $startOfWeek->format('F Y'),
             'perencanaan_id' => $perencanaan->id,
+            'jurnal_id' => $jurnal ? $jurnal->id : null, // Add this line
             'action' => $isCurrentWeek ? ($jurnal ? 'Edit' : 'Isi') : 'Tidak Bisa Diisi',
             'task' => $jurnal ? $jurnal->task : null,
-            'is_current' => $isCurrentWeek // Untuk debugging
+            'is_current' => $isCurrentWeek
         ];
     }
 
@@ -90,19 +91,29 @@ class JurnalUserController extends Controller
         return redirect()->route('jurnal-user');
     }
 
-    public function update(Request $request, $id, $pekan)
+    public function update(Request $request, Jurnal $jurnal)
     {
-        $jurnal = Jurnal::find($id);
-
-        if ($jurnal) {
-
-            $jurnal->update([
-                'task' => $request->task,
-            ]);
+        if ($jurnal->user_id !== auth()->id()) {
+            abort(403);
         }
 
-        return redirect()->route('jurnal-user');
+        $validated = $request->validate([
+            'task' => 'required|string',
+            'pekan' => 'required|numeric',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_akhir' => 'required|date'
+        ]);
+
+        $jurnal->update([
+            'task' => $validated['task'],
+            'pekan_ke' => $validated['pekan'],
+            'tanggal_mulai' => $validated['tanggal_mulai'],
+            'tanggal_akhir' => $validated['tanggal_akhir']
+        ]);
+
+        return redirect()->route('jurnal-user')->with('success', 'Jurnal berhasil diperbarui');
     }
+
 
     public function detail($id, $pekan)
     {
@@ -136,6 +147,23 @@ class JurnalUserController extends Controller
             'pekan' => $pekan,
             'tanggal_mulai' => $startOfWeek,
             'tanggal_akhir' => $endOfWeek,
+        ]);
+    }
+    public function edit(Jurnal $jurnal)
+    {
+        // Verify the journal belongs to the current user
+        if ($jurnal->user_id !== auth()->id()) {
+            abort(403);
+        }
+
+        $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
+
+        return view('layouts.user.edit-jurnal-user', [
+            'jurnal' => $jurnal,
+            'perencanaan' => $perencanaan,
+            'pekan' => $jurnal->pekan_ke,
+            'tanggal_mulai' => Carbon::parse($jurnal->tanggal_mulai),
+            'tanggal_akhir' => Carbon::parse($jurnal->tanggal_akhir)
         ]);
     }
 }

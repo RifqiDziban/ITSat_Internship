@@ -2,154 +2,233 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
-        <h2 class="text-lg sm:text-xl font-bold mb-2">Absensi</h2>
-        <p class="text-sm sm:text-base text-gray-600 mb-6">Tambah Data Kehadiran</p>
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+        <!-- Header Section -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 px-6 py-4">
+            <h2 class="text-xl md:text-2xl font-bold text-white">Absensi</h2>
+            <p class="text-sm text-blue-100">Tambah Data Kehadiran</p>
+        </div>
 
-        <!-- Form to add attendance -->
-        <form action="{{ route('store-absensi-user') }}" method="POST">
-            @csrf  <!-- CSRF protection -->
+        <!-- Form Section -->
+        <div class="p-6">
+            <form action="{{ route('store-absensi-user') }}" method="POST" id="absensiForm">
+                @csrf
 
-            <div class="space-y-6">
-                <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
-                    <div>
-                        <label for="keterangan" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Keterangan</label>
-                        <select name="keterangan" id="keterangan" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3">
-                            <option value="">-- Pilih Keterangan --</option>
-                            <option value="Hadir">Hadir</option>
-                            <option value="Sakit">Sakit</option>
-                            <option value="Izin">Izin</option>
-                        </select>
-                        @error('keterangan')
-                            <span class="text-red-500 text-xs">{{ $message }}</span>
+                <div class="space-y-6">
+                    <!-- First Row - 3 Columns -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Keterangan Field -->
+                        <div>
+                            <label for="keterangan" class="block text-sm font-medium text-gray-700 mb-1">Keterangan*</label>
+                            <select name="keterangan" id="keterangan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200" required>
+                                <option value="">-- Pilih Keterangan --</option>
+                                <option value="Hadir" {{ old('keterangan') == 'Hadir' ? 'selected' : '' }}>Hadir</option>
+                                <option value="Sakit" {{ old('keterangan') == 'Sakit' ? 'selected' : '' }}>Sakit</option>
+                                <option value="Izin" {{ old('keterangan') == 'Izin' ? 'selected' : '' }}>Izin</option>
+                            </select>
+                            @error('keterangan')
+                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Jam Masuk Field (Conditional) -->
+                        <div id="jamMasukContainer" class="hidden">
+                            <label for="jam_masuk" class="block text-sm font-medium text-gray-700 mb-1">Jam Masuk*</label>
+                            <input type="time" name="jam_masuk" id="jam_masuk" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                                value="{{ old('jam_masuk') }}">
+                            @error('jam_masuk')
+                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Jam Keluar Field (Conditional) -->
+                        <div id="jamKeluarContainer" class="hidden">
+                            <label for="jam_keluar" class="block text-sm font-medium text-gray-700 mb-1">Jam Keluar*</label>
+                            <input type="time" name="jam_keluar" id="jam_keluar" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                                value="{{ old('jam_keluar') }}">
+                            @error('jam_keluar')
+                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <!-- Second Row - Catatan Field (Conditional) -->
+                    <div id="catatanContainer" class="hidden">
+                        <label for="catatan" class="block text-sm font-medium text-gray-700 mb-1">Catatan*</label>
+                        <textarea name="catatan" id="catatan" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">{{ old('catatan') }}</textarea>
+                        @error('catatan')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
+                    <!-- Third Row - Tanggal Field -->
                     <div>
-                        <label for="jam_masuk" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Jam Masuk</label>
-                        <input type="time" name="jam_masuk" id="jam_masuk" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ old('jam_masuk') }}">
-                        @error('jam_masuk')
-                            <span class="text-red-500 text-xs">{{ $message }}</span>
+                        <label for="tanggal" class="block text-sm font-medium text-gray-700 mb-1">Tanggal*</label>
+                        <div class="relative">
+                            <input type="date" name="tanggal" id="tanggal" class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                                value="{{ old('tanggal', date('Y-m-d')) }}" required>
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        @error('tanggal')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div>
-                        <label for="jam_keluar" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Jam Keluar</label>
-                        <input type="time" name="jam_keluar" id="jam_keluar" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ old('jam_keluar') }}">
-                        @error('jam_keluar')
-                            <span class="text-red-500 text-xs">{{ $message }}</span>
-                        @enderror
-                    </div>
-                </div>
-
-                <div class="relative h-12 pt-3 mb-4">
-                    <input type="date" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg w-full pl-10 p-5" name="tanggal" value="{{ old('tanggal') }}">
-                    @error('tanggal')
-                        <span class="text-red-500 text-xs">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="flex pt-5 justify-end gap-2">
-                    <a href="{{ route('absensi-user') }}">
-                        <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                    <!-- Button Group -->
+                    <div class="flex justify-end space-x-4 pt-4">
+                        <a href="{{ route('absensi-user') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-200">
                             Kembali
+                        </a>
+                        <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-200">
+                            <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                            Simpan
                         </button>
-                    </a>
-                    <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
-                        Simpan
-                    </button>
+                    </div>
                 </div>
-            </div>
-        </form>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script>
-            $(document).ready(function () {
-                // Submit form pakai AJAX
-                $('form').on('submit', function (e) {
-                    e.preventDefault(); // Prevent default form submission
-
-                    // Reset border dan pesan error sebelumnya
-                    $('input, select').removeClass('border-red-500');
-                    $('span.text-red-500').remove();
-
-                    // Ambil data dari form
-                    let formData = new FormData(this);
-                    let actionUrl = $(this).attr('action');
-
-                    let isValid = true;
-
-                    // Validasi keterangan, jam masuk, jam keluar, tanggal
-                    if ($('#keterangan').val() === "") {
-                        isValid = false;
-                        $('#keterangan').addClass('border-red-500');
-                        $('#keterangan').after('<span class="text-red-500 text-sm">Keterangan harus diisi</span>');
-                    }
-
-                    if ($('#jam_masuk').val() === "") {
-                        isValid = false;
-                        $('#jam_masuk').addClass('border-red-500');
-                        $('#jam_masuk').after('<span class="text-red-500 text-sm">Jam masuk harus diisi</span>');
-                    }
-
-                    if ($('#jam_keluar').val() === "") {
-                        isValid = false;
-                        $('#jam_keluar').addClass('border-red-500');
-                        $('#jam_keluar').after('<span class="text-red-500 text-sm">Jam keluar harus diisi</span>');
-                    }
-
-                    if ($('input[name="tanggal"]').val() === "") {
-                        isValid = false;
-                        $('input[name="tanggal"]').addClass('border-red-500');
-                        $('input[name="tanggal"]').after('<span class="text-red-500 text-sm">Tanggal harus diisi</span>');
-                    }
-
-                    if (!isValid) {
-                        Swal.fire({
-                            title: 'Perhatian!',
-                            text: 'Mohon lengkapi semua kolom yang wajib diisi.',
-                            icon: 'warning',
-                            confirmButtonColor: '#2563eb',
-                            confirmButtonText: 'Oke',
-                        });
-                        return; // Stop form submission if validation fails
-                    }
-
-                    // Jika validasi lulus, lanjutkan dengan AJAX
-                    $.ajax({
-                        url: actionUrl,
-                        method: 'POST',
-                        data: formData,
-                        contentType: false,
-                        processData: false,
-                        success: function (response) {
-                            // Jika sukses, tampilkan pemberitahuan
-                            Swal.fire({
-                                title: 'Data Telah Ditambahkan',
-                                text: 'Absensi berhasil disimpan.',
-                                icon: 'success',
-                                confirmButtonColor: '#2563eb',
-                                confirmButtonText: 'Oke',
-                                timer: 2500,
-                                timerProgressBar: true
-                            }).then(() => {
-                                // Kembali ke halaman absensi-user setelah notifikasi
-                                window.location.href = '{{ route("absensi-user") }}';
-                            });
-                        },
-                        error: function (xhr) {
-                            // Tangani error jika ada
-                            Swal.fire({
-                                title: 'Gagal!',
-                                text: 'Terjadi kesalahan saat menyimpan data.',
-                                icon: 'error',
-                                confirmButtonColor: '#dc2626',
-                                confirmButtonText: 'Tutup'
-                            });
-                        }
-                    });
-                });
-            });
-        </script>
+            </form>
+        </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const keteranganSelect = document.getElementById('keterangan');
+        const jamMasukContainer = document.getElementById('jamMasukContainer');
+        const jamKeluarContainer = document.getElementById('jamKeluarContainer');
+        const catatanContainer = document.getElementById('catatanContainer');
+        const jamMasukInput = document.getElementById('jam_masuk');
+        const jamKeluarInput = document.getElementById('jam_keluar');
+        const catatanInput = document.getElementById('catatan');
+
+        // Function to show error messages
+        function showError(inputElement, message) {
+            // Remove existing error first
+            const existingError = inputElement.parentNode.querySelector('.text-red-600');
+            if (existingError) {
+                existingError.remove();
+            }
+
+            inputElement.classList.add('border-red-500');
+            inputElement.classList.remove('border-gray-300');
+            inputElement.classList.remove('focus:border-blue-500');
+            inputElement.classList.add('focus:border-red-500');
+
+            const error = document.createElement('p');
+            error.className = 'mt-1 text-sm text-red-600';
+            error.textContent = message;
+            inputElement.parentNode.appendChild(error);
+        }
+
+        // Function to clear errors
+        function clearErrors() {
+            document.querySelectorAll('.text-red-600').forEach(el => el.remove());
+            document.querySelectorAll('input, select, textarea').forEach(el => {
+                el.classList.remove('border-red-500', 'focus:border-red-500');
+                el.classList.add('border-gray-300', 'focus:border-blue-500');
+            });
+        }
+
+        // Toggle fields based on keterangan
+        function toggleFields() {
+            const keterangan = keteranganSelect.value;
+
+            if (keterangan === 'Hadir') {
+                jamMasukContainer.classList.remove('hidden');
+                jamKeluarContainer.classList.remove('hidden');
+                catatanContainer.classList.add('hidden');
+
+                jamMasukInput.required = true;
+                jamKeluarInput.required = true;
+                catatanInput.required = false;
+            }
+            else if (keterangan === 'Sakit' || keterangan === 'Izin') {
+                jamMasukContainer.classList.add('hidden');
+                jamKeluarContainer.classList.add('hidden');
+                catatanContainer.classList.remove('hidden');
+
+                jamMasukInput.required = false;
+                jamKeluarInput.required = false;
+                catatanInput.required = true;
+            }
+            else {
+                jamMasukContainer.classList.add('hidden');
+                jamKeluarContainer.classList.add('hidden');
+                catatanContainer.classList.add('hidden');
+
+                jamMasukInput.required = false;
+                jamKeluarInput.required = false;
+                catatanInput.required = false;
+            }
+        }
+
+        // Initialize on load
+        toggleFields();
+
+        // Add event listener
+        keteranganSelect.addEventListener('change', function() {
+            clearErrors();
+            toggleFields();
+        });
+
+        // Form validation
+        document.getElementById('absensiForm').addEventListener('submit', function(e) {
+            clearErrors();
+            const keterangan = keteranganSelect.value;
+            let isValid = true;
+
+            // Validate keterangan
+            if (!keterangan) {
+                showError(keteranganSelect, 'Keterangan harus diisi');
+                isValid = false;
+            }
+
+            // Validate based on keterangan
+            if (keterangan === 'Hadir') {
+                if (!jamMasukInput.value) {
+                    showError(jamMasukInput, 'Jam masuk harus diisi');
+                    isValid = false;
+                }
+                if (!jamKeluarInput.value) {
+                    showError(jamKeluarInput, 'Jam keluar harus diisi');
+                    isValid = false;
+                }
+                if (jamMasukInput.value && jamKeluarInput.value && jamKeluarInput.value <= jamMasukInput.value) {
+                    showError(jamKeluarInput, 'Jam keluar harus setelah jam masuk');
+                    isValid = false;
+                }
+            }
+            else if (keterangan === 'Sakit' || keterangan === 'Izin') {
+                if (!catatanInput.value) {
+                    showError(catatanInput, 'Catatan harus diisi');
+                    isValid = false;
+                }
+            }
+
+            // Validate tanggal
+            const tanggalInput = document.getElementById('tanggal');
+            if (!tanggalInput.value) {
+                showError(tanggalInput, 'Tanggal harus diisi');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                e.preventDefault();
+                Swal.fire({
+                    title: 'Perhatian!',
+                    html: 'Mohon periksa kembali form Anda.<br>Ada beberapa field yang belum diisi dengan benar.',
+                    icon: 'warning',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'Mengerti',
+                });
+            }
+        });
+    });
+</script>
 @endsection

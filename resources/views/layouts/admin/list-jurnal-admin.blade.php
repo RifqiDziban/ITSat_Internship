@@ -3,9 +3,16 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
-        <div class="p-6 border-b border-gray-200">
-            <h2 class="text-xl font-bold text-gray-800">Daftar Jurnal User</h2>
-            <p class="text-gray-500 mt-1">Daftar jurnal kegiatan user yang sudah diinputkan.</p>
+        <div class="p-6 border-b border-gray-200 flex justify-between items-start">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">Daftar Jurnal User</h2>
+                <p class="text-gray-500 mt-1">Daftar jurnal kegiatan user yang sudah diinputkan.</p>
+            </div>
+            <a href="{{ route('jurnal-admin') }}">
+                <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                    Kembali
+                </button>
+            </a>
         </div>
 
         <div class="overflow-x-auto">

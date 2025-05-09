@@ -15,6 +15,7 @@ class Absensi extends Model
         'jam_masuk',
         'jam_keluar',
         'keterangan',
+        'catatan',
     ];
 
     public function user()
