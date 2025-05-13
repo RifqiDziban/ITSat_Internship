@@ -62,7 +62,6 @@ class JurnalAdminController extends Controller
         return view('layouts.admin.list-jurnal-admin', compact('user', 'jurnals'));
     }
 
-    // Show the journal details for admin
     public function showDetail($id)
     {
         $jurnal = Jurnal::with('user')->findOrFail($id);

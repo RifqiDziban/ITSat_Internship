@@ -3,7 +3,9 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-        <h1 class="text-lg font-semibold text-gray-800 mb-4 md:mb-0">Data Log Kegiatan</h1>
+        <h1 class="text-2xl font-bold text-gray-800 flex items-center">
+            Data Jurnal Kegiatan
+        </h1>
         <div class="text-sm text-gray-600">
             Hari Ini: <span id="real-time-clock">{{ now()->setTimezone('Asia/Jakarta')->format('d-M-Y H:i:s') }}</span> WIB
         </div>
@@ -48,12 +50,10 @@
                                 @if ($jurnal['action'] == 'Isi')
                                     <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
                                        class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">Isi</a>
-                                @elseif ($jurnal['action'] == 'Edit')
-                                    <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
-                                       class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-yellow-500 transition duration-300">Edit</a>
-                                @else
-                                    <span class="text-gray-500">{{ $jurnal['action'] }}</span>
-                                @endif
+                                       @elseif ($jurnal['action'] == 'Edit')
+                                       <a href="{{ route('jurnal-user.edit', $jurnal['jurnal_id']) }}"
+                                          class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-yellow-500 transition duration-300">Edit</a>
+                                   @endif
                             </td>
                         </tr>
                     @endforeach

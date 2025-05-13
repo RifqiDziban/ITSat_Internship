@@ -6,8 +6,8 @@
         <div class="p-6 border-b border-gray-200">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h2 class="text-xl font-bold text-gray-800">Daftar Perencanaan</h2>
-                    <p class="text-gray-500 mt-1">Kelola Perencanaan Mahasiswa Magang.</p>
+                    <h2 class="text-2xl font-bold text-gray-800">Daftar Perencanaan</h2>
+                    <p class="text-gray-500 mt-1">Kelola Perencanaan Anak Magang</p>
                 </div>
             </div>
         </div>

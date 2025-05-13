@@ -7,23 +7,18 @@
         <div class="p-4 sm:p-6 border-b border-gray-200">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3 sm:gap-4">
-                    <div class="bg-blue-50 p-2 sm:p-3 rounded-full">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M12 4h4a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2h4z"/>
-                        </svg>
+                    <div class="bg-white p-3 rounded-full shadow-md">
+                        <i class="fas fa-star text-4xl text-blue-600"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Penilaian</h2>
+                        <h2 class="text-2xl sm:text-2xl font-bold text-gray-800">Penilaian</h2>
                         <p class="text-sm sm:text-base text-gray-600 mt-1">Kelola Nilai Intern</p>
                     </div>
                 </div>
                 <div class="w-full sm:w-auto">
                     <div class="flex items-center gap-3">
                         <a href="{{ route('add-penilaian-admin') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-all duration-300 hover:shadow-md">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                            Tambah Penilaian
+                            + Tambah Penilaian
                         </a>
                     </div>
                 </div>

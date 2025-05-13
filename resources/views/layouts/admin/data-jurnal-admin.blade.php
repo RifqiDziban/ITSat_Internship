@@ -1,12 +1,12 @@
 @extends('components.admin-layout')
 
 @section('content')
-
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
         <div class="p-6 border-b border-gray-200">
-            <h2 class="text-xl font-bold text-gray-800">Daftar Jurnal User</h2>
-            <p class="text-gray-500 mt-1">Kelola jurnal kegiatan user yang sudah diinputkan.</p>
+            <h2 class="text-2xl font-bold text-gray-800">Daftar Jurnal</h2>
+            <p class="text-gray-500 mt-1">Monitoring jurnal kegiatan magang</p>
+
         </div>
 
         <div class="overflow-x-auto">
@@ -36,7 +36,7 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('admin.list-jurnal', $user->id) }}" class="text-blue-600 hover:text-blue-900">View</a>
+                                <a href="{{ route('admin.list-jurnal', $user->id) }}" class="text-blue-600 hover:text-blue-900">Lihat</a>
                             </td>
                         </tr>
                     @endforeach

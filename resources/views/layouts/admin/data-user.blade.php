@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold text-center mb-8">Kelola Data User</h1>
+    <h1 class="text-2xl font-bold text-center mb-8">Kelola Data User</h1>
 
     @if(session('add_success'))
     <div id="alert" class="bg-blue-500 text-white text-center py-2 px-4 mb-4 rounded-md">
@@ -35,7 +35,7 @@
         </div>
         <a href="{{ route('users.create') }}">
             <button class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition duration-300">
-                Add New User
+                + Tambah User
             </button>
         </a>
     </div>

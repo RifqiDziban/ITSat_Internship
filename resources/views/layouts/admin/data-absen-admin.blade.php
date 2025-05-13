@@ -1,14 +1,13 @@
 @extends('components.admin-layout')
 
 @section('content')
-
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
         <div class="p-6 border-b border-gray-200">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
-                    <h2 class="text-xl font-bold text-gray-800">Daftar Absensi</h2>
-                    <p class="text-gray-500 mt-1">Kelola Absensi users.</p>
+                    <h2 class="text-2xl font-bold text-gray-800">Daftar Absensi</h2>
+                    <p class="text-gray-500 mt-1">Monitoring Kehadiran anak magang</p>
                 </div>
             </div>
         </div>

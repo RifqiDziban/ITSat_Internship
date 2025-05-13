@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <!-- Header -->
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-800">Dashboard Admin</h1>
+        <h1 class="text-2xl font-bold text-gray-800">Dashboard Admin</h1>
         <p class="text-gray-600">Selamat datang kembali, {{ Auth::user()->name }}!</p>
     </div>
 

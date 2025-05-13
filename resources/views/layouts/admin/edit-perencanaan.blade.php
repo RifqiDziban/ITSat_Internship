@@ -1,7 +1,6 @@
 @extends('components.admin-layout')
 
 @section('content')
-
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
         <h2 class="text-xl font-semibold">Edit Perencanaan Magang</h2>
@@ -49,8 +48,8 @@
             </div>
 
             <div class="mt-8 flex justify-end gap-4">
-                <a href="{{ route('daftar-perencanaan') }}" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-900 transition duration-300">Batal</a>
-                <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-900 transition">Simpan Perubahan</button>
+                <a href="{{ route('daftar-perencanaan') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">Batal</a>
+                <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-600 transition">Simpan Perubahan</button>
             </div>
         </form>
     </div>
