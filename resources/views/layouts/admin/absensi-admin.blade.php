@@ -3,12 +3,12 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-        <h1 class="text-lg font-semibold text-gray-800 mb-4 md:mb-0">Data Kehadiran</h1>
-        <a href="{{ route('data-absen-admin') }}">
-            <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+        <h1 class="text-2xl font-semibold text-gray-800 mb-4 md:mb-0">Data Kehadiran</h1>
+            <a href="{{ route('data-absen-admin') }}"
+                class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
+                <i class="fas fa-arrow-left mr-2"></i>
                 Kembali
-            </button>
-        </a>
+            </a>
     </div>
 
     <div class="overflow-x-auto bg-white rounded-lg shadow">
@@ -82,9 +82,7 @@
         </table>
     </div>
 </div>
-
-<!-- Enhanced Note Modal -->
-<div id="noteModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+<div id="noteModal" class="fixed inset-0 overflow-y-auto h-full w-full hidden z-50">
     <div class="relative top-20 mx-auto p-5 w-11/12 md:w-1/2 max-w-2xl">
         <div class="bg-white rounded-lg shadow-xl border border-gray-300">
             <div class="bg-gray-100 px-4 py-3 border-b border-gray-300 rounded-t-lg flex justify-between items-center">

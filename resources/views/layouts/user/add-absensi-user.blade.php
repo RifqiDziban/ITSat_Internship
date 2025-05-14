@@ -2,89 +2,132 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
-        <h2 class="text-lg sm:text-xl font-bold mb-2">Absensi</h2>
-        <p class="text-sm sm:text-base text-gray-600 mb-6">Tambah Data Kehadiran</p>
-
-        @if(!isset($perencanaan_id))
-            <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md mb-6">
-                <div class="flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                    </svg>
-                    <p class="font-medium">Anda belum memiliki perencanaan aktif</p>
-                </div>
-                <p class="mt-2">Silakan buat perencanaan terlebih dahulu untuk mengisi absensi.</p>
-                <a href="{{ route('perencanaan-user.create') }}" class="inline-block mt-3 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300">
-                    Buat Perencanaan
-                </a>
+    <!-- Header Card -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-t-xl p-6 shadow-lg">
+        <div class="flex items-center gap-4">
+            <div class="bg-white/20 p-3 rounded-full">
+                <i class="fas fa-calendar-check text-3xl text-white"></i>
             </div>
-        @else
-            <form action="{{ route('store-absensi-user') }}" method="POST" id="absensiForm">
-                @csrf
-                <input type="hidden" name="perencanaan_id" value="{{ $perencanaan_id }}">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Tambah Absensi</h2>
+                <p class="text-blue-100 mt-1">Catat kehadiran Anda hari ini</p>
+            </div>
+        </div>
+    </div>
 
-                <div class="space-y-6">
-                    <div class="grid sm:grid-cols-3 grid-cols-1 gap-6">
-                        <div>
-                            <label for="keterangan" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Keterangan*</label>
-                            <select name="keterangan" id="keterangan" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" required>
-                                <option value="">-- Pilih Keterangan --</option>
-                                <option value="Hadir" {{ old('keterangan') == 'Hadir' ? 'selected' : '' }}>Hadir</option>
-                                <option value="Sakit" {{ old('keterangan') == 'Sakit' ? 'selected' : '' }}>Sakit</option>
-                                <option value="Izin" {{ old('keterangan') == 'Izin' ? 'selected' : '' }}>Izin</option>
-                            </select>
-                            @error('keterangan')
-                                <span class="text-red-500 text-xs">{{ $message }}</span>
-                            @enderror
-                        </div>
+    <!-- Form Card -->
+    <div class="bg-white rounded-b-xl shadow-lg p-6 md:p-8">
+        <form action="{{ route('store-absensi-user') }}" method="POST" id="absensiForm" class="space-y-8">
+            @csrf
 
-                        <div id="jamMasukContainer">
-                            <label for="jam_masuk" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Jam Masuk*</label>
-                            <input type="time" name="jam_masuk" id="jam_masuk" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ old('jam_masuk') }}">
-                            @error('jam_masuk')
-                                <span class="text-red-500 text-xs">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div id="jamKeluarContainer">
-                            <label for="jam_keluar" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Jam Keluar*</label>
-                            <input type="time" name="jam_keluar" id="jam_keluar" class="h-[50px] rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3" value="{{ old('jam_keluar') }}">
-                            @error('jam_keluar')
-                                <span class="text-red-500 text-xs">{{ $message }}</span>
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div id="catatanContainer" class="hidden">
-                        <label for="catatan" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Catatan*</label>
-                        <textarea name="catatan" id="catatan" rows="3" class="rounded-[5px] text-xs xs:text-sm border border-[#D1D5DB] w-full px-3 py-2">{{ old('catatan') }}</textarea>
-                        @error('catatan')
-                            <span class="text-red-500 text-xs">{{ $message }}</span>
+            <!-- Status Kehadiran Card -->
+            <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-user-clock text-blue-600"></i>
+                    Status Kehadiran
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Keterangan Field -->
+                    <div class="col-span-1 md:col-span-3">
+                        <label for="keterangan" class="block text-sm font-medium text-gray-700 mb-2">Keterangan Kehadiran</label>
+                        <select name="keterangan" id="keterangan"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg transition duration-200 bg-white" required>
+                            <option value="">-- Kehadiran --</option>
+                            <option value="Hadir" {{ old('keterangan') == 'Hadir' ? 'selected' : '' }} class="flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i> Hadir
+                            </option>
+                            <option value="Sakit" {{ old('keterangan') == 'Sakit' ? 'selected' : '' }}>
+                                <i class="fas fa-thermometer-half mr-2"></i> Sakit
+                            </option>
+                            <option value="Izin" {{ old('keterangan') == 'Izin' ? 'selected' : '' }}>
+                                <i class="fas fa-user-clock mr-2"></i> Izin
+                            </option>
+                        </select>
+                        @error('keterangan')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="relative h-12 pt-3 mb-4">
-                        <label for="tanggal" class="text-xs xs:text-sm font-medium text-gray-700 mb-1 block">Tanggal*</label>
-                        <input type="date" name="tanggal" id="tanggal" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg w-full pl-10 p-5" value="{{ old('tanggal', date('Y-m-d')) }}" required>
-                        @error('tanggal')
-                            <span class="text-red-500 text-xs">{{ $message }}</span>
+                    <!-- Jam Masuk Field (Conditional) -->
+                    <div id="jamMasukContainer" class="hidden transform transition-all duration-300">
+                        <label for="jam_masuk" class="block text-sm font-medium text-gray-700 mb-2">Jam Masuk</label>
+                        <div class="relative">
+                            <input type="time" name="jam_masuk" id="jam_masuk"
+                                class="w-full px-4 py-3 pl-10 bg-white border border-gray-300 rounded-lg transition duration-200"
+                                value="{{ old('jam_masuk') }}">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-clock text-gray-400"></i>
+                            </div>
+                        </div>
+                        @error('jam_masuk')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="flex pt-5 justify-end gap-2">
-                        <a href="{{ route('absensi-user') }}">
-                            <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-                                Kembali
-                            </button>
-                        </a>
-                        <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
-                            Simpan
-                        </button>
+                    <!-- Jam Keluar Field (Conditional) -->
+                    <div id="jamKeluarContainer" class="hidden transform transition-all duration-300">
+                        <label for="jam_keluar" class="block text-sm font-medium text-gray-700 mb-2">Jam Keluar</label>
+                        <div class="relative">
+                            <input type="time" name="jam_keluar" id="jam_keluar"
+                                class="w-full px-4 py-3 pl-10 bg-white border border-gray-300 rounded-lg transition duration-200"
+                                value="{{ old('jam_keluar') }}">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-clock text-gray-400"></i>
+                            </div>
+                        </div>
+                        @error('jam_keluar')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
-            </form>
-        @endif
+            </div>
+
+            <!-- Catatan Card (Conditional) -->
+            <div id="catatanContainer" class="hidden transform transition-all duration-300 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-sticky-note text-blue-600"></i>
+                    Catatan
+                </h3>
+                <div>
+                    <label for="catatan" class="block text-sm font-medium text-gray-700 mb-2">Keterangan Tambahan</label>
+                    <textarea name="catatan" id="catatan" rows="3"
+                        class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg transition duration-200"
+                        placeholder="Masukkan alasan sakit/izin...">{{ old('catatan') }}</textarea>
+                    @error('catatan')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <!-- Tanggal Card -->
+            <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-calendar-alt text-blue-600"></i>
+                    Tanggal Absensi
+                </h3>
+                <div class="relative">
+                    <input type="date" name="tanggal" id="tanggal"
+                        class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg transition duration-200"
+                        value="{{ old('tanggal', date('Y-m-d')) }}" required>
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-calendar text-gray-400"></i>
+                    </div>
+                </div>
+                @error('tanggal')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Button Group -->
+            <div class="flex pt-5 justify-end gap-2">
+                <a href="{{ route('absensi-user') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                    Batal
+                </a>
+                <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+                    Simpan
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 

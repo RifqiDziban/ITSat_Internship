@@ -1,17 +1,41 @@
 @extends('components.user-layout')
 
 @section('content')
-
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-        <h1 class="text-lg font-semibold text-gray-800 mb-4 md:mb-0">Perencanaan Kegiatan</h1>
-
-        @if($perencanaans->isEmpty())
-            <button onclick="window.location.href = '{{ route('user.perencanaan.lengkapi') }}'" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+            <h1 class="text-2xl font-bold text-gray-800 flex items-center">
+                Perencanaan Kegiatan
+            </h1>
+            
+            @if($perencanaans->isEmpty())
+            <button onclick="window.location.href = '{{ route('user.perencanaan.lengkapi') }}'" 
+                class="inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white text-sm font-medium rounded-md transition-colors duration-200">
+                <i class="fas fa-pencil-alt mr-2"></i>
                 Lengkapi
             </button>
-        @endif
-    </div>
+            @endif
+        </div>
+
+       
+        
+        <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-yellow-400 text-xl"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-yellow-800">Informasi Penting Perencanaan Kegiatan</h3>
+                    <div class="mt-2 text-sm text-yellow-700">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Anda hanya memiliki <span class="font-semibold">SATU KESEMPATAN</span> untuk melengkapi perencanaan kegiatan.</li>
+                            <li>Pastikan semua data yang dimasukkan sudah benar dan lengkap sebelum menyimpan.</li>
+                            <li>Data yang sudah disimpan tidak dapat diubah atau dihapus.</li>
+                            <li>Perencanaan ini akan digunakan sebagai acuan selama periode magang Anda.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     <div class="overflow-x-auto bg-white rounded-lg shadow">
         <table class="w-full table-auto">

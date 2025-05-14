@@ -3,7 +3,9 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-        <h1 class="text-lg font-semibold text-gray-800 mb-4 md:mb-0">Data Log Kegiatan</h1>
+        <h1 class="text-2xl font-bold text-gray-800 flex items-center">
+            Data Jurnal Kegiatan
+        </h1>
         <div class="text-sm text-gray-600">
             Hari Ini: <span id="real-time-clock">{{ now()->setTimezone('Asia/Jakarta')->format('d-M-Y H:i:s') }}</span> WIB
         </div>

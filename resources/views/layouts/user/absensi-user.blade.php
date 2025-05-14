@@ -22,7 +22,7 @@
         @if(isset($absensis) && !$absensis->isEmpty())
         <div class="flex items-center gap-2">
             <a href="{{ route('add-absensi-user') }}">
-                <button class="bg-blue-900 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+                <button class="bg-blue-900 text-white text-sm px-4 py-2 rounded-md hover:bg-blue-600 transition duration-300">
                     Tambah Absensi
                 </button>
             </a>
@@ -81,8 +81,8 @@
     @endif
 </div>
 
-<!-- Enhanced Note Modal -->
-<div id="noteModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+<!-- Note Modal -->
+<div id="noteModal" class="fixed inset-0 overflow-y-auto h-full w-full hidden z-50">
     <div class="relative top-20 mx-auto p-5 w-11/12 md:w-1/2 max-w-2xl">
         <div class="bg-white rounded-lg shadow-xl border border-gray-300">
             <div class="bg-gray-100 px-4 py-3 border-b border-gray-300 rounded-t-lg flex justify-between items-center">

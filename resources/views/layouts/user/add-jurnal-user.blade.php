@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
         <h2 class="text-lg sm:text-xl font-bold mb-2">
-            {{ isset($jurnal) ? 'Edit Log Kegiatan' : 'Tambah Log Kegiatan' }}
+            {{ isset($jurnal) ? 'Edit Log Kegiatan' : 'Tambah Jurnal Kegiatan' }}
         </h2>
 
         <form action="{{ isset($jurnal) ? route('jurnal-user.update', ['id' => $jurnal->id, 'pekan' => $jurnal->pekan_ke]) : route('jurnal-user.store') }}" method="POST" id="jurnalForm">
@@ -19,7 +19,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div>
                         <label for="pekan" class="block text-sm font-medium text-gray-700 mb-1">Pekan ke</label>
-                        <input type="text" name="pekan" id="pekan" value="{{ old('pekan', isset($jurnal) ? $jurnal->pekan_ke : $pekan ?? '') }}" class="h-12 border border-gray-300 rounded-md w-full px-3 text-sm bg-gray-100" readonly>
+                        <input type="text" name="pekan" id="pekan" value="{{ old('pekan', isset($jurnal) ? $jurnal->pekan_ke : $pekan ?? '') }}" class="h-12 border border-gray-300 rounded-md w-full px-3 text-sm bg-gray-100">
                     </div>
                 </div>
 
@@ -48,26 +48,23 @@
                             <p class="text-gray-600 text-sm">Deskripsi kegiatan yang dilakukan</p>
                         </div>
                     </div>
-
                     <div class="form-group">
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="task" class="block text-sm font-medium text-gray-700">Task</label>
-                            <button type="button" id="editTaskBtn" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                                <i class="fas fa-edit mr-1"></i> Edit
-                            </button>
-                        </div>
+                        <label for="task" class="block text-sm font-medium text-gray-700 mb-2">Task</label>
                         <div class="relative">
-                            <textarea name="task" id="task" rows="4"
-                                class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-gray-100"
-                                required readonly>{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
+                            <textarea name="task" id="task" rows="6"
+                                class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                required>{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
                         </div>
+                        @error('task')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="flex pt-5 justify-end gap-2">
                     <a href="{{ route('jurnal-user') }}">
                         <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-                            Kembali
+                            Batal
                         </button>
                     </a>
                     <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
@@ -82,24 +79,6 @@
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(document).ready(function () {
-                // Fungsi untuk mengaktifkan/menonaktifkan edit task
-                $('#editTaskBtn').click(function() {
-                    const textarea = $('#task');
-                    const isReadonly = textarea.prop('readonly');
-
-                    if (isReadonly) {
-                        textarea.prop('readonly', false)
-                               .removeClass('bg-gray-100')
-                               .addClass('bg-white');
-                        $(this).html('<i class="fas fa-times mr-1"></i> Batal');
-                    } else {
-                        textarea.prop('readonly', true)
-                               .removeClass('bg-white')
-                               .addClass('bg-gray-100');
-                        $(this).html('<i class="fas fa-edit mr-1"></i> Edit');
-                    }
-                });
-
                 // Submit form pakai AJAX
                 $('#jurnalForm').on('submit', function (e) {
                     e.preventDefault();
@@ -140,23 +119,30 @@
                         data: formData,
                         contentType: false,
                         processData: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
                         success: function (response) {
                             Swal.fire({
-                                title: isEdit ? 'Data Telah Diperbarui' : 'Data Telah Ditambahkan',
-                                text: isEdit ? 'Jurnal berhasil diperbarui.' : 'Jurnal berhasil disimpan.',
+                                title: 'Berhasil!',
+                                text: isEdit ? 'Jurnal berhasil diperbarui' : 'Jurnal berhasil ditambahkan',
                                 icon: 'success',
                                 confirmButtonColor: '#2563eb',
                                 confirmButtonText: 'Oke',
-                                timer: 2500,
                                 timerProgressBar: true
                             }).then(() => {
                                 window.location.href = '{{ route("jurnal-user") }}';
                             });
                         },
                         error: function (xhr) {
+                            let errorMessage = 'Terjadi kesalahan saat menyimpan data.';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+                            
                             Swal.fire({
                                 title: 'Gagal!',
-                                text: isEdit ? 'Terjadi kesalahan saat memperbarui data.' : 'Terjadi kesalahan saat menyimpan data.',
+                                text: errorMessage,
                                 icon: 'error',
                                 confirmButtonColor: '#dc2626',
                                 confirmButtonText: 'Tutup'

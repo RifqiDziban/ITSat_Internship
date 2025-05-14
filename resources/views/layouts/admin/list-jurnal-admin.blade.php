@@ -5,14 +5,8 @@
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
         <div class="p-6 border-b border-gray-200 flex justify-between items-start">
             <div>
-                <h2 class="text-xl font-bold text-gray-800">Daftar Jurnal User</h2>
-                <p class="text-gray-500 mt-1">Daftar jurnal kegiatan user yang sudah diinputkan.</p>
+                <h2 class="text-2xl font-bold text-gray-800">Daftar jurnal kegiatan, {{ $user->name }}</h2> 
             </div>
-            <a href="{{ route('jurnal-admin') }}">
-                <button class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-                    Kembali
-                </button>
-            </a>
         </div>
 
         <div class="overflow-x-auto">
@@ -46,6 +40,15 @@
                     @endforeach
                 </tbody>
             </table>
+        </div>
+
+        <!-- Back Button -->
+        <div class="p-6 border-t border-gray-200 flex justify-end">
+            <a href="{{ route('jurnal-admin') }}" 
+                class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Kembali
+            </a>
         </div>
     </div>
 </div>

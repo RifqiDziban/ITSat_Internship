@@ -3,8 +3,8 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
-        <h2 class="text-lg sm:text-xl font-bold mb-2">
-            Edit Log Kegiatan Pekan {{ $pekan }}
+        <h2 class="text-lg sm:text-xl font-bold mb-4">
+            Edit Jurnal Kegiatan
         </h2>
 
         <form action="{{ route('jurnal-user.update', $jurnal) }}" method="POST" id="editJurnalForm">
@@ -60,7 +60,7 @@
                 </div>
                 <div class="flex pt-5 justify-end gap-2">
                     <a href="{{ route('jurnal-user') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
-                        Kembali
+                        Batal
                     </a>
                     <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
                         Update
@@ -72,7 +72,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function() {
         // Show success message if redirected with success status
@@ -99,37 +98,28 @@
                 return;
             }
 
-            Swal.fire({
-                title: 'Memperbarui Jurnal',
-                text: 'Sedang menyimpan perubahan...',
-                allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-
-                    // Submit form via AJAX
-                    $.ajax({
-                        url: $(this).attr('action'),
-                        method: 'POST',
-                        data: $(this).serialize(),
-                        success: function(response) {
-                            Swal.fire({
-                                title: 'Berhasil!',
-                                text: 'Jurnal berhasil diperbarui',
-                                icon: 'success',
-                                confirmButtonColor: '#2563eb',
-                                timer: 3000
-                            }).then(() => {
-                                window.location.href = '{{ route('jurnal-user') }}';
-                            });
-                        },
-                        error: function(xhr) {
-                            Swal.fire({
-                                title: 'Gagal!',
-                                text: 'Terjadi kesalahan saat memperbarui data',
-                                icon: 'error',
-                                confirmButtonColor: '#dc2626'
-                            });
-                        }
+            // Submit form via AJAX
+            $.ajax({
+                url: $(this).attr('action'),
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function(response) {
+                    Swal.fire({
+                        title: 'Berhasil!',
+                        text: 'Jurnal berhasil diperbarui',
+                        icon: 'success',
+                        confirmButtonColor: '#2563eb',
+                        timer: 3000
+                    }).then(() => {
+                        window.location.href = '{{ route('jurnal-user') }}';
+                    });
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        title: 'Gagal!',
+                        text: 'Terjadi kesalahan saat memperbarui data',
+                        icon: 'error',
+                        confirmButtonColor: '#dc2626'
                     });
                 }
             });
