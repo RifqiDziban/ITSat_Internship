@@ -19,7 +19,7 @@
     <div class="bg-white rounded-b-xl shadow-lg p-6 md:p-8">
         <form action="{{ route('store-absensi-user') }}" method="POST" id="absensiForm" class="space-y-8">
             @csrf
-
+            <input type="hidden" name="perencanaan_id" value="{{ $perencanaan_id }}">
             <!-- Status Kehadiran Card -->
             <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
                 <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
