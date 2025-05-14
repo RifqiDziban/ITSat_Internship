@@ -22,7 +22,7 @@ public function index()
 
     $absensis = Absensi::where('user_id', auth()->id())
                       ->where('perencanaan_id', $perencanaan->id)
-                      ->orderBy('tanggal', 'desc')
+                      ->orderBy('tanggal', 'asc')
                       ->get();
 
     return view('layouts.user.absensi-user', compact('absensis', 'perencanaan'));

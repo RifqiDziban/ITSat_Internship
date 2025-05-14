@@ -14,11 +14,11 @@ class AbsensiAdminController extends Controller
         if ($userId) {
             $absensis = Absensi::where('user_id', $userId)
                              ->with(['user', 'perencanaan'])
-                             ->orderBy('tanggal', 'desc')
+                             ->orderBy('tanggal', 'asc')
                              ->get();
         } else {
             $absensis = Absensi::with(['user', 'perencanaan'])
-                             ->orderBy('tanggal', 'desc')
+                             ->orderBy('tanggal', 'asc')
                              ->get();
         }
 
@@ -93,7 +93,7 @@ class AbsensiAdminController extends Controller
     {
         $absensis = Absensi::where('user_id', $id)
                          ->with('perencanaan')
-                         ->orderBy('tanggal', 'desc')
+                         ->orderBy('tanggal', 'asc')
                          ->get();
 
         return view('absensi-admin', compact('absensis'));
