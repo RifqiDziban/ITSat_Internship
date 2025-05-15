@@ -29,12 +29,22 @@
                     <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Informasi Intern</h3>
                     <div class="grid grid-cols-1 gap-3 sm:gap-6">
                         <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Nama Intern</label>
-                            <select name="intern_id" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
-                                <option value="">Pilih Intern</option>
-                                <option value="1">#</option>
-                                <option value="2">#</option>
-                            </select>
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Nama</label>
+                            <input type="text" name="nama_nilai" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Jobdesk</label>
+                            <input type="text" name="" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
+                        </div>
+                    </div>
+                    <div class="flex gap-4 col-span-2 mt-2">
+                        <div class="w-1/2">
+                            <label for="start_date" class="block text-sm font-medium text-gray-700">Tanggal Mulai</label>
+                            <input type="date" id="start_date" name="start_date" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3" value="#">
+                        </div>
+                        <div class="w-1/2">
+                            <label for="end_date" class="block text-sm font-medium text-gray-700">Tanggal Selesai</label>
+                            <input type="date" id="end_date" name="end_date" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3" value="#">
                         </div>
                     </div>
                 </div>
@@ -51,16 +61,6 @@
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
-                                <!-- Disiplin -->
-                                <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Disiplin</td>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-2">
-                                            <input type="range" name="nilai_disiplin" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
-                                        </div>
-                                    </td>
-                                </tr>
                                 <!-- Kerjasama -->
                                 <tr>
                                     <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Kerjasama</td>
@@ -71,9 +71,29 @@
                                         </div>
                                     </td>
                                 </tr>
-                                <!-- Inisiatif -->
+                                <!-- Kreativitas -->
                                 <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Inisiatif</td>
+                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Kreativitas</td>
+                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <input type="range" name="nilai_kerjasama" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Disiplin -->
+                                <tr>
+                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Disiplin</td>
+                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <input type="range" name="nilai_disiplin" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Sikap -->
+                                <tr>
+                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Sikap</td>
                                     <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                                         <div class="flex items-center justify-center gap-2">
                                             <input type="range" name="nilai_inisiatif" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
@@ -101,7 +121,7 @@
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <div class="text-2xl sm:text-3xl font-bold text-blue-600" id="totalNilai">0</div>
-                                    <div class="text-sm sm:text-base text-gray-500">/ 400</div>
+                                    <div class="text-sm sm:text-base text-gray-500">/ 500</div>
                                 </div>
                             </div>
                             <div class="mt-2">
@@ -113,26 +133,10 @@
                     </div>
                 </div>
 
-                <!-- Informasi Sertifikat -->
+             <!-- Informasi Sertifikat -->
                 <div class="bg-gray-50 p-3 sm:p-6 rounded-xl">
                     <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Sertifikat</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Nama</label>
-                            <input type="text" name="nama_sertifikat" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
-                        </div>
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Tanggal Terbit</label>
-                            <input type="date" name="tanggal_terbit" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
-                        </div>
-                        <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Status</label>
-                            <select name="status" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
-                                <option value="">Pilih Status</option>
-                                <option value="active">Selesai</option>
-                                <option value="expired">Pending</option>
-                            </select>
-                        </div>
                         <div>
                             <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">File Sertifikat</label>
                             <div class="mt-1 flex justify-center px-3 sm:px-6 pt-4 sm:pt-5 pb-4 sm:pb-6 border-2 border-gray-500 border-dashed rounded-lg">
@@ -151,14 +155,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Catatan -->
-                <div class="bg-gray-50 p-3 sm:p-6 rounded-xl">
-                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Catatan</h3>
-                    <div>
-                        <textarea name="catatan" rows="4" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base" placeholder="Tambahkan catatan..."></textarea>
                     </div>
                 </div>
 
@@ -184,14 +180,14 @@
         document.querySelectorAll('input[type="range"]').forEach(input => {
             total += parseInt(input.value);
         });
-        
+
         // Update total nilai
         document.getElementById('totalNilai').textContent = total;
-        
+
         // Update progress bar
-        const percentage = (total / 400) * 100;
+        const percentage = (total / 500) * 100;
         document.getElementById('progressBar').style.width = percentage + '%';
-        
+
         // Update warna progress bar berdasarkan nilai
         const progressBar = document.getElementById('progressBar');
         if (percentage < 50) {
@@ -215,9 +211,9 @@
     $(document).ready(function() {
         $('#formPenilaian').on('submit', function(e) {
             e.preventDefault();
-            
+
             let formData = new FormData(this);
-            
+
             $.ajax({
                 url: "#",
                 type: "POST",
@@ -239,7 +235,7 @@
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMessage = xhr.responseJSON.message;
                     }
-                    
+
                     Swal.fire({
                         icon: 'error',
                         title: 'Oops...',

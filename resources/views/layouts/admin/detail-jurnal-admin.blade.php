@@ -36,7 +36,7 @@
                             <h3 class="font-semibold text-gray-800">Tanggal Mulai - Akhir</h3>
                         </div>
                         <p class="text-gray-700 text-sm sm:text-base">
-                            {{ \Carbon\Carbon::parse($jurnal->tanggal_mulai)->format('d M Y') }} s.d. 
+                            {{ \Carbon\Carbon::parse($jurnal->tanggal_mulai)->format('d M Y') }} s.d.
                             {{ \Carbon\Carbon::parse($jurnal->tanggal_akhir)->format('d M Y') }}
                         </p>
                     </div>
@@ -57,7 +57,7 @@
 
                 <!-- Back Button -->
                 <div class="flex justify-end">
-                    <a href="{{ route('admin.list-jurnal', $user->id) }}" 
+                    <a href="{{ route('admin.list-jurnal', $user->id) }}"
                         class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Kembali

@@ -11,6 +11,7 @@ class Absensi extends Model
 
     protected $fillable = [
         'user_id',
+        'perencanaan_id',
         'tanggal',
         'jam_masuk',
         'jam_keluar',
@@ -21,5 +22,10 @@ class Absensi extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function perencanaan()
+    {
+        return $this->belongsTo(Perencanaan::class);
     }
 }

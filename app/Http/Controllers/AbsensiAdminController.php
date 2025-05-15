@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Absensi;
+use App\Models\Perencanaan;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -12,10 +13,13 @@ class AbsensiAdminController extends Controller
     {
         if ($userId) {
             $absensis = Absensi::where('user_id', $userId)
-                ->orderBy('tanggal', 'desc')
-                ->get();
+                             ->with(['user', 'perencanaan'])
+                             ->orderBy('tanggal', 'asc')
+                             ->get();
         } else {
-            $absensis = Absensi::orderBy('tanggal', 'desc')->get();
+            $absensis = Absensi::with(['user', 'perencanaan'])
+                             ->orderBy('tanggal', 'asc')
+                             ->get();
         }
 
         return view('layouts.admin.absensi-admin', compact('absensis'));
@@ -23,13 +27,14 @@ class AbsensiAdminController extends Controller
 
     public function edit($id)
     {
-        $absensi = Absensi::findOrFail($id);
+        $absensi = Absensi::with('perencanaan')->findOrFail($id);
         return view('layouts.admin.edit-absensi-admin', compact('absensi'));
     }
 
     public function update(Request $request, $id)
     {
         $request->validate([
+            'perencanaan_id' => 'required|exists:perencanaans,id',
             'tanggal' => 'required|date',
             'keterangan' => 'required|in:Hadir,Sakit,Izin',
             'jam_masuk' => 'required_if:keterangan,Hadir|nullable|date_format:H:i',
@@ -49,6 +54,7 @@ class AbsensiAdminController extends Controller
         $absensi = Absensi::findOrFail($id);
 
         $data = [
+            'perencanaan_id' => $request->perencanaan_id,
             'tanggal' => $request->tanggal,
             'keterangan' => $request->keterangan,
             'catatan' => $request->keterangan !== 'Hadir' ? $request->catatan : null,
@@ -86,8 +92,9 @@ class AbsensiAdminController extends Controller
     public function show($id)
     {
         $absensis = Absensi::where('user_id', $id)
-            ->orderBy('tanggal', 'desc')
-            ->get();
+                         ->with('perencanaan')
+                         ->orderBy('tanggal', 'asc')
+                         ->get();
 
         return view('absensi-admin', compact('absensis'));
     }
