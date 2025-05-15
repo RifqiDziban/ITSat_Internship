@@ -25,108 +25,108 @@
             <form id="formPenilaian" class="space-y-4 sm:space-y-6">
                 @csrf
                 <!-- Informasi Intern -->
-                <div class="bg-gray-50 p-3 sm:p-6 rounded-xl">
-                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Informasi Intern</h3>
-                    <div class="grid grid-cols-1 gap-3 sm:gap-6">
+                <div class="bg-gray-50 p-4 sm:p-6 rounded-xl">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Informasi Intern</h3>
+                    <div class="grid grid-cols-1 gap-4">
                         <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Nama</label>
-                            <input type="text" name="nama_nilai" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama</label>
+                            <input type="text" name="nama_nilai" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">Jobdesk</label>
-                            <input type="text" name="" class="w-full border border-gray-500 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jobdesk</label>
+                            <input type="text" name="" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm">
                         </div>
                     </div>
-                    <div class="flex gap-4 col-span-2 mt-2">
-                        <div class="w-1/2">
-                            <label for="start_date" class="block text-sm font-medium text-gray-700">Tanggal Mulai</label>
-                            <input type="date" id="start_date" name="start_date" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3" value="#">
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label for="start_date" class="block text-sm font-medium text-gray-700 mb-2">Tanggal Mulai</label>
+                            <input type="date" id="start_date" name="start_date" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm">
                         </div>
-                        <div class="w-1/2">
-                            <label for="end_date" class="block text-sm font-medium text-gray-700">Tanggal Selesai</label>
-                            <input type="date" id="end_date" name="end_date" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3" value="#">
+                        <div>
+                            <label for="end_date" class="block text-sm font-medium text-gray-700 mb-2">Tanggal Selesai</label>
+                            <input type="date" id="end_date" name="end_date" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm">
                         </div>
                     </div>
                 </div>
 
                 <!-- Penilaian Kompetensi -->
-                <div class="bg-gray-50 p-3 sm:p-6 rounded-xl">
-                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Penilaian Kompetensi</h3>
+                <div class="bg-gray-50 p-4 sm:p-6 rounded-xl">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Penilaian Kompetensi</h3>
                     <div class="overflow-x-auto -mx-3 sm:mx-0">
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-100">
                                 <tr>
-                                    <th scope="col" class="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aspek Penilaian</th>
-                                    <th scope="col" class="px-3 sm:px-4 py-2 sm:py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Nilai</th>
+                                    <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Aspek Penilaian</th>
+                                    <th scope="col" class="px-4 py-3 text-center text-sm font-medium text-gray-500 uppercase tracking-wider">Nilai (0-20)</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
                                 <!-- Kerjasama -->
                                 <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Kerjasama</td>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-2">
-                                            <input type="range" name="nilai_kerjasama" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Kerjasama</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <input type="range" name="nilai_kerjasama" min="0" max="20" step="1" class="w-32 sm:w-40 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-sm font-medium text-gray-700 w-8 text-center nilai-display">0</span>
                                         </div>
                                     </td>
                                 </tr>
                                 <!-- Kreativitas -->
                                 <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Kreativitas</td>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-2">
-                                            <input type="range" name="nilai_kerjasama" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Kreativitas</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <input type="range" name="nilai_kreativitas" min="0" max="20" step="1" class="w-32 sm:w-40 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-sm font-medium text-gray-700 w-8 text-center nilai-display">0</span>
                                         </div>
                                     </td>
                                 </tr>
                                 <!-- Disiplin -->
                                 <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Disiplin</td>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-2">
-                                            <input type="range" name="nilai_disiplin" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Disiplin</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <input type="range" name="nilai_disiplin" min="0" max="20" step="1" class="w-32 sm:w-40 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-sm font-medium text-gray-700 w-8 text-center nilai-display">0</span>
                                         </div>
                                     </td>
                                 </tr>
                                 <!-- Sikap -->
                                 <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Sikap</td>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-2">
-                                            <input type="range" name="nilai_inisiatif" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Sikap</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <input type="range" name="nilai_sikap" min="0" max="20" step="1" class="w-32 sm:w-40 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-sm font-medium text-gray-700 w-8 text-center nilai-display">0</span>
                                         </div>
                                     </td>
                                 </tr>
                                 <!-- Kualitas Kerja -->
                                 <tr>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">Kualitas Kerja</td>
-                                    <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
-                                        <div class="flex items-center justify-center gap-2">
-                                            <input type="range" name="nilai_kualitas" min="0" max="100" class="w-24 sm:w-32 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700 w-8 sm:w-12 text-center">0</span>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Kualitas Kerja</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <input type="range" name="nilai_kualitas" min="0" max="20" step="1" class="w-32 sm:w-40 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" value="0">
+                                            <span class="text-sm font-medium text-gray-700 w-8 text-center nilai-display">0</span>
                                         </div>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                         <!-- Total Penilaian -->
-                        <div class="mt-4 p-3 sm:p-4 bg-blue-50 rounded-lg">
-                            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4">
-                                <div class="text-sm sm:text-base font-medium text-gray-700">
+                        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <div class="text-base font-medium text-gray-700">
                                     Total Penilaian
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <div class="text-2xl sm:text-3xl font-bold text-blue-600" id="totalNilai">0</div>
-                                    <div class="text-sm sm:text-base text-gray-500">/ 500</div>
+                                    <div class="text-2xl font-bold text-blue-600" id="totalNilai">0</div>
+                                    <div class="text-sm text-gray-500">/ 100</div>
                                 </div>
                             </div>
                             <div class="mt-2">
-                                <div class="w-full bg-gray-200 rounded-full h-2 sm:h-2.5">
-                                    <div class="bg-blue-600 h-2 sm:h-2.5 rounded-full transition-all duration-300" id="progressBar" style="width: 0%"></div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" id="progressBar" style="width: 0%"></div>
                                 </div>
                             </div>
                         </div>
@@ -160,10 +160,10 @@
 
                 <!-- Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-3 justify-end">
-                    <a href="{{ route('daftar-penilaian-admin') }}" class="w-full sm:w-auto px-4 sm:px-6 py-2 border border-gray-500 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors duration-200 text-center text-sm sm:text-base">
+                    <a href="{{ route('daftar-penilaian-admin') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
                         Batal
                     </a>
-                    <button type="submit" class="w-full sm:w-auto px-4 sm:px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm sm:text-base">
+                    <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
                         Upload Penilaian & Sertifikat
                     </button>
                 </div>
@@ -185,17 +185,17 @@
         document.getElementById('totalNilai').textContent = total;
 
         // Update progress bar
-        const percentage = (total / 500) * 100;
+        const percentage = (total / 100) * 100;
         document.getElementById('progressBar').style.width = percentage + '%';
 
         // Update warna progress bar berdasarkan nilai
         const progressBar = document.getElementById('progressBar');
-        if (percentage < 50) {
-            progressBar.className = 'bg-red-600 h-2 sm:h-2.5 rounded-full transition-all duration-300';
-        } else if (percentage < 75) {
-            progressBar.className = 'bg-yellow-600 h-2 sm:h-2.5 rounded-full transition-all duration-300';
+        if (total < 50) {
+            progressBar.className = 'bg-red-600 h-2.5 rounded-full transition-all duration-300';
+        } else if (total < 75) {
+            progressBar.className = 'bg-yellow-600 h-2.5 rounded-full transition-all duration-300';
         } else {
-            progressBar.className = 'bg-blue-600 h-2 sm:h-2.5 rounded-full transition-all duration-300';
+            progressBar.className = 'bg-blue-600 h-2.5 rounded-full transition-all duration-300';
         }
     }
 

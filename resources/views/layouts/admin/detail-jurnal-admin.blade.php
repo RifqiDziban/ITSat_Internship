@@ -3,6 +3,13 @@
 @section('content')
 <div class="min-h-screen py-8">
     <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-end items-center mb-3">
+                <a href="{{ route('admin.list-jurnal', $user->id) }}"
+                    class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Kembali
+                </a>
+        </div>
         <!-- Main Content -->
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
             <!-- Jurnal Information Section -->
@@ -54,16 +61,7 @@
                         </p>
                     </div>
                 </div>
-
-                <!-- Back Button -->
-                <div class="flex justify-end">
-                    <a href="{{ route('admin.list-jurnal', $user->id) }}"
-                        class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base">
-                        <i class="fas fa-arrow-left mr-2"></i>
-                        Kembali
-                    </a>
                 </div>
-            </div>
         </div>
     </div>
 </div>
