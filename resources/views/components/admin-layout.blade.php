@@ -151,7 +151,7 @@
 
         <header x-data="{ isOpen: false }" class="w-full bg-sidebar py-5 px-6 sm:hidden">
             <div class="flex items-center justify-between">
-                <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">User</a>
+                <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">Admin</a>
                 <button @click="isOpen = !isOpen" class="text-white text-3xl focus:outline-none">
                     <i x-show="!isOpen" class="fas fa-bars"></i>
                     <i x-show="isOpen" class="fas fa-times"></i>
@@ -181,7 +181,7 @@
                         <a href="{{ route('data-absen-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                             <i class="fas fa-user-check mr-3"></i> Absensi
                         </a>
-                        <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href{{ route('jurnal-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                             <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                         </a>
                     </div>
@@ -195,7 +195,7 @@
                         <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                     </button>
                     <div x-show="open" class="pl-8">
-                        <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href="{{ route('daftar-penilaian-admin') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                             <i class="fas fa-graduation-cap mr-3"></i> Nilai
                         </a>
                         <a href="#" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
@@ -222,7 +222,8 @@
             </main>
 
             <footer class="w-full bg-white text-right p-4">
-                Built by <a target="_blank" href="" class="underline">PKL POLINELA</a>
+                <a target="_blank" href="">&copy; 2025 PKL POLINELA All Rights
+                    Reserved.</a>
             </footer>
         </div>
 
