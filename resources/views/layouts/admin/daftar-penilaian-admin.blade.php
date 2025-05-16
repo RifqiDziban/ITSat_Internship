@@ -12,7 +12,7 @@
                     </div>
                     <div>
                         <h2 class="text-2xl sm:text-2xl font-bold text-gray-800">Penilaian</h2>
-                        <p class="text-sm sm:text-base text-gray-600 mt-1">Kelola Nilai Intern</p>
+                        <p class="text-sm sm:text-base text-gray-600 mt-1">Kelola Penilaian Magang</p>
                     </div>
                 </div>
                 <div class="w-full sm:w-auto">

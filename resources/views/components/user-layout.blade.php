@@ -155,9 +155,23 @@
                 <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
                     <i class="fas fa-table mr-3"></i> Perencanaan
                 </a>
-                <a href="{{ route('jurnal-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
-                    <i class="fas fa-blog mr-3"></i> Log Kegiatan
-                </a>
+                <div x-data="{ open: false }">
+                    <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-2 pl-4 pr-6 nav-item focus:outline-none">
+                        <div class="flex items-center">
+                            <i class="fas fa-blog mr-3"></i> Log Kegiatan
+                        </div>
+                        <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
+                    </button>
+                    <div x-show="open" class="pl-8">
+                        <a href="{{ route('absensi-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                            <i class="fas fa-user-check mr-3"></i> Absensi
+                        </a>
+                        <a href="{{ route('jurnal-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                            <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
+                        </a>
+                    </div>
+                 
+                </div>
                 <div x-data="{ open: false }">
                     <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-2 pl-4 pr-6 nav-item focus:outline-none">
                         <div class="flex items-center">
@@ -185,7 +199,8 @@
                 @yield('content')
             </main>
             <footer class="w-full bg-white text-right p-4">
-                Built by <a target="_blank" href="" class="underline">PKL POLINELA</a>
+                <a target="_blank" href="">&copy; 2025 PKL POLINELA All Rights
+                    Reserved.</a>
             </footer>
         </div>
     </div>
