@@ -13,7 +13,6 @@ class AlterAbsensisTableAddNullableAndNotes extends Migration
             $table->time('jam_masuk')->nullable()->change();
             $table->time('jam_keluar')->nullable()->change();
 
-            // Tambahkan kolom catatan
             $table->text('catatan')->nullable();
         });
     }

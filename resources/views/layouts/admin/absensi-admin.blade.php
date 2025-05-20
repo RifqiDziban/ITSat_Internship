@@ -17,7 +17,6 @@
                 <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
                     <th class="py-3 px-6 text-start">No</th>
                     <th class="py-3 px-6 text-start">Nama</th>
-                    <th class="py-3 px-6 text-start">Perencanaan</th>
                     <th class="py-3 px-6 text-start">Tanggal</th>
                     <th class="py-3 px-6 text-start">Jam Masuk</th>
                     <th class="py-3 px-6 text-start">Jam Keluar</th>
@@ -31,11 +30,6 @@
                 <tr class="border-b border-gray-200 hover:bg-gray-100">
                     <td class="py-3 px-6 text-start">{{ $loop->iteration }}</td>
                     <td class="py-3 px-6 text-start">{{ $absensi->user->name }}</td>
-                    <td class="py-3 px-6 text-start">
-                        <span class="text-xs bg-gray-100 px-2 py-1 rounded">
-                            {{ $absensi->perencanaan->jobdesk ?? '-' }}
-                        </span>
-                    </td>
                     <td class="py-3 px-6 text-start">{{ \Carbon\Carbon::parse($absensi->tanggal)->translatedFormat('d F Y') }}</td>
                     <td class="py-3 px-6 text-start">
                         {{ $absensi->keterangan === 'Hadir' ? ($absensi->jam_masuk ? \Carbon\Carbon::parse($absensi->jam_masuk)->format('H:i') : '-') : '-' }}
