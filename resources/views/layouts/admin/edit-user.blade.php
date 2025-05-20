@@ -36,14 +36,15 @@
         </div>
 
         <div class="flex justify-end">
-            <a href="{{ route('users.index') }}" class="mr-4 bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">
+            <a href="{{ route('users.index') }}" class="mr-4 bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900">
                 Batal
             </a>
-            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
-                Update
+            <button type="submit" class="bg-blue-900 text-white px-4 py-2 rounded-md hover:bg-gray-900">
+                Simpan Perubahan
             </button>
         </div>
     </form>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
@@ -90,5 +91,4 @@
                 });
         });
     </script>
-</div>
 @endsection

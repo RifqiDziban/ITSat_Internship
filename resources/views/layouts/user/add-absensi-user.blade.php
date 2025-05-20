@@ -3,7 +3,7 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <!-- Header Card -->
-    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-t-xl p-6 shadow-lg">
+    <div class="bg-[#1C2938] rounded-t-xl p-6 shadow-lg">
         <div class="flex items-center gap-4">
             <div class="bg-white/20 p-3 rounded-full">
                 <i class="fas fa-calendar-check text-3xl text-white"></i>
@@ -23,7 +23,6 @@
             <!-- Status Kehadiran Card -->
             <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
                 <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                    <i class="fas fa-user-clock text-blue-600"></i>
                     Status Kehadiran
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -85,7 +84,6 @@
             <!-- Catatan Card (Conditional) -->
             <div id="catatanContainer" class="hidden transform transition-all duration-300 bg-gray-50 rounded-xl p-6 border border-gray-100">
                 <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                    <i class="fas fa-sticky-note text-blue-600"></i>
                     Catatan
                 </h3>
                 <div>
@@ -102,7 +100,6 @@
             <!-- Tanggal Card -->
             <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
                 <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                    <i class="fas fa-calendar-alt text-blue-600"></i>
                     Tanggal Absensi
                 </h3>
                 <div class="relative">
@@ -120,10 +117,10 @@
 
             <!-- Button Group -->
             <div class="flex pt-5 justify-end gap-2">
-                <a href="{{ route('absensi-user') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                <a href="{{ route('absensi-user') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                     Batal
                 </a>
-                <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+                <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                     Simpan
                 </button>
             </div>

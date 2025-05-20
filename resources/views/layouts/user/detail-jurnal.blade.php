@@ -19,8 +19,8 @@
             <!-- Task Section -->
             <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
                 <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
-                        <i class="fas fa-tasks text-blue-600 text-lg"></i>
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-tasks text-red-600 text-lg"></i>
                     </div>
                     <div>
                         <h3 class="font-semibold text-gray-800 text-lg">Task Kegiatan</h3>

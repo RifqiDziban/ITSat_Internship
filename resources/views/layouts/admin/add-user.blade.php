@@ -40,14 +40,13 @@
             </select>
         </div>
 
-        <div class="flex justify-end">
-            <a href="{{ route('users.index') }}" class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 mr-2">Batal</a>
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Simpan</button>
+        <div class="flex pt-5 justify-end gap-2">
+            <a href="{{ route('users.index') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">Batal</a>
+            <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Simpan</button>
         </div>
     </form>
 </div>
 
-{{-- SweetAlert & AJAX --}}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.getElementById('addUserForm').addEventListener('submit', function(e) {

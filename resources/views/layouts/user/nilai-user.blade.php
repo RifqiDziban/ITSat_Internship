@@ -4,9 +4,9 @@
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:shadow-xl">
         <!-- Header Section dengan Gradien -->
-        <div class="flex items-center gap-4 mb-8 bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl">
+        <div class="flex items-center gap-4 mb-8 bg-gray-50 p-6 rounded-xl">
             <div class="bg-white p-3 rounded-full shadow-md">
-                <i class="fas fa-star text-4xl text-blue-600"></i>
+                <i class="fas fa-star text-4xl text-red-600"></i>
             </div>
             <div>
                 <h2 class="text-2xl font-bold text-gray-800">Penilaian Magang</h2>
@@ -15,7 +15,7 @@
         </div>
 
         <!-- Informasi Periode dengan Animasi -->
-        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-6 mb-8 text-white">
+        <div class="bg-gradient-to-r from-red-500 to-red-500 rounded-xl p-6 mb-8 text-white">
             <div class="flex items-center justify-between">
                 <div>
                     <h3 class="font-semibold text-lg">Periode Magang</h3>
@@ -61,7 +61,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-medium text-gray-900">Unduh Penilaian</h3>
                 </div>
-                <button class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 flex items-center justify-center gap-2">
+                <button class="w-full bg-gradient-to-r from-red-500 to-red-500 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
                     <i class="fas fa-download"></i>
                     Unduh PDF
                 </button>

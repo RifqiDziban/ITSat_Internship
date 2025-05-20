@@ -15,10 +15,10 @@
             <!-- Jurnal Information Section -->
             <div class="p-4 sm:p-8">
                 <!-- User Info Card -->
-                <div class="bg-blue-50 rounded-xl p-6 mb-8 border border-blue-100">
+                <div class="bg-red-50 rounded-xl p-6 mb-8 border border-red-100">
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-user text-blue-600"></i>
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-user text-red-600"></i>
                         </div>
                         <div>
                             <h3 class="font-semibold text-gray-800">Mahasiswa</h3>
@@ -31,7 +31,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                     <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
                         <div class="flex items-center mb-3">
-                            <i class="fas fa-calendar-week text-blue-600 mr-3"></i>
+                            <i class="fas fa-calendar-week text-red-600 mr-3"></i>
                             <h3 class="font-semibold text-gray-800">Pekan</h3>
                         </div>
                         <p class="text-gray-700 text-sm sm:text-base">Pekan ke-{{ $jurnal->pekan_ke }}</p>
@@ -39,7 +39,7 @@
 
                     <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
                         <div class="flex items-center mb-3">
-                            <i class="fas fa-calendar-alt text-blue-600 mr-3"></i>
+                            <i class="fas fa-calendar-alt text-red-600 mr-3"></i>
                             <h3 class="font-semibold text-gray-800">Tanggal Mulai - Akhir</h3>
                         </div>
                         <p class="text-gray-700 text-sm sm:text-base">
@@ -52,7 +52,7 @@
                 <!-- Task Section -->
                 <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200 mb-8">
                     <div class="flex items-center mb-4">
-                        <i class="fas fa-tasks text-blue-600 mr-3"></i>
+                        <i class="fas fa-tasks text-red-600 mr-3"></i>
                         <h3 class="font-semibold text-gray-800">Task</h3>
                     </div>
                     <div class="bg-white rounded-lg p-4 border border-gray-100">

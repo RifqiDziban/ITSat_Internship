@@ -5,12 +5,17 @@
     <!-- Header -->
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-800 flex items-center">
-            Dashboard User
+            Dashboard
         </h1>
-        <p class="text-gray-600">Selamat datang kembali, {{ Auth::user()->name }}!</p>
+        <p class="text-gray-600">Wellcome, {{ Auth::user()->name }}!</p>
     </div>
-
-    <!-- Quick Actions -->
+    
+    <div class="mb-8 bg-[#1C2938] p-6 rounded-lg shadow-md">
+        <p class="text-2xl text-center text-white">
+            Selamat datang di Aplikasi Internship ITsat! Melalui aplikasi ini, Anda dapat mengelola dan melacak kegiatan magang Anda untuk mengoptimalkan pengalaman magang Anda.
+        </p>
+    </div>
+    
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <a href="{{ route('perencanaan-user') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
@@ -34,8 +39,8 @@
                 </div>
             </div>
         </a>
-
-        <a href="{{ route('jurnal-user.create', ['id' => Auth::id(), 'pekan' => date('W')]) }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+        
+        <a href="{{ route('jurnal-user') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-purple-100 text-purple-500">
                     <i class="fas fa-plus text-2xl"></i>
@@ -46,7 +51,7 @@
                 </div>
             </div>
         </a>
-
+        
         <a href="{{ route('profile-user') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-blue-100 text-blue-500">
@@ -60,117 +65,21 @@
         </a>
     </div>
 
-    <!-- Statistik Charts -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <!-- Absensi Chart -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-            <h2 class="text-xl font-semibold text-gray-800 mb-4">Statistik Absensi Bulanan</h2>
-            <canvas id="absensiChart" height="300"></canvas>
-        </div>
-
-        <!-- Jurnal Chart -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-            <h2 class="text-xl font-semibold text-gray-800 mb-4">Statistik Jurnal Kegiatan</h2>
-            <canvas id="jurnalChart" height="300"></canvas>
+    <div class="mb-4 bg-white border-l-4 border-[#1C2938] p-6 rounded-lg shadow-md">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-800 mb-4">Panduan Penggunaan Aplikasi</h3>
+            <div class="text-gray-700 space-y-2">
+                <p class="font-medium">Untuk memulai penggunaan aplikasi, silakan ikuti langkah-langkah berikut:</p>
+                <ol class="list-decimal list-inside space-y-1 ml-2">
+                    <li>Lengkapi data profil Anda di halaman <a href="{{ route('profile-user') }}" class="underline hover:text-blue-900">Edit Profile</a></li>
+                    <li>Buat perencanaan kegiatan magang Anda di halaman <a href="{{ route('perencanaan-user') }}" class="underline hover:text-blue-900">Lihat Perencanaan</a></li>
+                    <li>Setelah melengkapi profil dan perencanaan, Anda dapat mengakses fitur:</li>
+                    <ul class="list-disc list-inside ml-6 space-y-1">
+                        <li>Absensi harian untuk mencatat kehadiran</li>
+                        <li>Jurnal kegiatan untuk laporan taks mingguan</li>
+                    </ul>
+                </ol>
+                <p class="mt-2 text-sm italic">Pastikan semua data yang Anda masukkan akurat dan sesuai dengan kegiatan magang Anda.</p>
         </div>
     </div>
 </div>
-
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-// Absensi Chart - Statistik Bulanan
-const absensiCtx = document.getElementById('absensiChart').getContext('2d');
-new Chart(absensiCtx, {
-    type: 'bar',
-    data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
-        datasets: [{
-            label: 'Hadir',
-            data: [20, 18, 22, 19, 21, 20, 22, 21, 19, 20, 21, 22],
-            backgroundColor: 'rgba(59, 130, 246, 0.5)',
-            borderColor: 'rgb(59, 130, 246)',
-            borderWidth: 1
-        }, {
-            label: 'Izin',
-            data: [1, 2, 0, 1, 0, 1, 0, 1, 2, 1, 0, 1],
-            backgroundColor: 'rgba(245, 158, 11, 0.5)',
-            borderColor: 'rgb(245, 158, 11)',
-            borderWidth: 1
-        }, {
-            label: 'Sakit',
-            data: [0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
-            backgroundColor: 'rgba(239, 68, 68, 0.5)',
-            borderColor: 'rgb(239, 68, 68)',
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'top',
-            },
-            title: {
-                display: true,
-                text: 'Statistik Absensi Tahun 2024'
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                title: {
-                    display: true,
-                    text: 'Jumlah Hari'
-                }
-            }
-        }
-    }
-});
-
-// Jurnal Chart - Statistik Mingguan
-const jurnalCtx = document.getElementById('jurnalChart').getContext('2d');
-new Chart(jurnalCtx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Pekan 1', 'Pekan 2', 'Pekan 3', 'Pekan 4'],
-        datasets: [{
-            data: [5, 7, 6, 8],
-            backgroundColor: [
-                'rgba(16, 185, 129, 0.8)',
-                'rgba(59, 130, 246, 0.8)',
-                'rgba(245, 158, 11, 0.8)',
-                'rgba(139, 92, 246, 0.8)'
-            ],
-            borderColor: [
-                'rgb(16, 185, 129)',
-                'rgb(59, 130, 246)',
-                'rgb(245, 158, 11)',
-                'rgb(139, 92, 246)'
-            ],
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'right',
-            },
-            title: {
-                display: true,
-                text: 'Jurnal Kegiatan Bulan Ini'
-            },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return `Pekan ${context.label}: ${context.raw} Kegiatan`;
-                    }
-                }
-            }
-        }
-    }
-});
-</script>
 @endsection

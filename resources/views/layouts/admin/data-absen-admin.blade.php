@@ -7,7 +7,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">Daftar Absensi</h2>
-                    <p class="text-gray-500 mt-1">Monitoring Kehadiran anak magang</p>
+                    <p class="text-gray-500 mt-1">Monitoring Kehadiran Anak Magang</p>
                 </div>
             </div>
         </div>
@@ -23,7 +23,7 @@
                             Nama
                         </th>
                         <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Data Absen
+                            Detail
                         </th>
                     </tr>
                 </thead>

@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-md p-6">
         <div class="flex items-center gap-4 mb-6">
-            <i class="fas fa-award text-blue-600" style="font-size: 3rem;"></i>
+            <i class="fas fa-award text-red-600" style="font-size: 3rem;"></i>
             <div>
                 <h2 class="text-2xl font-bold text-gray-800">Sertifikat Magang</h2>
                 <p class="text-gray-600">Unduh sertifikat magang Anda</p>
@@ -22,7 +22,7 @@
                         <i class="fas fa-file-certificate text-6xl text-gray-400"></i>
                     </div>
                     <div class="mt-4 flex justify-end">
-                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                        <button class="bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
                             <i class="fas fa-download"></i>
                         </button>
                     </div>

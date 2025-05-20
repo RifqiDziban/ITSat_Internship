@@ -17,7 +17,7 @@
         }
 
         .bg-sidebar {
-            background: rgb(24, 26, 34);
+            background: #1C2938;
         }
 
         .cta-btn {
@@ -33,7 +33,7 @@
         }
 
         .active-nav-link {
-            background: rgb(6, 27, 127);
+            background: #1C2938;
         }
 
         .nav-item:hover {
@@ -59,46 +59,46 @@
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
-            <a href="{{ route('dashboard-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+            <a href="{{ route('dashboard-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
-            <a href="{{ route('profile-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+            <a href="{{ route('profile-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-user mr-3"></i>
                 Profil
             </a>
-            <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+            <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-table mr-3"></i>
                 Perencanaan
             </a>
             <div x-data="{ open: false }">
-                <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-4 pl-6 pr-6 nav-item focus:outline-none">
+                <button @click="open = !open" class="w-full flex items-center justify-between text-white py-4 pl-6 pr-6 nav-item focus:outline-none">
                     <div class="flex items-center">
                         <i class="fas fa-blog mr-3"></i> Log Kegiatan
                     </div>
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="{{ route('absensi-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('absensi-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-user-check mr-3"></i> Absensi
                     </a>
-                    <a href="{{ route('jurnal-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('jurnal-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                     </a>
                 </div>
             </div>
             <div x-data="{ open: false }">
-                <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-4 pl-6 pr-6 nav-item focus:outline-none">
+                <button @click="open = !open" class="w-full flex items-center justify-between text-white py-4 pl-6 pr-6 nav-item focus:outline-none">
                     <div class="flex items-center">
                         <i class="fas fa-chart-bar mr-3"></i> Penilaian
                     </div>
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="{{ route('nilai-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('nilai-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-graduation-cap mr-3"></i> Nilai
                     </a>
-                    <a href="{{ route('sertifikat-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-3 pl-6 nav-item">
+                    <a href="{{ route('sertifikat-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-certificate mr-3"></i> Sertifikat
                     </a>
                 </div>
@@ -146,60 +146,60 @@
                 </button>
             </div>
             <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
-                <a href="{{ route('dashboard-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                <a href="{{ route('dashboard-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
                 </a>
-                <a href="{{ route('profile-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                <a href="{{ route('profile-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-user mr-3"></i> Profil
                 </a>
-                <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-table mr-3"></i> Perencanaan
                 </a>
                 <div x-data="{ open: false }">
-                    <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-2 pl-4 pr-6 nav-item focus:outline-none">
+                    <button @click="open = !open" class="w-full flex items-center justify-between text-white py-2 pl-4 pr-6 nav-item focus:outline-none">
                         <div class="flex items-center">
                             <i class="fas fa-blog mr-3"></i> Log Kegiatan
                         </div>
                         <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                     </button>
                     <div x-show="open" class="pl-8">
-                        <a href="{{ route('absensi-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href="{{ route('absensi-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-user-check mr-3"></i> Absensi
                         </a>
-                        <a href="{{ route('jurnal-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href="{{ route('jurnal-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                         </a>
                     </div>
                  
                 </div>
                 <div x-data="{ open: false }">
-                    <button @click="open = !open" class="w-full flex items-center justify-between text-white opacity-75 hover:opacity-100 py-2 pl-4 pr-6 nav-item focus:outline-none">
+                    <button @click="open = !open" class="w-full flex items-center justify-between text-white py-2 pl-4 pr-6 nav-item focus:outline-none">
                         <div class="flex items-center">
                             <i class="fas fa-chart-bar mr-3"></i> Penilaian
                         </div>
                         <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                     </button>
                     <div x-show="open" class="pl-8">
-                        <a href="{{ route('nilai-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href="{{ route('nilai-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-graduation-cap mr-3"></i> Nilai
                         </a>
-                        <a href="{{ route('sertifikat-user') }}" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                        <a href="{{ route('sertifikat-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-certificate mr-3"></i> Sertifikat
                         </a>
                     </div>
-                    <a href="/" class="flex items-center text-white opacity-75 hover:opacity-100 py-2 pl-4 nav-item">
+                    <a href="/" class="flex items-center text-white py-2 pl-4 nav-item">
                         <i class="fas fa-sign-out-alt mr-3"></i>
                         Logout
                     </a>
                 </div>
             </nav>
         </header>
-        <div class="w-full h-screen overflow-x-hidden border-t flex flex-col">
+        <div class="w-full h-screen overflow-x-hidden flex flex-col">
             <main class="w-full flex-grow p-6">
                 @yield('content')
             </main>
             <footer class="w-full bg-white text-right p-4">
-                <a target="_blank" href="">&copy; 2025 PKL POLINELA All Rights
+                <a target="_blank" href="">&copy; 2025 PKL Polinela. All Rights
                     Reserved.</a>
             </footer>
         </div>

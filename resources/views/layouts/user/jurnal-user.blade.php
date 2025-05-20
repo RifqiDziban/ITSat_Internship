@@ -41,19 +41,19 @@
                             <td class="py-3 px-6 text-left">
                                 @if (!empty($jurnal['task']))
                                     <a href="{{ route('jurnal-user.detail', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
-                                       class="text-blue-600 hover:text-blue-900">Detail</a>
+                                    class="text-blue-600 hover:text-blue-900">Lihat</a>
                                 @else
-                                    <span class="text-gray-500">Detail</span>
+                                    <span class="text-gray-500">Lihat</span>
                                 @endif
                             </td>
                             <td class="py-3 px-6 text-center">
-                                @if ($jurnal['action'] == 'Isi')
-                                    <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
-                                       class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">Isi</a>
-                                       @elseif ($jurnal['action'] == 'Edit')
-                                       <a href="{{ route('jurnal-user.edit', $jurnal['jurnal_id']) }}"
-                                          class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-yellow-500 transition duration-300">Edit</a>
-                                   @endif
+                            @if ($jurnal['action'] == 'Isi')
+                                <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
+                                    class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Isi</a>
+                                    @elseif ($jurnal['action'] == 'Edit')
+                                    <a href="{{ route('jurnal-user.edit', $jurnal['jurnal_id']) }}"
+                                        class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Edit</a>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
