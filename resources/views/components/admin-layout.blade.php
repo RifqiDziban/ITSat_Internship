@@ -29,11 +29,11 @@
         }
 
         .upgrade-btn {
-            background: rgb(102, 104, 114);
+            background: #B6252A;
         }
 
         .upgrade-btn:hover {
-            background: rgb(102, 104, 114);
+            background: #B6252A;
         }
 
         .active-nav-link {
@@ -41,11 +41,11 @@
         }
 
         .nav-item:hover {
-            background: rgb(102, 104, 114);
+            background: #B6252A;
         }
 
         .account-link:hover {
-            background: rgb(102, 104, 114);
+            background: #B6252A;
         }
     </style>
 </head>

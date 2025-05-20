@@ -7,7 +7,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">Daftar Perencanaan</h2>
-                    <p class="text-gray-500 mt-1">Kelola Perencanaan Anak Magang</p>
+                    <p class="text-gray-500 mt-1">Kelola Perencanaan Magang</p>
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@
                 <tbody class="bg-white divide-y divide-gray-200">
                     @foreach ($perencanaans as $perencanaan)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
-                            <td class="px-6 py-4 text-start">{{ $loop->iteration }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">{{ $loop->iteration }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">

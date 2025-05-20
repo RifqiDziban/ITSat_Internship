@@ -7,14 +7,14 @@
             <div class="p-3 sm:p-6 border-b border-gray-200">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
                     <div class="flex items-center gap-2 sm:gap-4">
-                        <div class="bg-blue-50 p-2 sm:p-3 rounded-full">
-                            <svg class="w-6 h-6 sm:w-10 sm:h-10 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <div class="bg-red-50 p-2 sm:p-3 rounded-full">
+                            <svg class="w-6 h-6 sm:w-10 sm:h-10 text-red-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M12 4h4a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2h4z"/>
                             </svg>
                         </div>
                         <div>
                             <h2 class="text-lg sm:text-2xl font-bold text-gray-800">Tambah Penilaian & Sertifikat</h2>
-                            <p class="text-xs sm:text-base text-gray-600 mt-1">Form penilaian dan sertifikat magang intern</p>
+                            <p class="text-xs sm:text-base text-gray-600 mt-1">Form penilaian dan sertifikat magang</p>
                         </div>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
 
                     <!-- Informasi Intern -->
                     <div class="bg-gray-50 p-4 sm:p-6 rounded-xl">
-                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Informasi Intern</h3>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Informasi Mahasiswa</h3>
                         <div class="grid grid-cols-1 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Nama</label>
@@ -122,13 +122,13 @@
                                         Total Penilaian
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <div class="text-2xl font-bold text-blue-600" id="totalNilai">0</div>
+                                        <div class="text-2xl font-bold text-gray-900" id="totalNilai">0</div>
                                         <div class="text-sm text-gray-500">/ 100</div>
                                     </div>
                                 </div>
                                 <div class="mt-2">
                                     <div class="w-full bg-gray-200 rounded-full h-2.5">
-                                        <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" id="progressBar" style="width: 0%"></div>
+                                        <div class="bg-gray-900 h-2.5 rounded-full transition-all duration-300" id="progressBar" style="width: 0%"></div>
                                     </div>
                                 </div>
                             </div>
@@ -162,10 +162,10 @@
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row gap-3 justify-end">
-                        <a href="{{ route('admin.penilaian.index') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                        <a href="{{ route('admin.penilaian.index') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                             Batal
                         </a>
-                        <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+                        <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                             Upload Penilaian & Sertifikat
                         </button>
                     </div>
@@ -250,7 +250,7 @@
                     title: 'Berhasil!',
                     text: data.message,
                     showConfirmButton: false,
-                    timer: 1500
+                    timer: 2000
                 });
                 window.location.href = data.redirect;
             } else {
