@@ -5,7 +5,7 @@
     <!-- Header -->
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-800">Dashboard Admin</h1>
-        <p class="text-gray-600">Selamat datang kembali, {{ Auth::user()->name }}!</p>
+        <p class="text-gray-600">Wellcome Back, {{ Auth::user()->name }}!</p>
     </div>
 
     <!-- Statistik Cards -->
@@ -17,12 +17,6 @@
                     <div>
                         <p class="text-sm font-medium text-blue-100">Total Users</p>
                         <p class="text-3xl font-bold mt-2">{{ $totalUsers ?? 0 }}</p>
-                        <p class="text-sm text-blue-100 mt-2">
-                            <span class="text-green-300">
-                                <i class="fas fa-arrow-up"></i> 12%
-                            </span>
-                            dari bulan lalu
-                        </p>
                     </div>
                     <div class="p-3 bg-blue-400 bg-opacity-30 rounded-full">
                         <i class="fas fa-users text-3xl"></i>
@@ -38,12 +32,6 @@
                     <div>
                         <p class="text-sm font-medium text-green-100">Total Perencanaan</p>
                         <p class="text-3xl font-bold mt-2">{{ $totalPerencanaan ?? 0 }}</p>
-                        <p class="text-sm text-green-100 mt-2">
-                            <span class="text-green-300">
-                                <i class="fas fa-arrow-up"></i> 8%
-                            </span>
-                            dari bulan lalu
-                        </p>
                     </div>
                     <div class="p-3 bg-green-400 bg-opacity-30 rounded-full">
                         <i class="fas fa-tasks text-3xl"></i>
@@ -59,12 +47,6 @@
                     <div>
                         <p class="text-sm font-medium text-yellow-100">Total Absensi</p>
                         <p class="text-3xl font-bold mt-2">{{ $totalAbsensi ?? 0 }}</p>
-                        <p class="text-sm text-yellow-100 mt-2">
-                            <span class="text-yellow-300">
-                                <i class="fas fa-arrow-up"></i> 5%
-                            </span>
-                            dari bulan lalu
-                        </p>
                     </div>
                     <div class="p-3 bg-yellow-400 bg-opacity-30 rounded-full">
                         <i class="fas fa-user-check text-3xl"></i>
@@ -80,12 +62,6 @@
                     <div>
                         <p class="text-sm font-medium text-purple-100">Total Jurnal</p>
                         <p class="text-3xl font-bold mt-2">{{ $totalJurnal ?? 0 }}</p>
-                        <p class="text-sm text-purple-100 mt-2">
-                            <span class="text-purple-300">
-                                <i class="fas fa-arrow-up"></i> 15%
-                            </span>
-                            dari bulan lalu
-                        </p>
                     </div>
                     <div class="p-3 bg-purple-400 bg-opacity-30 rounded-full">
                         <i class="fas fa-book text-3xl"></i>
@@ -95,21 +71,6 @@
         </a>
     </div>
 
-    <!-- Charts -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <!-- Absensi Chart -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-            <h2 class="text-xl font-semibold text-gray-800 mb-4">Statistik Absensi</h2>
-            <canvas id="absensiChart" height="300"></canvas>
-        </div>
-
-        <!-- Perencanaan Chart -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-            <h2 class="text-xl font-semibold text-gray-800 mb-4">Statistik Perencanaan</h2>
-            <canvas id="perencanaanChart" height="300"></canvas>
-        </div>
-    </div>
-
     <!-- Recent Activities -->
     <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-4 sm:space-y-0">
@@ -117,7 +78,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
                 <!-- Filter Dropdown -->
                 <div class="relative w-full sm:w-auto">
-                    <button id="filterButton" class="w-full sm:w-auto px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors flex items-center justify-center">
+                    <button id="filterButton" class="w-full sm:w-auto px-4 py-2 bg-[#B6252A] text-white rounded-md hover:bg-red-600 transition-colors flex items-center justify-center">
                         <i class="fas fa-filter mr-2"></i> Filter Jobdesk
                     </button>
                     <div id="filterDropdown" class="hidden absolute right-0 mt-2 w-full sm:w-64 bg-white rounded-md shadow-lg z-10 border border-gray-200">
@@ -134,7 +95,7 @@
                                         <option value="data_analysis">Data Analysis</option>
                                     </select>
                                 </div>
-                                <button class="w-full bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors text-sm">
+                                <button class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors text-sm">
                                     Filter
                                 </button>
                             </div>
@@ -143,7 +104,7 @@
                 </div>
                 <!-- Search -->
                 <div class="relative w-full sm:w-auto">
-                    <input type="text" placeholder="Cari mahasiswa..." class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="text" placeholder="Cari mahasiswa..." class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent">
                     <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
                 </div>
             </div>
@@ -157,7 +118,7 @@
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mahasiswa</th>
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jobdesc</th>
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Periode</th>
-                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -203,7 +164,7 @@
                                 <td colspan="4" class="px-4 sm:px-6 py-4 text-center text-gray-500">
                                     <div class="flex flex-col items-center justify-center py-4">
                                         <i class="fas fa-clipboard-list text-3xl sm:text-4xl text-gray-400 mb-2"></i>
-                                        <p class="text-sm sm:text-base">Tidak ada data jobdesc</p>
+                                        <p class="text-sm sm:text-base">Tidak ada data</p>
                                     </div>
                                 </td>
                             </tr>
@@ -294,54 +255,4 @@
         }
     </script>
 </div>
-
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-// Absensi Chart
-const absensiCtx = document.getElementById('absensiChart').getContext('2d');
-new Chart(absensiCtx, {
-    type: 'line',
-    data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
-        datasets: [{
-            label: 'Jumlah Absensi',
-            data: [12, 19, 3, 5, 2, 3],
-            borderColor: 'rgb(59, 130, 246)',
-            tension: 0.1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'top',
-            }
-        }
-    }
-});
-
-// Perencanaan Chart
-const perencanaanCtx = document.getElementById('perencanaanChart').getContext('2d');
-new Chart(perencanaanCtx, {
-    type: 'bar',
-    data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
-        datasets: [{
-            label: 'Jumlah Perencanaan',
-            data: [5, 8, 12, 7, 9, 6],
-            backgroundColor: 'rgb(16, 185, 129)',
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'top',
-            }
-        }
-    }
-});
-</script>
 @endsection

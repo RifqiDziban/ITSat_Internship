@@ -12,7 +12,7 @@
                 <input type="text" id="nama" name="nama" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3 bg-gray-100" value="{{ $perencanaan->user->name }}" disabled>
             </div>
             <div class="mb-4">
-                <label for="jobdesc" class="block text-sm font-medium text-gray-700">jobdesk</label>
+                <label for="jobdesc" class="block text-sm font-medium text-gray-700">Jobdesk</label>
                 <select id="jobdesc" name="jobdesc" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3">
                     <option value="">-- Pilih Jobdesk --</option>
                     <option value="IT Support" {{ $perencanaan->jobdesk == 'IT Support' ? 'selected' : '' }}>IT Support</option>
@@ -48,8 +48,8 @@
             </div>
 
             <div class="mt-8 flex justify-end gap-4">
-                <a href="{{ route('daftar-perencanaan') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">Batal</a>
-                <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-600 transition">Simpan Perubahan</button>
+                <a href="{{ route('daftar-perencanaan') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">Batal</a>
+                <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-gray-900 transition">Simpan Perubahan</button>
             </div>
         </form>
     </div>

@@ -45,7 +45,7 @@
                     <td class="py-3 px-6 text-start">
                         @if($absensi->keterangan !== 'Hadir')
                             <button onclick="showNoteModal('{{ $absensi->catatan }}', '{{ $absensi->perencanaan->jobdesk ?? 'Tidak ada data' }}')"
-                                    class="text-blue-600 hover:text-blue-800 flex items-center">
+                                    class="text-red-600 hover:text-red-800 flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -76,12 +76,12 @@
         </table>
     </div>
 </div>
+
 <div id="noteModal" class="fixed inset-0 overflow-y-auto h-full w-full hidden z-50">
     <div class="relative top-20 mx-auto p-5 w-11/12 md:w-1/2 max-w-2xl">
         <div class="bg-white rounded-lg shadow-xl border border-gray-300">
             <div class="bg-gray-100 px-4 py-3 border-b border-gray-300 rounded-t-lg flex justify-between items-center">
                 <h3 class="text-lg font-medium text-gray-900">Detail Catatan</h3>
-                <span id="noteJobdesk" class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded"></span>
             </div>
             <div class="p-4 bg-white border border-gray-200 rounded-b-lg">
                 <div class="bg-gray-50 p-4 rounded border border-gray-200 min-h-[150px]">
@@ -89,7 +89,7 @@
                 </div>
             </div>
             <div class="px-4 py-3 bg-gray-50 text-right rounded-b-lg border-t border-gray-200">
-                <button onclick="closeNoteModal()" class="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-700 transition duration-200">
+                <button onclick="closeNoteModal()" class="px-4 py-2 bg-red-900 text-white rounded-md hover:bg-gray-900 transition duration-200">
                     Tutup
                 </button>
             </div>
@@ -102,7 +102,6 @@
     // Enhanced Note Modal Functions
     function showNoteModal(content, jobdesk) {
         document.getElementById('noteContent').textContent = content;
-        document.getElementById('noteJobdesk').textContent = jobdesk;
         document.getElementById('noteModal').classList.remove('hidden');
     }
 

@@ -16,7 +16,7 @@
         @csrf
         
         <!-- Profile Image Section -->
-        <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-8">
+        <div class="bg-gray-200 p-8">
             <div class="flex flex-col sm:flex-row items-center gap-6">
                 <div class="relative group">
                     <img
@@ -37,7 +37,7 @@
                     <button
                         type="button"
                         onclick="document.getElementById('photoProfile').click();"
-                        class="inline-flex items-center px-6 py-3 bg-white text-blue-700 text-sm font-medium rounded-full shadow-lg hover:bg-blue-50 transition-all duration-300"
+                        class="inline-flex items-center px-6 py-3 bg-white text-gray-700 text-sm font-medium rounded-full shadow-lg hover:bg-gray-50 transition-all duration-300"
                     >
                         <i class="fas fa-camera mr-2"></i>
                         Update Foto
@@ -119,7 +119,7 @@
             <!-- Submit Button -->
             <div class="mt-8 flex justify-end">
                 <button type="submit" 
-                    class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-300 flex items-center">
+                    class="px-8 py-3 bg-red-600 text-white rounded-lg hover:bg-gray-900 transition-all duration-300 flex items-center">
                     <i class="fas fa-save mr-2"></i>
                     Update
                 </button>

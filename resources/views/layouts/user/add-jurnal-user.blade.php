@@ -40,8 +40,8 @@
                 <!-- Task Section -->
                 <div class="mb-8">
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-tasks text-purple-600"></i>
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-tasks text-red-600"></i>
                         </div>
                         <div>
                             <h2 class="text-xl font-bold text-gray-800">Detail Task</h2>
@@ -52,7 +52,7 @@
                         <label for="task" class="block text-sm font-medium text-gray-700 mb-2">Task</label>
                         <div class="relative">
                             <textarea name="task" id="task" rows="6"
-                                class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-gray-900 focus:ring-1"
                                 required>{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
                         </div>
                         @error('task')
@@ -63,11 +63,11 @@
 
                 <div class="flex pt-5 justify-end gap-2">
                     <a href="{{ route('jurnal-user') }}">
-                        <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">
+                        <button type="button" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                             Batal
                         </button>
                     </a>
-                    <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+                    <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                         {{ isset($jurnal) ? 'Update' : 'Simpan' }}
                     </button>
                 </div>
@@ -76,7 +76,6 @@
 
         <!-- SweetAlert Script -->
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script>
             $(document).ready(function () {
                 // Submit form pakai AJAX

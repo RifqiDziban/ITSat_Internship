@@ -43,8 +43,8 @@
             </div>
 
             <div class="mt-8 flex justify-end gap-4">
-                <a href="{{ route('perencanaan-user') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-300">Batal</a>
-                <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+                <a href="{{ route('perencanaan-user') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">Batal</a>
+                <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                     {{ $perencanaan ? 'Update' : 'Simpan' }}
                 </button>
             </div>
@@ -101,12 +101,11 @@
                     processData: false,
                     success: function () {
                         Swal.fire({
-                            title: '{{ $perencanaan ? "Berhasil Diperbarui" : "Data Telah Ditambahkan" }}',
+                            title: '{{ $perencanaan ? "Berhasil!" : "Berhasil!" }}',
                             text: 'Perencanaan magang berhasil disimpan.',
                             icon: 'success',
                             confirmButtonColor: '#2563eb',
                             confirmButtonText: 'Oke',
-                            timer: 2500,
                             timerProgressBar: true
                         }).then(() => {
                             window.location.href = '{{ route("perencanaan-user") }}';

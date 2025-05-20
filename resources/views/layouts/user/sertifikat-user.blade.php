@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <div class="bg-white rounded-xl shadow-md p-6">
         <div class="flex items-center gap-4 mb-6">
-            <i class="fas fa-award text-blue-600" style="font-size: 3rem;"></i>
+            <i class="fas fa-award text-red-600" style="font-size: 3rem;"></i>
             <div>
                 <h2 class="text-2xl font-bold text-gray-800">Sertifikat Magang</h2>
                 <p class="text-gray-600">Unduh sertifikat magang Anda</p>

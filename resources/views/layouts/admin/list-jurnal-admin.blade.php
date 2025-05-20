@@ -36,9 +36,9 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-left text-sm text-gray-900">
                                 @if (!empty($jurnal['task']))
-                                    <a href="{{ route('admin.detail-jurnal', $jurnal['jurnal_id']) }}" class="text-blue-600 hover:text-blue-900">Detail</a>
+                                    <a href="{{ route('admin.detail-jurnal', $jurnal['jurnal_id']) }}" class="text-blue-600 hover:text-blue-900">Lihat</a>
                                 @else
-                                    <span class="text-gray-500">Detail</span>
+                                    <span class="text-gray-500">Lihat</span>
                                 @endif
                             </td>
                         </tr>

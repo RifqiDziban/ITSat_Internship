@@ -31,10 +31,10 @@
     <!-- Search and Add User -->
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
         <div class="w-full md:w-1/3 mb-4 md:mb-0">
-            <input type="text" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <input type="text" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-gray-900">
         </div>
         <a href="{{ route('users.create') }}">
-            <button class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition duration-300">
+            <button class="bg-[#CD3F3E] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                 + Tambah User
             </button>
         </a>
@@ -45,7 +45,7 @@
         <table class="w-full table-auto">
             <thead>
                 <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
-                    <th class="py-3 px-6 text-left">ID</th>
+                    <th class="py-3 px-6 text-left">No</th>
                     <th class="py-3 px-6 text-left">Name</th>
                     <th class="py-3 px-6 text-left">Email</th>
                     <th class="py-3 px-6 text-left">Role</th>
@@ -55,7 +55,7 @@
             <tbody class="text-gray-600 text-sm font-light">
                 @foreach($users as $user)
                 <tr class="border-b border-gray-200 hover:bg-gray-100">
-                    <td class="py-3 px-6 text-left">{{ $user->id }}</td>
+                    <td class="py-3 px-6 text-left">{{ $loop->iteration }}</td>
                     <td class="py-3 px-6 text-left">{{ $user->name }}</td>
                     <td class="py-3 px-6 text-left">{{ $user->email }}</td>
                     <td class="py-3 px-6 text-left">

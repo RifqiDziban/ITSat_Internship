@@ -9,24 +9,24 @@ use Illuminate\Support\Facades\Auth;
 
 class AbsensiUserController extends Controller
 {
-public function index()
-{
-    $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
+    public function index()
+    {
+        $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
-    if (!$perencanaan) {
-        return view('layouts.user.absensi-user', [
-            'message' => 'Lengkapi perencanaan terlebih dahulu untuk mengakses menu ini',
-            'absensis' => collect() // Empty collection
-        ]);
+        if (!$perencanaan) {
+            return view('layouts.user.absensi-user', [
+                'message' => 'Lengkapi perencanaan terlebih dahulu untuk mengakses menu ini',
+                'absensis' => collect() // Empty collection
+            ]);
+        }
+
+        $absensis = Absensi::where('user_id', auth()->id())
+            ->where('perencanaan_id', $perencanaan->id)
+            ->orderBy('tanggal', 'asc')
+            ->get();
+
+        return view('layouts.user.absensi-user', compact('absensis', 'perencanaan'));
     }
-
-    $absensis = Absensi::where('user_id', auth()->id())
-                      ->where('perencanaan_id', $perencanaan->id)
-                      ->orderBy('tanggal', 'asc')
-                      ->get();
-
-    return view('layouts.user.absensi-user', compact('absensis', 'perencanaan'));
-}
 
     public function create()
     {
@@ -34,7 +34,7 @@ public function index()
 
         if (!$perencanaan) {
             return redirect()->route('absensi-user')
-                           ->with('error', 'Lengkapi perencanaan terlebih dahulu');
+                ->with('error', 'Lengkapi perencanaan terlebih dahulu');
         }
 
         return view('layouts.user.add-absensi-user', [
@@ -49,7 +49,7 @@ public function index()
 
             if (!$perencanaan) {
                 return redirect()->route('absensi-user')
-                            ->with('error', 'Lengkapi perencanaan terlebih dahulu');
+                    ->with('error', 'Lengkapi perencanaan terlebih dahulu');
             }
 
             $validated = $request->validate([
@@ -86,12 +86,11 @@ public function index()
             Absensi::create($data);
 
             return redirect()->route('absensi-user')
-                        ->with('success', 'Absensi berhasil ditambahkan');
-
+                ->with('success', 'Absensi berhasil ditambahkan');
         } catch (\Exception $e) {
             return redirect()->back()
-                        ->with('error', 'Terjadi kesalahan: '.$e->getMessage())
-                        ->withInput();
+                ->with('error', 'Terjadi kesalahan: ' . $e->getMessage())
+                ->withInput();
         }
     }
 }
