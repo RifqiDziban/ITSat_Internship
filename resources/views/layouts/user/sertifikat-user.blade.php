@@ -23,7 +23,7 @@
                         <i class="fas fa-file-certificate text-6xl text-gray-400"></i>
                     </div>
                     <div class="mt-4 flex justify-end">
-                        <a href="{{ route('user.download.sertifikat', $penilaian->id) }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                        <a href="{{ route('user.download.sertifikat', $penilaian->id) }}" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex items-center gap-2">
                             <i class="fas fa-download"></i>
                             Unduh
                         </a>
@@ -65,7 +65,7 @@
                 </div>
                 <div class="ml-3">
                     <p class="text-sm text-yellow-700">
-                        Anda belum memiliki sertifikat magang. Silakan hubungi admin untuk informasi lebih lanjut.
+                        Anda belum memiliki sertifikat magang.
                     </p>
                 </div>
             </div>

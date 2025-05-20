@@ -15,8 +15,6 @@
             </button>
             @endif
         </div>
-
-       
         
         <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
             <div class="flex items-start">

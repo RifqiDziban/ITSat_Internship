@@ -8,7 +8,7 @@
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3 sm:gap-4">
                     <div class="bg-white p-3 rounded-full shadow-md">
-                        <i class="fas fa-star text-4xl text-blue-600"></i>
+                        <i class="fas fa-star text-4xl text-red-600"></i>
                     </div>
                     <div>
                         <h2 class="text-2xl sm:text-2xl font-bold text-gray-800">Penilaian</h2>
@@ -32,15 +32,9 @@
                     </div>
                     <input type="text" id="searchInput" class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full" placeholder="Cari intern...">
                 </div>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <select id="periodeFilter" class="border border-gray-300 rounded-lg px-4 py-2">
-                        <option value="">Semua Periode</option>
-                        @foreach($perencanaans->unique('tanggal_mulai') as $perencanaan)
-                            <option value="{{ $perencanaan->tanggal_mulai }}">{{ $perencanaan->tanggal_mulai }} - {{ $perencanaan->tanggal_akhir }}</option>
-                        @endforeach
-                    </select>
+                <div class="flex flex-col sm:flex-row ">
                     <select id="statusFilter" class="border border-gray-300 rounded-lg px-4 py-2">
-                        <option value="">Semua Status</option>
+                        <option value="">Status</option>
                         <option value="completed">Selesai</option>
                         <option value="pending">Pending</option>
                     </select>
@@ -103,7 +97,7 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                                <td class="px-4 sm:px-6 py-4 text-start whitespace-nowrap">
                                     @if($perencanaan->penilaian)
                                         @if($perencanaan->penilaian->status == 'completed')
                                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
@@ -121,7 +115,7 @@
                                     @endif
                                 </td>
                                 <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-center">
-                                    <a href="#" class="text-blue-600 hover:text-blue-900">
+                                    <a href="#" class="text-red-600 hover:text-red-900">
                                         <i class="fas fa-eye mr-1"></i>
                                         Lihat
                                     </a>
@@ -129,7 +123,7 @@
                                 <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
                                     <div class="flex justify-center space-x-2">
                                         @if(!$perencanaan->penilaian || $perencanaan->penilaian->status == 'pending')
-                                        <a href="{{ route('admin.penilaian.create', $perencanaan->id) }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-all duration-300 hover:shadow-md">
+                                        <a href="{{ route('admin.penilaian.create', $perencanaan->id) }}" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-gray-900 flex items-center gap-2 transition-all duration-300 hover:shadow-md">
                                             + Penilaian
                                         </a>
                                         @else
