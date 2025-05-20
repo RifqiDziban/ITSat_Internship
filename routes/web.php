@@ -59,9 +59,10 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
     Route::get('/jurnal-user/{id}/{pekan}/detail', [JurnalUserController::class, 'detail'])->name('jurnal-user.detail');
     Route::get('/jurnal-user/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
 
-    Route::get('/user/penilaian', [UserPenilaianController::class, 'index'])->name('penilaian-user');
-    Route::get('/user/nilai', [UserPenilaianController::class, 'viewNilai'])->name('nilai-user');
-    Route::get('/user/sertifikat', [UserPenilaianController::class, 'viewSertifikat'])->name('sertifikat-user');
+    Route::get('/nilai', [UserPenilaianController::class, 'nilai'])->name('nilai-user');
+    Route::get('/sertifikat', [UserPenilaianController::class, 'sertifikat'])->name('sertifikat-user');
+    Route::get('/download-nilai/{id}', [UserPenilaianController::class, 'downloadNilai'])->name('user.download.nilai');
+    Route::get('/download-sertifikat/{id}', [UserPenilaianController::class, 'downloadSertifikat'])->name('user.download.sertifikat');
 });
 
 // ADMIN ROUTES
@@ -86,9 +87,9 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::delete('/absensi-admin/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
 
 
-    Route::get('/admin/daftar-penilaian', [AdminPenilaianController::class, 'index'])->name('daftar-penilaian-admin');
-    Route::get('/admin/penilaian/create', [AdminPenilaianController::class, 'create'])->name('add-penilaian-admin');
-
+    Route::get('/penilaian', [AdminPenilaianController::class, 'index'])->name('admin.penilaian.index');
+    Route::get('/penilaian/create/{perencanaan}', [AdminPenilaianController::class, 'create'])->name('admin.penilaian.create');
+    Route::post('/penilaian/store/{perencanaan}', [AdminPenilaianController::class, 'store'])->name('admin.penilaian.store');
     Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
 
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');

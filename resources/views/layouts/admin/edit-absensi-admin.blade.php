@@ -4,6 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <!-- Header Card -->
     <div class="bg-[#1C2938] rounded-t-xl p-6 shadow-lg">
+
         <div class="flex items-center gap-4">
             <div class="bg-white/20 p-3 rounded-full">
                 <i class="fas fa-calendar-check text-3xl text-white"></i>

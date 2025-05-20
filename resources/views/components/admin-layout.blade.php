@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-store" />
-    <title>Internship ITsat</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Cache-Control" content="no-store" />
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <title>Internship ITsat</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
     @vite('resources/css/app.css')
 
@@ -92,7 +93,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('daftar-penilaian-admin') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('admin.penilaian.index') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-graduation-cap mr-3"></i>
                 Penilaian
             </a>
@@ -174,7 +175,7 @@
                 </div>
             </div>
 
-                <a href="{{ route('daftar-penilaian-admin') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('admin.penilaian.index') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-chart-bar mr-3"></i> Penilaian
                 </a>
                 <a href="{{ route('data-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
@@ -212,6 +213,5 @@
     @endif
 
 </body>
-
-
 </html>
+

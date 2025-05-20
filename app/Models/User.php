@@ -50,4 +50,8 @@ class User extends Authenticatable
         return $this->hasMany(Jurnal::class);
     }
 
+        public function penilaian()
+    {
+        return $this->hasOne(Penilaian::class);
+    }
 }

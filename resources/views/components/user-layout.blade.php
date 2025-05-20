@@ -170,7 +170,7 @@
                             <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                         </a>
                     </div>
-                 
+
                 </div>
                 <div x-data="{ open: false }">
                     <button @click="open = !open" class="w-full flex items-center justify-between text-white py-2 pl-4 pr-6 nav-item focus:outline-none">

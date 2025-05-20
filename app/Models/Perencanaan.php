@@ -40,5 +40,10 @@ class Perencanaan extends Model
         return $this->hasMany(Jurnal::class);
     }
 
+        public function penilaian()
+    {
+        return $this->hasOne(Penilaian::class);
+    }
+
 }
 

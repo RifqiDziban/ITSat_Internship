@@ -16,11 +16,7 @@
                     </div>
                 </div>
                 <div class="w-full sm:w-auto">
-                    <div class="flex items-center gap-3">
-                        <a href="{{ route('add-penilaian-admin') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-all duration-300 hover:shadow-md">
-                            + Tambah Penilaian
-                        </a>
-                    </div>
+                    <!-- Search input moved to the filter section -->
                 </div>
             </div>
         </div>
@@ -34,15 +30,16 @@
                             <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
                         </svg>
                     </div>
-                    <input type="text" class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full" placeholder="Cari intern...">
+                    <input type="text" id="searchInput" class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full" placeholder="Cari intern...">
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <select class="border border-gray-300 rounded-lg px-4 py-2">
-                        <option value="">Periode</option>
-                        <option value="2024-1">Periode 2024</option>
-                        <option value="2024-2">Periode 2025</option>
+                    <select id="periodeFilter" class="border border-gray-300 rounded-lg px-4 py-2">
+                        <option value="">Semua Periode</option>
+                        @foreach($perencanaans->unique('tanggal_mulai') as $perencanaan)
+                            <option value="{{ $perencanaan->tanggal_mulai }}">{{ $perencanaan->tanggal_mulai }} - {{ $perencanaan->tanggal_akhir }}</option>
+                        @endforeach
                     </select>
-                    <select class="border border-gray-300 rounded-lg px-4 py-2">
+                    <select id="statusFilter" class="border border-gray-300 rounded-lg px-4 py-2">
                         <option value="">Semua Status</option>
                         <option value="completed">Selesai</option>
                         <option value="pending">Pending</option>
@@ -61,21 +58,85 @@
                                 <th scope="col" class="px-4 sm:px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Nama
                                 </th>
-                                <th scope="col" class="px-4 sm:px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Periode
                                 </th>
                                 <th scope="col" class="px-4 sm:px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Nilai Akhir
+                                    Status
                                 </th>
                                 <th scope="col" class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Status
+                                    Detail
                                 </th>
                                 <th scope="col" class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Actions
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
+                        <tbody class="bg-white divide-y divide-gray-200" id="tableBody">
+                            @foreach($perencanaans as $perencanaan)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10">
+                                            <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name={{ urlencode($perencanaan->user->name) }}&background=random" alt="Profile">
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">
+                                                {{ $perencanaan->user->name }}
+                                            </div>
+                                            <div class="text-sm text-gray-500">
+                                                {{ $perencanaan->user->email }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-center text-sm text-gray-900">
+                                    <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                                        <span class="inline-flex items-center justify-center bg-blue-600 text-white text-sm font-semibold px-4 py-1 rounded-full min-w-[120px] text-center">
+                                            {{ $perencanaan->tanggal_mulai }}
+                                        </span>
+                                        <span class="text-sm">s.d</span>
+                                        <span class="inline-flex items-center justify-center bg-emerald-400 text-white text-sm font-semibold px-4 py-1 rounded-full min-w-[120px] text-center">
+                                            {{ $perencanaan->tanggal_akhir }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                                    @if($perencanaan->penilaian)
+                                        @if($perencanaan->penilaian->status == 'completed')
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                Selesai
+                                            </span>
+                                        @else
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                Pending
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                            Pending
+                                        </span>
+                                    @endif
+                                </td>
+                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-center">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900">
+                                        <i class="fas fa-eye mr-1"></i>
+                                        Lihat
+                                    </a>
+                                </td>
+                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                    <div class="flex justify-center space-x-2">
+                                        @if(!$perencanaan->penilaian || $perencanaan->penilaian->status == 'pending')
+                                        <a href="{{ route('admin.penilaian.create', $perencanaan->id) }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-all duration-300 hover:shadow-md">
+                                            + Penilaian
+                                        </a>
+                                        @else
+                                        <span class="text-green-600">Sudah dinilai</span>
+                                        @endif
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -84,26 +145,48 @@
 
         <!-- Pagination -->
         <div class="px-4 sm:px-6 py-4 border-t border-gray-200 bg-gray-50">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="text-sm text-gray-500">
-                    Menampilkan 1-10 dari 5 hasil
-                </div>
-                <div class="flex gap-2">
-                    <button class="px-3 sm:px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 flex items-center gap-2 transition-colors duration-200">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                        </svg>
-                        <span class="hidden sm:inline">Previous</span>
-                    </button>
-                    <button class="px-3 sm:px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 flex items-center gap-2 transition-colors duration-200">
-                        <span class="hidden sm:inline">Next</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+            {{ $perencanaans->links() }}
         </div>
     </div>
 </div>
+
+<script>
+    // Simple filtering functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const periodeFilter = document.getElementById('periodeFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        const tableBody = document.getElementById('tableBody');
+        const rows = tableBody.getElementsByTagName('tr');
+
+        function filterTable() {
+            const searchValue = searchInput.value.toLowerCase();
+            const periodeValue = periodeFilter.value;
+            const statusValue = statusFilter.value;
+
+            for (let row of rows) {
+                const name = row.querySelector('.text-gray-900').textContent.toLowerCase();
+                const email = row.querySelector('.text-gray-500').textContent.toLowerCase();
+                const periode = row.querySelector('.bg-blue-600').textContent;
+                const status = row.querySelector('.inline-flex').textContent.toLowerCase();
+
+                const nameMatch = name.includes(searchValue) || email.includes(searchValue);
+                const periodeMatch = periodeValue === '' || periode.includes(periodeValue);
+                const statusMatch = statusValue === '' ||
+                    (statusValue === 'completed' && status.includes('selesai')) ||
+                    (statusValue === 'pending' && status.includes('pending'));
+
+                if (nameMatch && periodeMatch && statusMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        }
+
+        searchInput.addEventListener('input', filterTable);
+        periodeFilter.addEventListener('change', filterTable);
+        statusFilter.addEventListener('change', filterTable);
+    });
+</script>
 @endsection
