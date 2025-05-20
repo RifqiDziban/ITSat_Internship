@@ -77,9 +77,11 @@
                             <tr class="hover:bg-gray-50">
                                 <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
-                                        <div class="flex-shrink-0 h-10 w-10">
-                                            <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name={{ urlencode($perencanaan->user->name) }}&background=random" alt="Profile">
-                                        </div>
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <img class="h-10 w-10 rounded-full object-cover"
+                                        src="{{ $perencanaan->user->profile && $perencanaan->user->profile->photo_profile ? asset('storage/' . $perencanaan->user->profile->photo_profile) : 'https://via.placeholder.com/100' }}"
+                                        alt="Foto {{ $perencanaan->user->name }}">
+                                    </div>
                                         <div class="ml-4">
                                             <div class="text-sm font-medium text-gray-900">
                                                 {{ $perencanaan->user->name }}
