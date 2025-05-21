@@ -11,20 +11,37 @@
                 <label for="nama" class="block text-sm font-medium text-gray-700">Nama Mahasiswa</label>
                 <input type="text" id="nama" name="nama" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3 bg-gray-100" value="{{ $perencanaan->user->name }}" disabled>
             </div>
+
             <div class="mb-4">
-                <label for="jobdesc" class="block text-sm font-medium text-gray-700">Jobdesk</label>
-                <select id="jobdesc" name="jobdesc" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3">
-                    <option value="">-- Pilih Jobdesk --</option>
-                    <option value="IT Support" {{ $perencanaan->jobdesk == 'IT Support' ? 'selected' : '' }}>IT Support</option>
-                    <option value="IT Operation" {{ $perencanaan->jobdesk == 'IT Operation' ? 'selected' : '' }}>IT Operation</option>
-                    <option value="Full Stack Developer" {{ $perencanaan->jobdesk == 'Full Stack Developer' ? 'selected' : '' }}>Full Stack Developer</option>
-                    <option value="Web Developer" {{ $perencanaan->jobdesk == 'Web Developer' ? 'selected' : '' }}>Web Developer</option>
-                    <option value="Mobile Developer" {{ $perencanaan->jobdesk == 'Mobile Developer' ? 'selected' : '' }}>Mobile Developer</option>
-                    <option value="Data Science" {{ $perencanaan->jobdesk == 'Data Science' ? 'selected' : '' }}>Data Science</option>
-                    <option value="Data Analyst" {{ $perencanaan->jobdesk == 'Data Analyst' ? 'selected' : '' }}>Data Analyst</option>
-                    <option value="System Analyst" {{ $perencanaan->jobdesk == 'System Analyst' ? 'selected' : '' }}>System Analyst</option>
-                    <option value="UI/UX" {{ $perencanaan->jobdesk == 'UI/UX' ? 'selected' : '' }}>UI/UX</option>
-                </select>
+                <label class="block text-sm font-medium text-gray-700">Jobdesk (Pilih 1-5)</label>
+                <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    @php
+                        $jobdesks = [
+                            'IT Support', 'IT Operation', 'Full Stack Developer',
+                            'Web Developer', 'Mobile Developer', 'Data Science',
+                            'Data Analyst', 'System Analyst', 'UI/UX'
+                        ];
+                        $selectedJobdesks = $perencanaan->jobdesk ? json_decode($perencanaan->jobdesk) : [];
+                    @endphp
+
+                    @foreach ($jobdesks as $job)
+                        <div class="flex items-center">
+                            <input type="checkbox" id="jobdesk_{{ $loop->index }}" name="jobdesk[]" value="{{ $job }}"
+                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                {{ in_array($job, old('jobdesk', $selectedJobdesks)) ? 'checked' : '' }}>
+                            <label for="jobdesk_{{ $loop->index }}" class="ml-2 block text-sm text-gray-700">
+                                {{ $job }}
+                            </label>
+                        </div>
+                    @endforeach
+                </div>
+                @error('jobdesk')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+                @error('jobdesk.*')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+                <span id="jobdesk-error" class="text-red-500 text-sm hidden">Pilih minimal 1 dan maksimal 5 jobdesk</span>
             </div>
 
             <div class="mb-4">
@@ -61,7 +78,7 @@
     const form = document.querySelector('#editPerencanaanForm');
 
     function formatRupiah(angka, prefix = 'Rp ') {
-        const numberString = angka.replace(/[^\d]/g, ''); 
+        const numberString = angka.replace(/[^\d]/g, '');
         const sisa = numberString.length % 3;
         let rupiah = numberString.substr(0, sisa);
         const ribuan = numberString.substr(sisa).match(/\d{3}/g);
@@ -76,21 +93,36 @@
     feeInput.addEventListener('input', function (e) {
         e.target.value = formatRupiah(e.target.value);
 
-        const numericFee = e.target.value.replace(/[^\d]/g, ''); 
+        const numericFee = e.target.value.replace(/[^\d]/g, '');
         if (parseInt(numericFee) > 1000000000) {
-            e.target.value = formatRupiah("1000000000"); 
+            e.target.value = formatRupiah("1000000000");
         }
     });
 
     form.addEventListener('submit', function (e) {
-        e.preventDefault(); 
+        e.preventDefault();
 
-        const jobdesc = document.getElementById('jobdesc').value;
+        const jobdesk = document.querySelectorAll('input[name="jobdesk[]"]:checked').length;
         const start_date = document.getElementById('start_date').value;
         const end_date = document.getElementById('end_date').value;
-        const numericFee = feeInput.value.replace(/[^\d]/g, ''); 
+        const numericFee = feeInput.value.replace(/[^\d]/g, '');
 
-        if (!jobdesc || !start_date || !end_date) {
+        // Validate jobdesk selection
+        if (jobdesk < 1 || jobdesk > 5) {
+            document.getElementById('jobdesk-error').classList.remove('hidden');
+            Swal.fire({
+                title: 'Perhatian!',
+                text: 'Mohon pilih 1-5 jobdesk.',
+                icon: 'warning',
+                confirmButtonColor: '#2563eb',
+                confirmButtonText: 'Oke'
+            });
+            return;
+        } else {
+            document.getElementById('jobdesk-error').classList.add('hidden');
+        }
+
+        if (!start_date || !end_date) {
             Swal.fire({
                 title: 'Perhatian!',
                 text: 'Mohon lengkapi semua kolom yang wajib diisi.',
@@ -117,7 +149,7 @@
                 confirmButtonColor: '#2563eb',
                 confirmButtonText: 'Oke'
             }).then(() => {
-                form.submit(); 
+                form.submit();
             });
         }
     });

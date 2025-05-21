@@ -20,27 +20,35 @@ class AdminPerencanaanController extends Controller
     }
 
     public function update(Request $request, $id)
-    {
-        $perencanaan = Perencanaan::findOrFail($id);
-        $fee = preg_replace('/[^0-9]/', '', $request->fee);
+{
+    $perencanaan = Perencanaan::findOrFail($id);
+    $fee = preg_replace('/[^0-9]/', '', $request->fee);
 
-        if (empty($fee)) {
-            $fee = null;
-        }
+    $validated = $request->validate([
+        'jobdesk' => 'required|array|min:1|max:5',
+        'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX',
+        'start_date' => 'required|date',
+        'end_date' => 'required|date|after_or_equal:start_date',
+    ]);
 
-        if ($fee > 1000000000) {
-            return redirect()->back()->withErrors(['fee' => 'Fee melebihi batas maksimum Rp 1 Miliar'])->withInput();
-        }
-
-        $perencanaan->update([
-            'jobdesk' => $request->jobdesc,
-            'tanggal_mulai' => $request->start_date,
-            'tanggal_akhir' => $request->end_date,
-            'fee' => $fee,
-        ]);
-
-        return redirect()->route('daftar-perencanaan');
+    if (empty($fee)) {
+        $fee = null;
     }
+
+    if ($fee > 1000000000) {
+        return redirect()->back()->withErrors(['fee' => 'Fee melebihi batas maksimum Rp 1 Miliar'])->withInput();
+    }
+
+    $perencanaan->update([
+        'jobdesk' => json_encode($validated['jobdesk']), // Store as JSON
+        'tanggal_mulai' => $validated['start_date'],
+        'tanggal_akhir' => $validated['end_date'],
+        'fee' => $fee,
+        'updated_at' => now(),
+    ]);
+
+    return redirect()->route('daftar-perencanaan')->with('success', 'Perencanaan berhasil diperbarui');
+}
 
     public function destroy($id)
     {

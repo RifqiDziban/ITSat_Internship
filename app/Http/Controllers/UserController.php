@@ -7,20 +7,17 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    // Menampilkan daftar user
     public function index()
     {
         $users = User::paginate(10);
         return view('layouts.admin.data-user', compact('users'));
     }
 
-    // Menampilkan form tambah user
     public function create()
     {
         return view('layouts.admin.add-user');
     }
 
-    // Menyimpan user baru
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -42,14 +39,12 @@ class UserController extends Controller
         ]);
     }
 
-    // Menampilkan form edit user
     public function edit($id)
     {
         $user = User::findOrFail($id);
         return view('layouts.admin.edit-user', compact('user'));
     }
 
-    // Menyimpan perubahan user
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
@@ -72,8 +67,6 @@ class UserController extends Controller
         return response()->json(['message' => 'User updated successfully']);
     }
 
-
-    // Menghapus user
     public function destroy($id)
     {
         $user = User::findOrFail($id);

@@ -14,7 +14,6 @@ class AdminOnly
             return $next($request);
 
         }
-
         return redirect('/login-admin')->with('gagal', 'Akses ditolak.');
     }
 }
