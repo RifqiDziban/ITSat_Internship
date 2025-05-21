@@ -38,31 +38,30 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
     Route::get('/user', fn() => view('layouts.user.dashboard-user'))->name('user');
 
     Route::get('/user/profile', [UserProfileController::class, 'update'])->name('profile-user');
-    Route::post('/user/profile', [UserProfileController::class, 'store'])->name('profile-user.store');
+    Route::post('/user/profile/store', [UserProfileController::class, 'store'])->name('profile-user.store');
 
     Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('dashboard-user');
 
-    Route::get('/perencanaan-user', [UserPerencanaanController::class, 'index'])->name('perencanaan-user');
-    Route::get('/user/lengkapi-perencanaan', [UserPerencanaanController::class, 'lengkapi'])->name('user.perencanaan.lengkapi');
-    Route::post('/user/perencanaan', [UserPerencanaanController::class, 'store'])->name('user.perencanaan.store');
-    Route::put('/user/perencanaan/{id}', [UserPerencanaanController::class, 'update'])->name('user.perencanaan.update');
+    Route::get('/user/perencanaan', [UserPerencanaanController::class, 'index'])->name('perencanaan-user');
+    Route::get('/user/perencanaan/lengkapi', [UserPerencanaanController::class, 'lengkapi'])->name('user.perencanaan.lengkapi');
+    Route::post('/user/perencanaan/store', [UserPerencanaanController::class, 'store'])->name('user.perencanaan.store');
+    Route::put('/user/perencanaan/{id}/update', [UserPerencanaanController::class, 'update'])->name('user.perencanaan.update');
 
     Route::get('/user/absensi', [AbsensiUserController::class, 'index'])->name('absensi-user');
     Route::get('/user/absensi/create', [AbsensiUserController::class, 'create'])->name('add-absensi-user');
-    Route::post('/user/absensi', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
+    Route::post('/user/absensi/store', [AbsensiUserController::class, 'store'])->name('store-absensi-user');
 
-    Route::get('/jurnal-user', [JurnalUserController::class, 'index'])->name('jurnal-user');
-    Route::post('/jurnal-user', [JurnalUserController::class, 'store'])->name('jurnal-user.store');
-    Route::get('/jurnal-user/{jurnal}/edit', [JurnalUserController::class, 'edit'])->name('jurnal-user.edit');
+    Route::get('/user/jurnal', [JurnalUserController::class, 'index'])->name('jurnal-user');
+    Route::post('/user/jurnal/store', [JurnalUserController::class, 'store'])->name('jurnal-user.store');
+    Route::get('/user/jurnal/{jurnal}/edit', [JurnalUserController::class, 'edit'])->name('jurnal-user.edit');
+    Route::put('/user/jurnal/{jurnal}/update', [JurnalUserController::class, 'update'])->name('jurnal-user.update');
+    Route::get('/user/jurnal/{id}/{pekan}/detail', [JurnalUserController::class, 'detail'])->name('jurnal-user.detail');
+    Route::get('/user/jurnal/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
 
-    Route::put('/jurnal-user/{jurnal}/update', [JurnalUserController::class, 'update'])->name('jurnal-user.update');
-    Route::get('/jurnal-user/{id}/{pekan}/detail', [JurnalUserController::class, 'detail'])->name('jurnal-user.detail');
-    Route::get('/jurnal-user/{id}/{pekan}/create', [JurnalUserController::class, 'create'])->name('jurnal-user.create');
-
-    Route::get('/nilai', [UserPenilaianController::class, 'nilai'])->name('nilai-user');
-    Route::get('/sertifikat', [UserPenilaianController::class, 'sertifikat'])->name('sertifikat-user');
-    Route::get('/download-nilai/{id}', [UserPenilaianController::class, 'downloadNilai'])->name('user.download.nilai');
-    Route::get('/download-sertifikat/{id}', [UserPenilaianController::class, 'downloadSertifikat'])->name('user.download.sertifikat');
+    Route::get('/user/nilai', [UserPenilaianController::class, 'nilai'])->name('nilai-user');
+    Route::get('/user/sertifikat', [UserPenilaianController::class, 'sertifikat'])->name('sertifikat-user');
+    Route::get('/user/download-nilai/{id}', [UserPenilaianController::class, 'downloadNilai'])->name('user.download.nilai');
+    Route::get('/user/download-sertifikat/{id}', [UserPenilaianController::class, 'downloadSertifikat'])->name('user.download.sertifikat');
 });
 
 // ADMIN ROUTES
@@ -72,35 +71,34 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard-admin');
 
     Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
-    Route::post('/admin/profile', [AdminProfileController::class, 'store'])->name('profile-admin.store');
+    Route::post('/admin/profile/store', [AdminProfileController::class, 'store'])->name('profile-admin.store');
 
-    Route::get('/admin/data-user', [UserController::class, 'index'])->name('data-user');
+    Route::get('/admin/DataUsers', [UserController::class, 'index'])->name('data-user');
 
-    Route::get('/admin/daftar-perencanaan', [AdminPerencanaanController::class, 'index'])->name('daftar-perencanaan');
+    Route::get('/admin/perencanaan', [AdminPerencanaanController::class, 'index'])->name('daftar-perencanaan');
     Route::get('/admin/perencanaan/{id}/edit', [AdminPerencanaanController::class, 'edit'])->name('edit-perencanaan');
-    Route::put('/admin/perencanaan/{id}', [AdminPerencanaanController::class, 'update'])->name('admin.perencanaan.update');
-    Route::delete('/admin/perencanaan/{id}', [AdminPerencanaanController::class, 'destroy'])->name('admin.perencanaan.destroy');
+    Route::put('/admin/perencanaan/{id}/update', [AdminPerencanaanController::class, 'update'])->name('admin.perencanaan.update');
+    Route::delete('/admin/perencanaan/{id}/destroy', [AdminPerencanaanController::class, 'destroy'])->name('admin.perencanaan.destroy');
 
-    Route::get('/admin/absensi/{userId}', [AbsensiAdminController::class, 'index'])->name('absensi-admin');
+    Route::get('/admin/absensi/', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
+    Route::get('/admin/absensi/{userId}/list', [AbsensiAdminController::class, 'index'])->name('absensi-admin');
     Route::get('/admin/absensi/{id}/edit', [AbsensiAdminController::class, 'edit'])->name('edit-absensi-admin');
-    Route::put('/admin/absensi/{id}', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
-    Route::delete('/absensi-admin/{id}/{userId}', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
+    Route::put('/admin/absensi/{id}/update', [AbsensiAdminController::class, 'update'])->name('update-absensi-admin');
+    Route::delete('/admin/absensi/{id}/{userId}/destroy', [AbsensiAdminController::class, 'destroy'])->name('delete-absensi-admin');
 
+    Route::get('/admin/jurnal', [JurnalAdminController::class, 'index'])->name('jurnal-admin');
+    Route::get('/admin/jurnal/{id}/list', [JurnalAdminController::class, 'show'])->name('admin.list-jurnal');
+    Route::get('/admin/jurnal/{id}/detail', [JurnalAdminController::class, 'showDetail'])->name('admin.detail-jurnal');
 
-    Route::get('/penilaian', [AdminPenilaianController::class, 'index'])->name('admin.penilaian.index');
-    Route::get('/penilaian/create/{perencanaan}', [AdminPenilaianController::class, 'create'])->name('admin.penilaian.create');
-    Route::post('/penilaian/store/{perencanaan}', [AdminPenilaianController::class, 'store'])->name('admin.penilaian.store');
-    Route::get('/absensi/admin/data', [AbsensiAdminController::class, 'dataAbsen'])->name('data-absen-admin');
+    Route::get('/admin/penilaian', [AdminPenilaianController::class, 'index'])->name('admin.penilaian.index');
+    Route::get('/admin/penilaian/create/{perencanaan}', [AdminPenilaianController::class, 'create'])->name('admin.penilaian.create');
+    Route::post('/admin/penilaian/store/{perencanaan}', [AdminPenilaianController::class, 'store'])->name('admin.penilaian.store');
 
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/admin/users/create', [UserController::class, 'create'])->name('users.create');
-    Route::post('/admin/users', [UserController::class, 'store'])->name('users.store');
+    Route::post('/admin/users/store', [UserController::class, 'store'])->name('users.store');
     Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::put('/admin/users/{id}/update', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
-
-    Route::get('/jurnal-admin', [JurnalAdminController::class, 'index'])->name('jurnal-admin');
-    Route::get('/jurnal-admin/{id}/list', [JurnalAdminController::class, 'show'])->name('admin.list-jurnal');
-    Route::get('/jurnal-admin/{id}/detail', [JurnalAdminController::class, 'showDetail'])->name('admin.detail-jurnal');
 });

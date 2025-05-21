@@ -10,7 +10,6 @@ class UserPerencanaanController extends Controller
     public function index()
     {
         $perencanaans = Perencanaan::where('user_id', auth()->id())->get();
-
         return view('layouts.user.perencanaan-user', compact('perencanaans'));
     }
 
@@ -23,14 +22,15 @@ class UserPerencanaanController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'jobdesk' => 'required|string',
+            'jobdesk' => 'required|array|min:1|max:5',
+            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX',
             'tanggal_mulai' => 'required|date',
             'tanggal_akhir' => 'required|date|after_or_equal:tanggal_mulai',
         ]);
 
         Perencanaan::create([
             'user_id' => auth()->id(),
-            'jobdesk' => $validated['jobdesk'],
+            'jobdesk' => json_encode($validated['jobdesk']),
             'tanggal_mulai' => $validated['tanggal_mulai'],
             'tanggal_akhir' => $validated['tanggal_akhir'],
         ]);
@@ -41,13 +41,18 @@ class UserPerencanaanController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'jobdesk' => 'required|string',
+            'jobdesk' => 'required|array|min:1|max:5',
+            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX',
             'tanggal_mulai' => 'required|date',
             'tanggal_akhir' => 'required|date|after_or_equal:tanggal_mulai',
         ]);
 
         $perencanaan = Perencanaan::where('user_id', auth()->id())->findOrFail($id);
-        $perencanaan->update($validated);
+        $perencanaan->update([
+            'jobdesk' => json_encode($validated['jobdesk']),
+            'tanggal_mulai' => $validated['tanggal_mulai'],
+            'tanggal_akhir' => $validated['tanggal_akhir'],
+        ]);
 
         return redirect()->route('perencanaan-user')->with('success', 'Perencanaan berhasil diperbarui.');
     }

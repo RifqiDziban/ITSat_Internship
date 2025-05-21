@@ -40,6 +40,7 @@
                     <th class="py-3 px-6 text-start">Jam Keluar</th>
                     <th class="py-3 px-6 text-center">Keterangan</th>
                     <th class="py-3 px-6 text-start">Catatan</th>
+                    <th class="py-3 px-6 text-start">Jobdesk</th>
                 </tr>
             </thead>
             <tbody class="text-gray-600 text-sm font-light">
@@ -60,7 +61,7 @@
                         </td>
                         <td class="py-3 px-6 text-start">
                             @if($absensi->keterangan !== 'Hadir')
-                                <button onclick="showNoteModal('{{ $absensi->catatan }}', '{{ $absensi->perencanaan->jobdesk ?? 'Tidak ada data' }}')"
+                                <button onclick="showNoteModal('{{ $absensi->catatan }}', '{{ $absensi->perencanaan ? implode(", ", json_decode($absensi->perencanaan->jobdesk)) : "Tidak ada data" }}')"
                                         class="text-red-600 hover:text-red-800 flex items-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -70,6 +71,13 @@
                                 </button>
                             @else
                                 -
+                            @endif
+                        </td>
+                        <td class="py-3 px-6 text-start">
+                            @if($absensi->perencanaan)
+                                {{ implode(', ', json_decode($absensi->perencanaan->jobdesk)) }}
+                            @else
+                                Tidak ada data
                             @endif
                         </td>
                     </tr>
@@ -90,6 +98,7 @@
             <div class="p-4 bg-white border border-gray-200 rounded-b-lg">
                 <div class="bg-gray-50 p-4 rounded border border-gray-200 min-h-[150px]">
                     <p id="noteContent" class="text-gray-700 whitespace-pre-line"></p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>Jobdesk:</strong> <span id="jobdeskContent"></span></p>
                 </div>
             </div>
             <div class="px-4 py-3 bg-gray-50 text-right rounded-b-lg border-t border-gray-200">
@@ -106,6 +115,7 @@
     // Enhanced Note Modal Functions
     function showNoteModal(content, jobdesk) {
         document.getElementById('noteContent').textContent = content;
+        document.getElementById('jobdeskContent').textContent = jobdesk;
         document.getElementById('noteModal').classList.remove('hidden');
     }
 

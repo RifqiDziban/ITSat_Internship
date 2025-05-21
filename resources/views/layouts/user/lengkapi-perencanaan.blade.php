@@ -16,20 +16,35 @@
             </div>
 
             <div class="mb-4">
-                <label for="jobdesk" class="block text-sm font-medium text-gray-700">Jobdesk</label>
-                <select name="jobdesk" id="jobdesk" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm py-2 px-3">
-                    <option value="">-- Pilih Jobdesk --</option>
+                <label class="block text-sm font-medium text-gray-700">Jobdesk (Pilih 1-5)</label>
+                <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     @php
                         $jobdesks = [
                             'IT Support', 'IT Operation', 'Full Stack Developer',
                             'Web Developer', 'Mobile Developer', 'Data Science',
                             'Data Analyst', 'System Analyst', 'UI/UX'
                         ];
+                        $selectedJobdesks = $perencanaan ? json_decode($perencanaan->jobdesk) : [];
                     @endphp
+
                     @foreach ($jobdesks as $job)
-                        <option value="{{ $job }}" {{ old('jobdesk', $perencanaan->jobdesk ?? '') == $job ? 'selected' : '' }}>{{ $job }}</option>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="jobdesk_{{ $loop->index }}" name="jobdesk[]" value="{{ $job }}"
+                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded jobdesk-checkbox"
+                                {{ in_array($job, old('jobdesk', $selectedJobdesks)) ? 'checked' : '' }}>
+                            <label for="jobdesk_{{ $loop->index }}" class="ml-2 block text-sm text-gray-700">
+                                {{ $job }}
+                            </label>
+                        </div>
                     @endforeach
-                </select>
+                </div>
+                @error('jobdesk')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+                @error('jobdesk.*')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+                <span id="jobdesk-error" class="text-red-500 text-sm hidden">Pilih minimal 1 dan maksimal 5 jobdesk</span>
             </div>
 
             <div class="mb-4">
@@ -54,6 +69,31 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         $(document).ready(function () {
+            // Add event listener to checkboxes
+            $('.jobdesk-checkbox').change(function() {
+                const selectedCount = $('.jobdesk-checkbox:checked').length;
+                const errorElement = $('#jobdesk-error');
+
+                if (selectedCount > 5) {
+                    errorElement.removeClass('hidden');
+                    // Uncheck the last checked box
+                    $(this).prop('checked', false);
+
+                    // Show SweetAlert notification
+                    Swal.fire({
+                        title: 'Perhatian!',
+                        text: 'Mohon pilih 1-5 jobdesk.',
+                        icon: 'warning',
+                        confirmButtonColor: '#2563eb',
+                        confirmButtonText: 'Oke'
+                    });
+                } else if (selectedCount < 1) {
+                    errorElement.removeClass('hidden');
+                } else {
+                    errorElement.addClass('hidden');
+                }
+            });
+
             $('#perencanaanForm').on('submit', function (e) {
                 e.preventDefault();
 
@@ -64,10 +104,22 @@
                 let actionUrl = $(this).attr('action');
                 let isValid = true;
 
-                if ($('#jobdesk').val() === "") {
+                // Validate jobdesk selection
+                const selectedJobdesks = $('input[name="jobdesk[]"]:checked').length;
+                if (selectedJobdesks < 1 || selectedJobdesks > 5) {
                     isValid = false;
-                    $('#jobdesk').addClass('border-red-500');
-                    $('#jobdesk').after('<span class="text-red-500 text-sm">Jobdesk harus diisi</span>');
+                    $('#jobdesk-error').removeClass('hidden');
+
+                    // Show SweetAlert notification
+                    Swal.fire({
+                        title: 'Perhatian!',
+                        text: 'Mohon pilih 1-5 jobdesk.',
+                        icon: 'warning',
+                        confirmButtonColor: '#2563eb',
+                        confirmButtonText: 'Oke'
+                    });
+                } else {
+                    $('#jobdesk-error').addClass('hidden');
                 }
 
                 if ($('#tanggal_mulai').val() === "") {
@@ -83,6 +135,9 @@
                 }
 
                 if (!isValid) {
+                    if (selectedJobdesks < 1 || selectedJobdesks > 5) {
+                        return; // Already showed the jobdesk error
+                    }
                     Swal.fire({
                         title: 'Perhatian!',
                         text: 'Mohon lengkapi semua kolom yang wajib diisi.',

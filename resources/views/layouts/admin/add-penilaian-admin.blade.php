@@ -1,4 +1,4 @@
- @extends('components.admin-layout')
+@extends('components.admin-layout')
 
     @section('content')
     <div class="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
@@ -167,26 +167,7 @@
                                     <p class="text-xs text-gray-500">PDF, DOCX, JPG, PNG sampai 5MB</p>
                                 </div>
                             </div>
-
-                            <!-- Preview Area -->
-                            <div id="preview-container" class="mt-4 hidden">
-                                <h4 class="text-sm font-medium text-gray-700 mb-2">Preview:</h4>
-                                <div class="border rounded-lg p-3 bg-white">
-                                    <div id="pdf-preview" class="hidden">
-                                        <iframe id="pdf-viewer" class="w-full h-64 border" frameborder="0"></iframe>
-                                    </div>
-                                    <div id="image-preview" class="hidden">
-                                        <img id="preview-image" src="#" alt="Preview" class="max-h-64 mx-auto">
-                                    </div>
-                                    <div id="docx-preview" class="hidden p-4 bg-gray-50 rounded text-center">
-                                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                        </svg>
-                                        <p class="mt-2 text-sm text-gray-600">Preview tidak tersedia untuk file DOCX</p>
-                                    </div>
-                                </div>
-                                <button id="remove-file" type="button" class="mt-2 text-sm text-red-600 hover:text-red-800">Hapus File</button>
-                            </div>
+                            <button id="remove-file" type="button" class="mt-2 text-sm text-red-600 hover:text-red-800">Hapus File</button>
                         </div>
                     </div>
                 </div>
@@ -436,5 +417,3 @@
     });
 </script>
     @endsection
-
-

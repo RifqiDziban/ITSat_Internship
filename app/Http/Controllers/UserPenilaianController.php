@@ -53,7 +53,7 @@ public function nilai()
 
     // Download file
     return Storage::download($filePath, $downloadName);
-}
+    }
 
     public function downloadSertifikat($id)
     {

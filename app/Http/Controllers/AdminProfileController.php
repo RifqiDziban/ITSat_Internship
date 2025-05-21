@@ -6,6 +6,7 @@ use App\Models\Profile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class AdminProfileController extends Controller
 {
@@ -25,7 +26,7 @@ class AdminProfileController extends Controller
             'alamat' => 'required',
             'gender' => 'required',
             'password' => 'nullable|min:6',
-            'photo_profile' => 'nullable|image',
+            'photo_profile' => 'nullable|image|max:2048',
         ]);
 
         $profile = Auth::user()->profile()->updateOrCreate(
@@ -37,6 +38,9 @@ class AdminProfileController extends Controller
                 'alamat' => $request->alamat,
                 'gender' => $request->gender,
                 'asal_kampus' => null,  // Admin tidak memiliki field asal_kampus
+                'jurusan' => null,      // Admin tidak memiliki field jurusan
+                'semester' => null,      // Admin tidak memiliki field semester
+                'ktp_path' => null,      // Admin tidak memiliki field KTP
             ]
         );
 
@@ -48,6 +52,11 @@ class AdminProfileController extends Controller
 
         // Mengupload foto profil jika ada
         if ($request->hasFile('photo_profile')) {
+            // Hapus foto lama jika ada
+            if ($profile->photo_profile) {
+                Storage::disk('public')->delete($profile->photo_profile);
+            }
+
             $path = $request->file('photo_profile')->store('profiles', 'public');
             $profile->photo_profile = $path;
         }

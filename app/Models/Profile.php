@@ -18,6 +18,10 @@ class Profile extends Model
         'alamat',
         'gender',
         'asal_kampus',
+        'jurusan',
+        'semester',
+        'ktp_path',
+
     ];
 
     public function user()
