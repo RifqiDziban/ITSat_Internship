@@ -22,16 +22,9 @@ use App\Http\Controllers\JurnalAdminController;
 use Illuminate\Support\Facades\Auth;
 
 // Halaman login
-Route::get('/', fn() => view('auth.user.login'))->name('login-user');;
-Route::get('/login-admin', fn() => view('auth.admin.login'))->name('login-admin');
-
-// Login & Register
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-Route::get('/register', [AuthController::class, 'showRegistration'])->name('registration.show');
-Route::post('/register', [AuthController::class, 'submitRegistration'])->name('registration.submit');
 
 // USER ROUTES
 Route::middleware(['auth', 'userOnly'])->group(function () {
@@ -100,5 +93,4 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/admin/users/{id}/update', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
-
 });

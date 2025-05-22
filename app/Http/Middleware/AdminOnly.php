@@ -12,7 +12,6 @@ class AdminOnly
     {
         if (Auth::check() && Auth::user()->role === 'admin') {
             return $next($request);
-
         }
         return redirect('/login-admin')->with('gagal', 'Akses ditolak.');
     }
