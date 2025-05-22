@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class UserController extends Controller
 {
@@ -32,6 +34,8 @@ class UserController extends Controller
         $user->email = $validated['email'];
         $user->password = bcrypt($validated['password']);
         $user->role = $validated['role'];
+        $user->email_verified_at = Carbon::now();
+        $user->remember_token = Str::random(60);
         $user->save();
 
         return response()->json([

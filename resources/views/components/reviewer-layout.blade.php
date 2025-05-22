@@ -56,7 +56,8 @@
         <div class="p-6">
             <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">Reviewer</a>
             <button class="w-full bg-white cta-btn font-semibold py-2 mt-5 rounded-br-lg rounded-bl-lg rounded-tr-lg shadow-lg hover:shadow-xl hover:bg-gray-300 flex items-center justify-center">
-                <i class="fas fa-building mr-3"></i> Intern ITsat
+                <img src="{{ asset('assets/images/ITsat-Logo.png') }}" alt="Logo ITsat" class="w-10 h-10 mr-3">
+                Intern ITsat
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
@@ -132,7 +133,7 @@
 
     <header x-data="{ isOpen: false }" class="w-full bg-sidebar py-5 px-6 sm:hidden">
         <div class="flex items-center justify-between">
-            <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">ADMIN</a>
+            <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">User</a>
             <button @click="isOpen = !isOpen" class="text-white text-3xl focus:outline-none">
                 <i x-show="!isOpen" class="fas fa-bars"></i>
                 <i x-show="isOpen" class="fas fa-times"></i>
