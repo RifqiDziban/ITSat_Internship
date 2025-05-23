@@ -54,20 +54,20 @@
 
     <aside class="relative bg-sidebar h-screen w-72 hidden sm:block shadow-xl">
         <div class="p-6">
-            <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">Reviewer</a>
+            <a href="{{ route('v-dashboard') }}" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">Reviewer</a>
             <button class="w-full bg-white cta-btn font-semibold py-2 mt-5 rounded-br-lg rounded-bl-lg rounded-tr-lg shadow-lg hover:shadow-xl hover:bg-gray-300 flex items-center justify-center">
                 <img src="{{ asset('assets/images/ITsat-Logo.png') }}" alt="Logo ITsat" class="w-10 h-10 mr-3">
                 Intern ITsat
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
-            <a href="#" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('v-dashboard') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
             <a href="#" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-user mr-3"></i>
-                Daftar Profil
+                Profil
             </a>
 
             <a href="#" class="flex items-center text-white py-4 pl-6 nav-item">
@@ -86,7 +86,7 @@
                     <a href="#" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-user-check mr-3"></i>Daftar Absensi
                     </a>
-                    <a href="#" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('v-daftar-jurnal') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Daftar Jurnal Kegiatan
                     </a>
                 </div>
@@ -133,7 +133,9 @@
 
     <header x-data="{ isOpen: false }" class="w-full bg-sidebar py-5 px-6 sm:hidden">
         <div class="flex items-center justify-between">
-            <a href="#" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">User</a>
+            <a href="#" class="flex items-center">
+                <img src="{{ asset('assets/images/ITsat-mobile.png') }}" alt="Logo ITsat" class="w-35 h-15">
+            </a>
             <button @click="isOpen = !isOpen" class="text-white text-3xl focus:outline-none">
                 <i x-show="!isOpen" class="fas fa-bars"></i>
                 <i x-show="isOpen" class="fas fa-times"></i>
@@ -141,11 +143,11 @@
         </div>
 
             <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
-                <a href="#" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('v-dashboard') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
                 </a>
                 <a href="#" class="flex items-center text-white py-2 pl-4 nav-item">
-                    <i class="fas fa-user mr-3"></i> Daftar Profil
+                    <i class="fas fa-user mr-3"></i> Profil
                 </a>
 
                 <a href="#" class="flex items-center text-white py-2 pl-4 nav-item">
@@ -163,7 +165,7 @@
                     <a href="#" class="flex items-center text-white py-2 pl-4 nav-item">
                         <i class="fas fa-user-check mr-3"></i> Daftar Absensi
                     </a>
-                    <a href="#" class="flex items-center text-white py-2 pl-4 nav-item">
+                    <a href="{{ route('v-daftar-jurnal') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Daftar Jurnal Kegiatan
                     </a>
                 </div>

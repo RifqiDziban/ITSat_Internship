@@ -4,21 +4,19 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\AuthController;
-
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\UserPenilaianController;
-
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\AbsensiUserController;
 use App\Http\Controllers\AbsensiAdminController;
 use App\Http\Controllers\AdminPenilaianController;
 use App\Http\Controllers\AdminPerencanaanController;
 use App\Http\Controllers\UserPerencanaanController;
-
 use App\Http\Controllers\JurnalUserController;
 use App\Http\Controllers\JurnalAdminController;
-
+use App\Http\Controllers\Reviewer\ReviewerDashboardController;
+use App\Http\Controllers\Reviewer\ReviewerJurnalController;
 use Illuminate\Support\Facades\Auth;
 
 // Halaman login
@@ -66,8 +64,6 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
     Route::post('/admin/profile/store', [AdminProfileController::class, 'store'])->name('profile-admin.store');
 
-    Route::get('/admin/DataUsers', [UserController::class, 'index'])->name('data-user');
-
     Route::get('/admin/perencanaan', [AdminPerencanaanController::class, 'index'])->name('daftar-perencanaan');
     Route::get('/admin/perencanaan/{id}/edit', [AdminPerencanaanController::class, 'edit'])->name('edit-perencanaan');
     Route::put('/admin/perencanaan/{id}/update', [AdminPerencanaanController::class, 'update'])->name('admin.perencanaan.update');
@@ -87,6 +83,7 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/penilaian/create/{perencanaan}', [AdminPenilaianController::class, 'create'])->name('admin.penilaian.create');
     Route::post('/admin/penilaian/store/{perencanaan}', [AdminPenilaianController::class, 'store'])->name('admin.penilaian.store');
 
+    Route::get('/admin/daftar-users', [UserController::class, 'index'])->name('data-user');
     Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/admin/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/admin/users/store', [UserController::class, 'store'])->name('users.store');
@@ -97,8 +94,12 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
 
 // REVIEWER ROUTES
 Route::middleware(['auth', 'reviewerOnly'])->group(function () {
-        Route::get('/reviewer', function () {
-        return view('components.reviewer-layout');
-})->name('reviewer');
-    // Add other reviewer-specific routes here
+    Route::get('/reviewer', fn() => view('layouts.reviewer.v-dashboard'))->name('reviewer');
+
+    Route::get('/reviewer/dashboard', [ReviewerDashboardController::class, 'index'])->name('v-dashboard');
+
+    Route::get('/reviewer/daftar-jurnal', [ReviewerJurnalController::class, 'index'])->name('v-daftar-jurnal');
+    Route::get('/reviewer/jurnal/{id}/data', [ReviewerJurnalController::class, 'show'])->name('reviewer.v-data-jurnal-kegiatan');
+    Route::get('/reviewer/jurnal/{id}/detail', [ReviewerJurnalController::class, 'showDetail'])->name('reviewer.v-detail-jurnal-kegiatan');
+    Route::post('/reviewer/jurnal/{id}/comment', [ReviewerJurnalController::class, 'addComment'])->name('reviewer.add-comment');
 });

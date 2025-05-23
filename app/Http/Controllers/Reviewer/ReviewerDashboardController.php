@@ -5,10 +5,10 @@ namespace App\Http\Controllers\Reviewer;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class DashboardController extends Controller
+class ReviewerDashboardController extends Controller
 {
     public function index()
     {
-        return view('layouts.reviewr.v-dashboard');
+        return view('layouts.reviewer.v-dashboard');
     }
 }
