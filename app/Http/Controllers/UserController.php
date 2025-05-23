@@ -26,7 +26,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'password' => 'required|string|min:8',
-            'role' => 'required|in:admin,user',
+            'role' => 'required|in:admin,user,reviewer',
         ]);
 
         $user = new User();
@@ -57,7 +57,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'password' => 'nullable|string|min:8',
-            'role' => 'required|in:admin,user',
+            'role' => 'required|in:admin,user,reviewer',
         ]);
 
         $user->name = $validated['name'];

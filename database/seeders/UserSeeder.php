@@ -13,10 +13,10 @@ class UserSeeder extends Seeder
 {
     DB::table('users')->insert([
         [
-            'name' => 'Opal',
-            'email' => 'opal@gmail.com',
+            'name' => 'Admin',
+            'email' => 'Admin@gmail.com',
             'email_verified_at' => now(),
-            'password' => Hash::make('0p0p0p0p0p'),
+            'password' => Hash::make('12345'),
             'role' => 'admin',
             'remember_token' => Str::random(10),
             'created_at' => now(),

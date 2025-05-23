@@ -94,3 +94,11 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::put('/admin/users/{id}/update', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 });
+
+// REVIEWER ROUTES
+Route::middleware(['auth', 'reviewerOnly'])->group(function () {
+        Route::get('/reviewer', function () {
+        return view('components.reviewer-layout');
+})->name('reviewer');
+    // Add other reviewer-specific routes here
+});
