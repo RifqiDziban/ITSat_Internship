@@ -72,12 +72,12 @@
             <!-- Decorative circles -->
             <div class="absolute top-20 left-20 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
             <div class="absolute bottom-20 right-20 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
-            
+
             <!-- Main content -->
             <div class="relative z-10 text-center px-8">
                 <div class="mb-8">
-                    <img class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-2xl mx-auto transform hover:scale-105 transition-transform duration-300" 
-                         src="{{ asset('assets/images/logo.png') }}" 
+                    <img class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-2xl mx-auto transform hover:scale-105 transition-transform duration-300"
+                         src="{{ asset('assets/images/logo.png') }}"
                          alt="Logo">
                 </div>
                 <h2 class="text-4xl font-bold text-white mb-4">Internship ITsat</h2>
@@ -104,4 +104,4 @@
         });
     </script>
 </body>
-</html> 
+</html>

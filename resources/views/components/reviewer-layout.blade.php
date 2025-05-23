@@ -50,7 +50,7 @@
 
 <body class="bg-gray-100 font-family-karla flex">
 
-    @if(Auth::check() && Auth::user()->role === 'Reviewer')
+    @if(Auth::check() && Auth::user()->role === 'reviewer')
 
     <aside class="relative bg-sidebar h-screen w-72 hidden sm:block shadow-xl">
         <div class="p-6">
@@ -61,7 +61,7 @@
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
-            <a href="{{ route('v-dashboard') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="#" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
@@ -196,7 +196,7 @@
     <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
     <!-- Font Awesome -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" integrity="sha256-KzZiKy0DWYsnwMF+X1DvQngQ2/FxF7MF3Ff72XcpuPs=" crossorigin="anonymous"></script>
-    
+
     @else
         <script>window.location = "/login";</script>
     @endif

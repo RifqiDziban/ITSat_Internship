@@ -35,6 +35,8 @@ class AuthController extends Controller
 
             if ($user->role === 'admin') {
                 return redirect()->route('admin')->with('success', 'Login berhasil!');
+            } elseif ($user->role === 'reviewer') {
+                return redirect()->route('reviewer')->with('success', 'Login berhasil!');
             } else {
                 return redirect()->route('user')->with('success', 'Login berhasil!');
             }
