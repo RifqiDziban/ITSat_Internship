@@ -59,7 +59,12 @@
                     <td class="py-3 px-6 text-left">{{ $user->name }}</td>
                     <td class="py-3 px-6 text-left">{{ $user->email }}</td>
                     <td class="py-3 px-6 text-left">
-                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->role == 'admin' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800' }}">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                            {{
+                                $user->role == 'admin' ? 'bg-green-100 text-green-800' :
+                                ($user->role == 'reviewer' ? 'bg-yellow-100 text-yellow-800' :
+                                'bg-blue-100 text-blue-800')
+                            }}">
                             {{ ucfirst($user->role) }}
                         </span>
                     </td>

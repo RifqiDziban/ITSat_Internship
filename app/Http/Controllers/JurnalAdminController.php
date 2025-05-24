@@ -46,8 +46,8 @@ class JurnalAdminController extends Controller
             }
 
             $jurnal = Jurnal::where('user_id', $user->id)
-                            ->where('pekan_ke', $i + 1)
-                            ->first();
+                ->where('pekan_ke', $i + 1)
+                ->first();
 
             $jurnals[] = [
                 'pekan_ke' => $i + 1,

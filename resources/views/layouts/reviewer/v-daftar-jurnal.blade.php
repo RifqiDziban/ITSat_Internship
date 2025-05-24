@@ -40,7 +40,7 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('#', $user->id) }}" class="text-blue-600 hover:text-blue-900">View</a>
+                                <a href="{{ route('reviewer.v-data-jurnal-kegiatan', $user->id) }}" class="text-blue-600 hover:text-blue-900">View</a>
                             </td>
                         </tr>
                     @endforeach
