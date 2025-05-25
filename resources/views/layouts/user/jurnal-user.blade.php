@@ -16,6 +16,12 @@
             <p>{{ $message }}</p>
         </div>
     @else
+        @if(session('success'))
+            <div class="mb-4 p-4 bg-green-100 border-l-4 border-green-500 text-green-700">
+                <p>{{ session('success') }}</p>
+            </div>
+        @endif
+
         <div class="overflow-x-auto bg-white rounded-lg shadow">
             <table class="w-full table-auto">
                 <thead>
@@ -24,6 +30,7 @@
                         <th class="py-3 px-6 text-left">Bulan</th>
                         <th class="py-3 px-6 text-left">Pekan Ke</th>
                         <th class="py-3 px-6 text-left">Rentang Waktu</th>
+                        <th class="py-3 px-6 text-left">Status</th>
                         <th class="py-3 px-6 text-left">Detail</th>
                         <th class="py-3 px-6 text-center">Actions</th>
                     </tr>
@@ -33,11 +40,35 @@
                         <tr class="border-b border-gray-200 hover:bg-gray-100">
                             <td class="py-3 px-6 text-start">{{ $loop->iteration }}</td>
                             <td class="py-3 px-6 text-left">{{ $jurnal['bulan'] }}</td>
-                            <td class="py-3 px-6 text-left">{{ $jurnal['pekan_ke'] }}</td>
+                            <td class="py-3 px-6 text-left">Minggu {{ $jurnal['pekan_ke'] }}</td>
                             <td class="py-3 px-6 text-left">
                                 {{ $jurnal['tanggal_mulai']->format('d-M-Y') }} s.d. {{ $jurnal['tanggal_akhir']->format('d-M-Y') }}
                                 @if($jurnal['is_current'])
                                     <span class="text-xs text-green-500">(Minggu Ini)</span>
+                                @endif
+                            </td>
+                            <td class="py-3 px-6 text-left">
+                                @if($jurnal['jurnal_id'])
+                                    @php
+                                        $statusColors = [
+                                            'approved' => ['bg' => 'bg-green-100', 'text' => 'text-green-800'],
+                                            'rejected' => ['bg' => 'bg-red-100', 'text' => 'text-red-800'],
+                                            'pending' => ['bg' => 'bg-yellow-100', 'text' => 'text-yellow-800']
+                                        ];
+                                        $status = $jurnal['status'] ?? 'pending';
+                                        $statusText = [
+                                            'approved' => 'Diterima',
+                                            'rejected' => 'Ditolak',
+                                            'pending' => 'Belum verifikasi'
+                                        ];
+                                    @endphp
+                                    <span class="px-2 py-1 text-xs rounded-full {{ $statusColors[$status]['bg'] }} {{ $statusColors[$status]['text'] }}">
+                                        {{ $statusText[$status] }}
+                                    </span>
+                                @else
+                                    <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-800">
+                                        Belum diisi
+                                    </span>
                                 @endif
                             </td>
                             <td class="py-3 px-6 text-left">
@@ -48,15 +79,17 @@
                                     <span class="text-gray-500">Lihat</span>
                                 @endif
                             </td>
-                            <td class="py-3 px-6 text-center">
+                        <td class="py-3 px-6 text-center">
                             @if ($jurnal['action'] == 'Isi')
                                 <a href="{{ route('jurnal-user.create', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
                                     class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Isi</a>
-                                    @elseif ($jurnal['action'] == 'Edit')
+                            @elseif ($jurnal['action'] == 'Edit')
+                                @if($jurnal['status'] === 'rejected')
                                     <a href="{{ route('jurnal-user.edit', $jurnal['jurnal_id']) }}"
                                         class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Edit</a>
                                 @endif
-                            </td>
+                            @endif
+                        </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -69,42 +102,21 @@
     // Real-time clock update
     function updateClock() {
         const now = new Date();
-        const options = {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false
-        };
-
-        // Format date manually for Indonesian format
         const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-        const dayName = days[now.getDay()];
         const date = now.getDate();
         const month = months[now.getMonth()];
         const year = now.getFullYear();
-
         const hours = String(now.getHours()).padStart(2, '0');
         const minutes = String(now.getMinutes()).padStart(2, '0');
         const seconds = String(now.getSeconds()).padStart(2, '0');
 
-        const dateStr = `${date}-${month}-${year} ${hours}:${minutes}:${seconds}`;
-
-        document.getElementById('real-time-clock').textContent = dateStr;
+        document.getElementById('real-time-clock').textContent =
+            `${date}-${month}-${year} ${hours}:${minutes}:${seconds}`;
     }
 
-    // Update clock every second
     updateClock();
     setInterval(updateClock, 1000);
-
-    // Function to check and update week status (optional)
-    function checkWeekStatus() {
-        // You can add logic here to auto-refresh the week status if needed
-        // This would require AJAX calls to your backend
-    }
 </script>
 @endsection

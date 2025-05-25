@@ -7,6 +7,24 @@
             Edit Jurnal Kegiatan
         </h2>
 
+        @if($jurnal->status === 'rejected' && $jurnal->reviewer_comment)
+        <div class="mb-6 bg-red-50 border-l-4 border-red-500 p-4">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-red-800">Komentar Reviewer</h3>
+                    <div class="mt-2 text-sm text-red-700">
+                        <p>{{ $jurnal->reviewer_comment }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endif
+
         <form action="{{ route('jurnal-user.update', $jurnal) }}" method="POST" id="editJurnalForm">
             @csrf
             @method('PUT')
@@ -21,6 +39,25 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Pekan ke</label>
                         <input type="text" value="{{ $pekan }}" class="h-12 border border-gray-300 rounded-md w-full px-3 text-sm bg-gray-100" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        @php
+                            $statusClass = [
+                                'approved' => 'bg-green-100 text-green-800',
+                                'rejected' => 'bg-red-100 text-red-800',
+                                'pending' => 'bg-yellow-100 text-yellow-800'
+                            ][$jurnal->status];
+
+                            $statusText = [
+                                'approved' => 'Diterima',
+                                'rejected' => 'Ditolak',
+                                'pending' => 'Belum verifikasi'
+                            ][$jurnal->status];
+                        @endphp
+                        <div class="h-12 flex items-center px-3 rounded-md w-full text-sm {{ $statusClass }}">
+                            {{ $statusText }}
+                        </div>
                     </div>
                 </div>
 
@@ -106,7 +143,7 @@
                 success: function(response) {
                     Swal.fire({
                         title: 'Berhasil!',
-                        text: 'Jurnal berhasil diperbarui',
+                        text: 'Jurnal berhasil diperbarui dan status kembali ke "Belum verifikasi"',
                         icon: 'success',
                         confirmButtonColor: '#2563eb',
                         timer: 3000

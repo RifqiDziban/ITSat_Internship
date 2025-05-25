@@ -7,6 +7,7 @@ use App\Models\Jurnal;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReviewerJurnalController extends Controller
 {
@@ -17,90 +18,209 @@ class ReviewerJurnalController extends Controller
         return view('layouts.reviewer.v-daftar-jurnal', compact('users'));
     }
 
-    public function show($id)
+   public function show($id)
     {
         $user = User::findOrFail($id);
         $perencanaan = $user->perencanaan;
 
         if (!$perencanaan) {
-            return view('layouts.reviewer.v-data-jurnal-kegiatan', ['message' => 'User belum memiliki perencanaan.']);
+            return view('layouts.reviewer.v-data-jurnal-kegiatan', [
+                'user' => $user,
+                'message' => 'User belum memiliki perencanaan.'
+            ]);
         }
 
         $startDate = Carbon::parse($perencanaan->tanggal_mulai);
         $endDate = Carbon::parse($perencanaan->tanggal_akhir);
 
-        // Kelompokkan jurnal berdasarkan bulan
-        $jurnalsPerBulan = [];
-        $currentDate = $startDate->copy();
+        // Hitung total pekan
+        $totalWeeks = ceil($startDate->diffInDays($endDate) / 7);
 
-        while ($currentDate <= $endDate) {
-            $bulan = $currentDate->format('F Y');
-            $startOfMonth = $currentDate->copy()->startOfMonth();
-            $endOfMonth = $currentDate->copy()->endOfMonth();
+        // Kelompokkan dalam blok 4 pekan
+        $jurnalBlocks = [];
+        $currentBlock = 1;
 
-            // Jika endOfMonth melebihi tanggal akhir perencanaan
-            if ($endOfMonth->gt($endDate)) {
-                $endOfMonth = $endDate;
+        for ($week = 1; $week <= $totalWeeks; $week += 4) {
+            $weeksInBlock = min(4, $totalWeeks - $week + 1);
+
+            $blockStartDate = $startDate->copy()->addWeeks($week - 1);
+            $blockEndDate = $blockStartDate->copy()->addWeeks($weeksInBlock - 1)->endOfDay();
+
+            if ($blockEndDate->gt($endDate)) {
+                $blockEndDate = $endDate;
             }
 
             $jurnals = Jurnal::where('user_id', $user->id)
-                ->whereBetween('tanggal_mulai', [$startOfMonth, $endOfMonth])
+                ->whereBetween('pekan_ke', [$week, $week + $weeksInBlock - 1])
                 ->orderBy('pekan_ke')
-                ->get();
+                ->get()
+                ->keyBy('pekan_ke');
 
-            if ($jurnals->isNotEmpty()) {
-                $jurnalsPerBulan[] = [
-                    'bulan' => $bulan,
-                    'tanggal_mulai' => $startOfMonth,
-                    'tanggal_akhir' => $endOfMonth,
-                    'jurnals' => $jurnals,
-                ];
-            }
+            $jurnalBlocks[] = [
+                'block_number' => $currentBlock,
+                'pekan_mulai' => $week,
+                'pekan_akhir' => $week + $weeksInBlock - 1,
+                'total_pekan' => $weeksInBlock,
+                'tanggal_mulai' => $blockStartDate,
+                'tanggal_akhir' => $blockEndDate,
+                'jurnals' => $jurnals
+            ];
 
-            $currentDate->addMonth();
+            $currentBlock++;
         }
 
-        return view('layouts.reviewer.v-data-jurnal-kegiatan', compact('user', 'jurnalsPerBulan'));
+        return view('layouts.reviewer.v-data-jurnal-kegiatan', [
+            'user' => $user,
+            'jurnalBlocks' => $jurnalBlocks
+        ]);
     }
 
     public function showDetail($id)
     {
-        $jurnal = Jurnal::with('user')->findOrFail($id);
-        $user = $jurnal->user;
-
-        // Ambil bulan dan tahun dari jurnal yang diklik
-        $bulanTahun = Carbon::parse($jurnal->tanggal_mulai)->format('Y-m');
-        $startOfMonth = Carbon::parse($bulanTahun)->startOfMonth();
-        $endOfMonth = Carbon::parse($bulanTahun)->endOfMonth();
-
-        // Ambil semua jurnal milik user ini dalam bulan tersebut
-        $jurnalsBulanan = Jurnal::where('user_id', $user->id)
-            ->whereBetween('tanggal_mulai', [$startOfMonth, $endOfMonth])
-            ->orderBy('pekan_ke')
-            ->get();
-
-        // Kelompokkan jurnal berdasarkan pekan
-        $jurnalsByWeek = $jurnalsBulanan->groupBy('pekan_ke');
-
-        // Ambil perencanaan user untuk konteks tanggal
+        $user = User::findOrFail($id);
         $perencanaan = $user->perencanaan;
 
-        return view('layouts.reviewer.v-detail-jurnal-kegiatan', compact('jurnal', 'user', 'jurnalsByWeek', 'perencanaan', 'startOfMonth', 'endOfMonth'));
+        if (!$perencanaan) {
+            abort(404, 'Perencanaan tidak ditemukan');
+        }
+
+        $startDate = Carbon::parse($perencanaan->tanggal_mulai);
+
+        // Handle both cases (with journal ID or block parameter)
+        if (request()->has('block')) {
+            $blockNumber = request()->input('block');
+            $pekanStart = (($blockNumber - 1) * 4) + 1;
+            $pekanEnd = min($pekanStart + 3, ceil($startDate->diffInDays(Carbon::parse($perencanaan->tanggal_akhir)) / 7));
+            $emptyBlock = true; // Default assumption
+        } else {
+            $jurnal = Jurnal::with('user')->findOrFail($id);
+            $pekanKe = $jurnal->pekan_ke;
+            $blockNumber = ceil($pekanKe / 4);
+            $pekanStart = (($blockNumber - 1) * 4) + 1;
+            $pekanEnd = min($pekanStart + 3, ceil($startDate->diffInDays(Carbon::parse($perencanaan->tanggal_akhir)) / 7));
+            $emptyBlock = false;
+        }
+
+        // Calculate block dates
+        $blockStartDate = $startDate->copy()->addWeeks($pekanStart - 1);
+        $blockEndDate = $startDate->copy()->addWeeks($pekanEnd)->endOfDay();
+
+        // Prepare data for all weeks in the block
+        $jurnalsByWeek = [];
+        $hasAnyJournal = false; // Flag to check if any journal exists in this block
+
+        for ($week = $pekanStart; $week <= $pekanEnd; $week++) {
+            $weekJurnal = Jurnal::where('user_id', $user->id)
+                ->where('pekan_ke', $week)
+                ->first();
+
+            $weekStartDate = $startDate->copy()->addWeeks($week - 1);
+            $weekEndDate = $weekStartDate->copy()->addDays(6)->endOfDay();
+
+            if ($weekJurnal) {
+                $hasAnyJournal = true;
+            }
+
+            $jurnalsByWeek[$week] = [
+                'exists' => (bool)$weekJurnal,
+                'data' => $weekJurnal,
+                'tanggal_mulai' => $weekStartDate,
+                'tanggal_akhir' => $weekEndDate
+            ];
+        }
+
+        // Update emptyBlock status based on actual data
+        if ($hasAnyJournal) {
+            $emptyBlock = false;
+        }
+
+        return view('layouts.reviewer.v-detail-jurnal-kegiatan', [
+            'jurnal' => $jurnal ?? null,
+            'user' => $user,
+            'blockNumber' => $blockNumber,
+            'pekanStart' => $pekanStart,
+            'pekanEnd' => $pekanEnd,
+            'blockStartDate' => $blockStartDate,
+            'blockEndDate' => $blockEndDate,
+            'jurnalsByWeek' => $jurnalsByWeek,
+            'emptyBlock' => $emptyBlock
+        ]);
     }
 
-    public function addComment(Request $request, $id)
-    {
-        $request->validate([
-            'comment' => 'required|string',
-            'status' => 'required|in:approved,rejected'
-        ]);
+        public function approveJournal(Request $request, $journalId)
+        {
+            $request->validate([
+                'action' => 'required|in:approve,reject',
+                'comment' => 'required_if:action,reject|string|max:500'
+            ]);
 
-        $jurnal = Jurnal::findOrFail($id);
-        $jurnal->update([
-            'reviewer_comment' => $request->comment,
-            'status' => $request->status
-        ]);
+            $jurnal = Jurnal::findOrFail($journalId);
 
-        return redirect()->back()->with('success', 'Komentar berhasil ditambahkan');
-    }
+            if ($request->action === 'approve') {
+                $jurnal->status = 'approved';
+                $jurnal->reviewer_comment = null;
+                $message = 'Jurnal telah disetujui';
+            } else {
+                $jurnal->status = 'rejected';
+                $jurnal->reviewer_comment = $request->comment;
+                $message = 'Jurnal telah ditolak';
+            }
+
+            $jurnal->save();
+
+            return redirect()->back()
+                ->with('success', $message)
+                ->withInput();
+        }
+
+
+        public function approveJournalBlock(Request $request, $blockNumber)
+        {
+            $request->validate([
+                'user_id' => 'required|exists:users,id',
+                'status' => 'required|array',
+                'status.*' => 'in:approve,reject',
+                'comments' => 'nullable|array',
+                'comments.*' => 'nullable|string|max:500' // Make comments optional
+            ]);
+
+            $user = User::findOrFail($request->user_id);
+            $perencanaan = $user->perencanaan;
+
+            if (!$perencanaan) {
+                return back()->with('error', 'Perencanaan tidak ditemukan');
+            }
+
+            $pekanStart = (($blockNumber - 1) * 4) + 1;
+            $pekanEnd = min($pekanStart + 3, ceil(Carbon::parse($perencanaan->tanggal_mulai)
+                ->diffInDays(Carbon::parse($perencanaan->tanggal_akhir)) / 7));
+
+            DB::beginTransaction();
+            try {
+                for ($week = $pekanStart; $week <= $pekanEnd; $week++) {
+                    $jurnal = Jurnal::where('user_id', $user->id)
+                        ->where('pekan_ke', $week)
+                        ->first();
+
+                    if ($jurnal && isset($request->status[$week])) {
+                        $jurnal->status = $request->status[$week] === 'approve' ? 'approved' : 'rejected';
+
+                        // Only update comment if it exists in the request
+                        if ($request->status[$week] === 'reject' && isset($request->comments[$week])) {
+                            $jurnal->reviewer_comment = $request->comments[$week];
+                        } elseif ($request->status[$week] === 'approve') {
+                            $jurnal->reviewer_comment = null;
+                        }
+
+                        $jurnal->save();
+                    }
+                }
+
+                DB::commit();
+                return back()->with('success', 'Status jurnal berhasil diperbarui');
+            } catch (\Exception $e) {
+                DB::rollBack();
+                return back()->with('error', 'Gagal memperbarui status jurnal: ' . $e->getMessage());
+            }
+        }
 }

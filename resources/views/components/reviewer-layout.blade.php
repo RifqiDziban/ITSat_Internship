@@ -65,12 +65,12 @@
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
-            <a href="#" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('reviewer-profile') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-user mr-3"></i>
                 Profil
             </a>
 
-            <a href="#" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('reviewer.daftar-perencanaan') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-table mr-3"></i>
                 Daftar Perencanaan
             </a>

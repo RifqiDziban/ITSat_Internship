@@ -9,86 +9,95 @@ use Carbon\Carbon;
 
 class JurnalUserController extends Controller
 {
-    public function index()
-{
-    $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
+   public function index()
+    {
+        $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
-    if (!$perencanaan) {
-        return view('layouts.user.jurnal-user', ['message' => 'Lengkapi perencaan terlabih dahulu untuk mengakses menu ini.']);
-    }
-
-    // Pastikan tanggal dalam timezone Asia/Jakarta
-    $startDate = Carbon::parse($perencanaan->tanggal_mulai)->setTimezone('Asia/Jakarta')->startOfDay();
-    $endDate = Carbon::parse($perencanaan->tanggal_akhir)->setTimezone('Asia/Jakarta')->endOfDay();
-
-    $daysBetween = $startDate->diffInDays($endDate);
-    $weeks = intdiv($daysBetween, 7);
-    if ($daysBetween % 7 != 0) {
-        $weeks++;
-    }
-
-    $jurnals = [];
-    $currentDate = Carbon::now('Asia/Jakarta');
-
-    for ($i = 0; $i < $weeks; $i++) {
-        $startOfWeek = $startDate->copy()->addDays($i * 7);
-        $endOfWeek = $startOfWeek->copy()->addDays(6)->endOfDay();
-
-        if ($endOfWeek->gt($endDate)) {
-            $endOfWeek = $endDate;
+        if (!$perencanaan) {
+            return view('layouts.user.jurnal-user', ['message' => 'Lengkapi perencaan terlabih dahulu untuk mengakses menu ini.']);
         }
 
-        $jurnal = Jurnal::where('user_id', auth()->id())
-                        ->where('pekan_ke', $i + 1)
-                        ->first();
+        $startDate = Carbon::parse($perencanaan->tanggal_mulai)->setTimezone('Asia/Jakarta')->startOfDay();
+        $endDate = Carbon::parse($perencanaan->tanggal_akhir)->setTimezone('Asia/Jakarta')->endOfDay();
 
-        // Periksa apakah tanggal saat ini berada dalam rentang minggu ini
-        $isCurrentWeek = $currentDate->between($startOfWeek, $endOfWeek);
+        $daysBetween = $startDate->diffInDays($endDate);
+        $weeks = intdiv($daysBetween, 7);
+        if ($daysBetween % 7 != 0) {
+            $weeks++;
+        }
 
-        $jurnals[] = [
-            'pekan_ke' => $i + 1,
-            'tanggal_mulai' => $startOfWeek,
-            'tanggal_akhir' => $endOfWeek,
-            'bulan' => $startOfWeek->format('F Y'),
-            'perencanaan_id' => $perencanaan->id,
-            'jurnal_id' => $jurnal ? $jurnal->id : null, // Add this line
-            'action' => $isCurrentWeek ? ($jurnal ? 'Edit' : 'Isi') : 'Tidak Bisa Diisi',
-            'task' => $jurnal ? $jurnal->task : null,
-            'is_current' => $isCurrentWeek
-        ];
+        $jurnals = [];
+        $currentDate = Carbon::now('Asia/Jakarta');
+
+        for ($i = 0; $i < $weeks; $i++) {
+            $startOfWeek = $startDate->copy()->addDays($i * 7);
+            $endOfWeek = $startOfWeek->copy()->addDays(6)->endOfDay();
+
+            if ($endOfWeek->gt($endDate)) {
+                $endOfWeek = $endDate;
+            }
+
+            $jurnal = Jurnal::where('user_id', auth()->id())
+                            ->where('pekan_ke', $i + 1)
+                            ->first();
+
+            // Periksa apakah tanggal saat ini berada dalam rentang minggu ini
+            $isCurrentWeek = $currentDate->between($startOfWeek, $endOfWeek);
+            $isPastWeek = $currentDate->gt($endOfWeek);
+
+            $action = 'Tidak Bisa Diisi';
+            if ($isCurrentWeek) {
+                $action = $jurnal ? 'Edit' : 'Isi';
+            } elseif ($isPastWeek) {
+                $action = $jurnal ? 'Edit' : 'Isi';
+            }
+
+            $jurnals[] = [
+                'pekan_ke' => $i + 1,
+                'tanggal_mulai' => $startOfWeek,
+                'tanggal_akhir' => $endOfWeek,
+                'bulan' => $startOfWeek->format('F Y'),
+                'perencanaan_id' => $perencanaan->id,
+                'jurnal_id' => $jurnal ? $jurnal->id : null,
+                'status' => $jurnal ? $jurnal->status : null, // Add this line
+                'action' => $action,
+                'task' => $jurnal ? $jurnal->task : null,
+                'is_current' => $isCurrentWeek,
+                'is_past' => $isPastWeek
+            ];
+        }
+
+        return view('layouts.user.jurnal-user', compact('jurnals'));
     }
-
-    return view('layouts.user.jurnal-user', compact('jurnals'));
-}
 
 
     public function store(Request $request)
     {
         $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
+        $request->validate([
+            'pekan' => 'required|numeric',
+            'task' => 'required|string',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_akhir' => 'required|date'
+        ]);
 
-        $jurnal = Jurnal::where('user_id', auth()->id())
-                        ->where('pekan_ke', $request->pekan)
-                        ->first();
-
-        if ($jurnal) {
-
-            $jurnal->update([
-                'task' => $request->task,
-            ]);
-        } else {
-
-            Jurnal::create([
+        Jurnal::updateOrCreate(
+            [
                 'user_id' => auth()->id(),
+                'pekan_ke' => $request->pekan
+            ],
+            [
                 'perencanaan_id' => $perencanaan->id,
-                'pekan_ke' => $request->pekan,
                 'tanggal_mulai' => $request->tanggal_mulai,
                 'tanggal_akhir' => $request->tanggal_akhir,
                 'task' => $request->task,
-            ]);
-        }
+                'status' => 'pending',
+                'reviewer_comment' => null
+            ]
+        );
 
-        return redirect()->route('jurnal-user');
+        return redirect()->route('jurnal-user')->with('success', 'Jurnal berhasil disimpan');
     }
 
     public function update(Request $request, Jurnal $jurnal)
@@ -108,10 +117,12 @@ class JurnalUserController extends Controller
             'task' => $validated['task'],
             'pekan_ke' => $validated['pekan'],
             'tanggal_mulai' => $validated['tanggal_mulai'],
-            'tanggal_akhir' => $validated['tanggal_akhir']
+            'tanggal_akhir' => $validated['tanggal_akhir'],
+            'status' => 'pending' // Reset status when user edits
         ]);
 
-        return redirect()->route('jurnal-user')->with('success', 'Jurnal berhasil diperbarui');
+        return redirect()->route('jurnal-user')
+            ->with('success', 'Jurnal berhasil diperbarui dan status kembali ke "Belum verifikasi"');
     }
 
 
