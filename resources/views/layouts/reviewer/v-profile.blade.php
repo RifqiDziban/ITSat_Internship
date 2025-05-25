@@ -5,16 +5,16 @@
     <!-- Header Section -->
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-800 flex items-center">
-            Profil Admin
+            Profil Reviewer
         </h1>
         <p class="text-gray-600">Kelola data profil Anda!</p>
     </div>
 
     <!-- Main Form Section -->
-    <form id="profileForm" action="{{ route('profile-admin.store') }}" method="POST" enctype="multipart/form-data" 
+    <form id="profileForm" action="{{ route('reviewer-profile.store') }}" method="POST" enctype="multipart/form-data"
         class="bg-white rounded-2xl shadow-lg overflow-hidden">
         @csrf
-        
+
         <!-- Profile Image Section -->
         <div class="bg-gray-200 p-8">
             <div class="flex flex-col sm:flex-row items-center gap-6">
@@ -52,22 +52,22 @@
                 <!-- Personal Information -->
                 <div class="space-y-6">
                     <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Pribadi</h2>
-                    
+
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
-                        <input type="text" value="{{ Auth::user()->name }}" disabled 
+                        <input type="text" value="{{ Auth::user()->name }}" disabled
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50 transition-all duration-300">
                     </div>
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Email</label>
-                        <input type="email" name="email" value="{{ Auth::user()->email }}" disabled 
+                        <input type="email" name="email" value="{{ Auth::user()->email }}" disabled
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50 transition-all duration-300">
                     </div>
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
-                        <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}" 
+                        <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
                     </div>
                 </div>
@@ -78,29 +78,29 @@
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
-                        <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $profile->tempat_lahir) }}" 
+                        <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $profile->tempat_lahir) }}"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
                     </div>
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
-                        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}" 
+                        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
-                        <select name="gender" 
+                        <select name="gender"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
                             <option value="Laki-laki" {{ $profile->gender == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
                             <option value="Perempuan" {{ $profile->gender == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                         </select>
                     </div>
-                    
+
                 </div>
                 <div class="form-group">
                     <label class="block text-gray-700 font-medium mb-2">Alamat</label>
-                    <input type="text" name="alamat" value="{{ old('alamat', $profile->alamat) }}" 
+                    <input type="text" name="alamat" value="{{ old('alamat', $profile->alamat) }}"
                         class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
                 </div>
             </div>
@@ -111,14 +111,14 @@
                 <div class="form-group">
                     <label class="block text-gray-700 font-medium mb-2">Password Baru</label>
                     <small class="text-gray-500 block mb-2">*Kosongkan jika tidak ingin mengubah password</small>
-                    <input type="password" name="password" 
+                    <input type="password" name="password"
                         class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300">
                 </div>
             </div>
 
             <!-- Submit Button -->
             <div class="mt-8 flex justify-end">
-                <button type="submit" 
+                <button type="submit"
                     class="px-8 py-3 bg-red-600 text-white rounded-lg hover:bg-gray-900 transition-all duration-300 flex items-center">
                     <i class="fas fa-save mr-2"></i>
                     Update

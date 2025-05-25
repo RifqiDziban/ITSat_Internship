@@ -15,7 +15,10 @@ use App\Http\Controllers\AdminPerencanaanController;
 use App\Http\Controllers\UserPerencanaanController;
 use App\Http\Controllers\JurnalUserController;
 use App\Http\Controllers\JurnalAdminController;
+
 use App\Http\Controllers\Reviewer\ReviewerDashboardController;
+use App\Http\Controllers\Reviewer\ReviewerProfileController;
+use App\Http\Controllers\Reviewer\ReviewerPerencanaanController;
 use App\Http\Controllers\Reviewer\ReviewerJurnalController;
 use Illuminate\Support\Facades\Auth;
 
@@ -98,8 +101,18 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
 
     Route::get('/reviewer/dashboard', [ReviewerDashboardController::class, 'index'])->name('v-dashboard');
 
+    Route::get('/reviewer/profile', [ReviewerProfileController::class, 'update'])->name('reviewer-profile');
+    Route::post('/reviewer/profile/store', [ReviewerProfileController::class, 'store'])->name('reviewer-profile.store');
+
+    Route::get('/reviewer/perencanaan', [ReviewerPerencanaanController::class, 'index'])->name('reviewer.daftar-perencanaan');
+    Route::get('/reviewer/perencanaan/{id}/edit', [ReviewerPerencanaanController::class, 'edit'])->name('reviewer.edit-perencanaan');
+    Route::put('/reviewer/perencanaan/{id}/update', [ReviewerPerencanaanController::class, 'update'])->name('reviewer.perencanaan.update');
+    Route::delete('/reviewer/perencanaan/{id}/destroy', [ReviewerPerencanaanController::class, 'destroy'])->name('reviewer.perencanaan.destroy');
+
     Route::get('/reviewer/daftar-jurnal', [ReviewerJurnalController::class, 'index'])->name('v-daftar-jurnal');
     Route::get('/reviewer/jurnal/{id}/data', [ReviewerJurnalController::class, 'show'])->name('reviewer.v-data-jurnal-kegiatan');
     Route::get('/reviewer/jurnal/{id}/detail', [ReviewerJurnalController::class, 'showDetail'])->name('reviewer.v-detail-jurnal-kegiatan');
     Route::post('/reviewer/jurnal/{id}/comment', [ReviewerJurnalController::class, 'addComment'])->name('reviewer.add-comment');
+    Route::post('/reviewer/journals/block/{block}', [ReviewerJurnalController::class, 'approveJournalBlock'])->name('reviewer.approve-journal-block');
+
 });

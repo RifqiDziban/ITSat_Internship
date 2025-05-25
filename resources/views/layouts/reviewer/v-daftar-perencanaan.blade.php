@@ -71,7 +71,12 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-center text-sm font-medium">
-                                <!-- Berikan actions untuk validasi perencanaan -->
+                                <a href="{{ route('reviewer.edit-perencanaan', $perencanaan->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
+                                <form action="{{ route('reviewer.perencanaan.destroy', $perencanaan->id) }}" method="POST" class="inline" id="delete-form-{{ $perencanaan->id }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" class="text-red-600 hover:text-red-900" onclick="confirmDelete({{ $perencanaan->id }})">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach
@@ -80,4 +85,24 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Apakah Anda Yakin?',
+            text: 'Data ini akan dihapus secara permanen.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Hapus',
+            cancelButtonText: 'Batal',
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('delete-form-' + id).submit();
+            }
+        });
+    }
+</script>
 @endsection

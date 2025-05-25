@@ -18,58 +18,34 @@
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
+                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Bulan</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Rentang Waktu</th>
+                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah Pekan</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
-                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
-
                 <tbody class="bg-white divide-y divide-gray-200">
-                    @foreach ($jurnalsPerBulan as $bulanData)
+                    @foreach ($jurnalBlocks as $block)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
-                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">{{ $bulanData['bulan'] }}</td>
+                           <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">{{ $loop->iteration }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">Bulan {{ $block['block_number'] }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
-                                {{ \Carbon\Carbon::parse($bulanData['tanggal_mulai'])->format('d-M-Y') }} s.d.
-                                {{ \Carbon\Carbon::parse($bulanData['tanggal_akhir'])->format('d-M-Y') }}
+                                {{ $block['tanggal_mulai']->format('d-M-Y') }} s.d.
+                                {{ $block['tanggal_akhir']->format('d-M-Y') }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
-                                @if ($bulanData['jurnals']->isNotEmpty())
-                                <a href="{{ route('reviewer.v-detail-jurnal-kegiatan', $bulanData['jurnals']->first()->id) }}" 
+                                Pekan {{ $block['pekan_mulai'] }} - {{ $block['pekan_akhir'] }} ({{ $block['total_pekan'] }} Pekan)
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
+                                <a href="{{ route('reviewer.v-detail-jurnal-kegiatan', ['id' => $user->id, 'block' => $block['block_number']]) }}"
                                     class="text-blue-600 hover:text-blue-900">View</a>
-                                @else
-                                <span class="text-gray-500">Belum ada jurnal</span>
-                                @endif
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
-                                @if ($bulanData['jurnals']->isNotEmpty())
-                                <div class="flex space-x-2">
-                                    <form action="{{ route('reviewer.add-comment', $bulanData['jurnals']->first()->id) }}" method="POST" class="inline">
-                                        @csrf
-                                        <input type="hidden" name="comment" value="Jurnal disetujui">
-                                        <button type="submit" name="status" value="approved"
-                                            class="px-2 py-1 bg-blue-500 text-white text-xs rounded hover:bg-gray-900 transition-colors duration-300">
-                                            <i class="fas fa-check mr-1"></i>Setuju
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('reviewer.add-comment', $bulanData['jurnals']->first()->id) }}" method="POST" class="inline">
-                                        @csrf
-                                        <input type="hidden" name="comment" value="Jurnal ditolak">
-                                        <button type="submit" name="status" value="rejected"
-                                            class="px-2 py-1 bg-red-500 text-white text-xs rounded hover:bg-gray-900 transition-colors duration-300">
-                                            <i class="fas fa-times mr-1"></i>Tolak
-                                        </button>
-                                    </form>
-                                </div>
-                                @else
-                                <span class="text-gray-500">-</span>
-                                @endif
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
 @endsection
