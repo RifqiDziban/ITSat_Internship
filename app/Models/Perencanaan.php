@@ -30,11 +30,6 @@ class Perencanaan extends Model
         return $this->belongsTo(Profile::class);
     }
 
-    public function komentar()
-    {
-        return $this->hasMany(Komentar::class);
-    }
-
     public function jurnal()
     {
         return $this->hasMany(Jurnal::class);
