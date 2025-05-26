@@ -30,7 +30,7 @@ class UserPerencanaanController extends Controller
 
         Perencanaan::create([
             'user_id' => auth()->id(),
-            'jobdesk' => json_encode($validated['jobdesk']),
+            'jobdesk' => implode(', ', $validated['jobdesk']),
             'tanggal_mulai' => $validated['tanggal_mulai'],
             'tanggal_akhir' => $validated['tanggal_akhir'],
         ]);
@@ -49,7 +49,7 @@ class UserPerencanaanController extends Controller
 
         $perencanaan = Perencanaan::where('user_id', auth()->id())->findOrFail($id);
         $perencanaan->update([
-            'jobdesk' => json_encode($validated['jobdesk']),
+            'jobdesk' => implode(', ', $validated['jobdesk']),
             'tanggal_mulai' => $validated['tanggal_mulai'],
             'tanggal_akhir' => $validated['tanggal_akhir'],
         ]);
