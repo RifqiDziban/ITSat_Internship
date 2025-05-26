@@ -19,6 +19,7 @@ use App\Http\Controllers\JurnalAdminController;
 use App\Http\Controllers\Reviewer\ReviewerDashboardController;
 use App\Http\Controllers\Reviewer\ReviewerProfileController;
 use App\Http\Controllers\Reviewer\ReviewerPerencanaanController;
+use App\Http\Controllers\Reviewer\AbsensiReviewerController;
 use App\Http\Controllers\Reviewer\ReviewerJurnalController;
 use Illuminate\Support\Facades\Auth;
 
@@ -108,6 +109,12 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::get('/reviewer/perencanaan/{id}/edit', [ReviewerPerencanaanController::class, 'edit'])->name('reviewer.edit-perencanaan');
     Route::put('/reviewer/perencanaan/{id}/update', [ReviewerPerencanaanController::class, 'update'])->name('reviewer.perencanaan.update');
     Route::delete('/reviewer/perencanaan/{id}/destroy', [ReviewerPerencanaanController::class, 'destroy'])->name('reviewer.perencanaan.destroy');
+
+    Route::get('/reviewer/absensi/', [AbsensiReviewerController::class, 'dataAbsen'])->name('data-absen-reviewer');
+    Route::get('/reviewer/absensi/{userId}/list', [AbsensiReviewerController::class, 'index'])->name('absensi-reviewer');
+    Route::get('/reviewer/absensi/{id}/edit', [AbsensiReviewerController::class, 'edit'])->name('edit-absensi-reviewer');
+    Route::put('/reviewer/absensi/{id}/update', [AbsensiReviewerController::class, 'update'])->name('update-absensi-reviewer');
+    Route::delete('/reviewer/absensi/{id}/{userId}/destroy', [AbsensiReviewerController::class, 'destroy'])->name('delete-absensi-reviewer');
 
     Route::get('/reviewer/daftar-jurnal', [ReviewerJurnalController::class, 'index'])->name('v-daftar-jurnal');
     Route::get('/reviewer/jurnal/{id}/data', [ReviewerJurnalController::class, 'show'])->name('reviewer.v-data-jurnal-kegiatan');

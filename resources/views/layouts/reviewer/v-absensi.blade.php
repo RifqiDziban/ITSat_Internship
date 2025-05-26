@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
         <h1 class="text-2xl font-semibold text-gray-800 mb-4 md:mb-0">Data Kehadiran</h1>
-            <a href="{{ route('v-daftar-absensi') }}"
+            <a href="{{ route('data-absen-reviewer') }}"
                 class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
                 <i class="fas fa-arrow-left mr-2"></i>
                 Kembali
@@ -46,18 +46,29 @@
                         @if($absensi->keterangan !== 'Hadir')
                             <button onclick="showNoteModal('{{ $absensi->catatan }}', '{{ $absensi->perencanaan->jobdesk ?? 'Tidak ada data' }}')"
                                     class="text-red-600 hover:text-red-800 flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                    </svg>
-                                    View
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                Lihat
                             </button>
                         @else
                             -
                         @endif
                     </td>
                     <td class="py-3 px-6 text-center">
-                        <!-- Validasi Absensi -->
+                        <div class="flex item-center justify-center">
+                            <a href="{{ route('edit-absensi-reviewer', $absensi->id) }}" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form id="delete-form-{{ $absensi->id }}" action="{{ route('delete-absensi-reviewer', ['id' => $absensi->id, 'userId' => $absensi->user_id]) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button" class="w-4 ml-2 transform hover:text-red-500 hover:scale-110" title="Delete" onclick="confirmDelete({{ $absensi->id }})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 @endforeach
@@ -104,6 +115,24 @@
         if (event.target == modal) {
             closeNoteModal();
         }
+    }
+
+    // Delete confirmation
+    function confirmDelete(absensiId) {
+        Swal.fire({
+            title: 'Yakin ingin menghapus data ini?',
+            text: 'Data yang dihapus tidak bisa dikembalikan!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Hapus',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('delete-form-' + absensiId).submit();
+            }
+        });
     }
 
     @if(session('success'))
