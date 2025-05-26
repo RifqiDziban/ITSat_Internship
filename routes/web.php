@@ -121,5 +121,4 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::get('/reviewer/jurnal/{id}/detail', [ReviewerJurnalController::class, 'showDetail'])->name('reviewer.v-detail-jurnal-kegiatan');
     Route::post('/reviewer/jurnal/{id}/comment', [ReviewerJurnalController::class, 'addComment'])->name('reviewer.add-comment');
     Route::post('/reviewer/journals/block/{block}', [ReviewerJurnalController::class, 'approveJournalBlock'])->name('reviewer.approve-journal-block');
-
 });
