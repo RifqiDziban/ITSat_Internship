@@ -56,39 +56,31 @@
         const form = this;
         const formData = new FormData(form);
 
-        fetch(form.action, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Accept': 'application/json'
-                },
-                body: formData
-            })
-            .then(response => {
-                if (!response.ok) {
-                    // validasi gagal
-                    return response.json().then(data => {
-                        throw data;
-                    });
-                }
-                return response.json();
-            })
-            .then(data => {
+        $.ajax({
+            url: form.action,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            },
+            success: function(response) {
                 Swal.fire({
                     icon: 'success',
                     title: 'Berhasil!',
-                    text: data.message,
+                    text: response.message,
                     timer: 2000,
                     showConfirmButton: false
                 }).then(() => {
                     window.location.href = "{{ route('users.index') }}";
                 });
-            })
-            .catch(error => {
-                // Kalau error validasi
+            },
+            error: function(xhr) {
                 let messages = '';
-                if (error.errors) {
-                    Object.values(error.errors).forEach(function(msgArray) {
+                if (xhr.responseJSON && xhr.responseJSON.errors) {
+                    Object.values(xhr.responseJSON.errors).forEach(function(msgArray) {
                         msgArray.forEach(function(msg) {
                             messages += msg + '<br>';
                         });
@@ -101,7 +93,8 @@
                     title: 'Gagal!',
                     html: messages
                 });
-            });
+            }
+        });
     });
 </script>
 @endsection

@@ -47,49 +47,52 @@
     </form>
 </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        document.getElementById('editUserForm').addEventListener('submit', function(e) {
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function() {
+        $('#editUserForm').on('submit', function(e) {
             e.preventDefault();
 
-            const form = e.target;
+            const form = this;
             const formData = new FormData(form);
 
-            fetch(form.action, {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                        'Accept': 'application/json',
-                    },
-                    body: formData,
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        return response.json().then(err => {
-                            throw err;
-                        });
-                    }
-                    return response.json();
-                })
-                .then(data => {
+            $.ajax({
+                url: form.action,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                success: function(response) {
                     Swal.fire({
                         icon: 'success',
                         title: 'Berhasil!',
-                        text: data.message,
+                        text: response.message,
                         timer: 2000,
                         showConfirmButton: false
                     }).then(() => {
                         window.location.href = "{{ route('users.index') }}";
                     });
-                })
-                .catch(error => {
-                    console.error(error);
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Terjadi kesalahan saat update data.';
+                    
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+
                     Swal.fire({
                         icon: 'error',
                         title: 'Gagal!',
-                        text: error.message || 'Terjadi kesalahan saat update data.',
+                        text: errorMessage
                     });
-                });
+                }
+            });
         });
-    </script>
+    });
+</script>
 @endsection

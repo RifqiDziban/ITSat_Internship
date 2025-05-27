@@ -13,20 +13,20 @@ class UserSeeder extends Seeder
 {
     DB::table('users')->insert([
         [
-            'name' => 'Admin',
+            'name' => 'Adminnnn',
             'email' => 'Admin@gmail.com',
             'email_verified_at' => now(),
-            'password' => Hash::make('12345'),
+            'password' => Hash::make('12345678'),
             'role' => 'admin',
             'remember_token' => Str::random(10),
             'created_at' => now(),
             'updated_at' => now(),
         ],
         [
-            'name' => 'imel',
-            'email' => 'imel@gmail.com',
+            'name' => 'user',
+            'email' => 'user@gmail.com',
             'email_verified_at' => now(),
-            'password' => Hash::make('0p0p0p0p0p'),
+            'password' => Hash::make('12345678'),
             'role' => 'user',
             'remember_token' => Str::random(10),
             'created_at' => now(),
@@ -34,5 +34,4 @@ class UserSeeder extends Seeder
         ],
     ]);
 }
-
 }

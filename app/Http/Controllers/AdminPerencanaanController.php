@@ -40,7 +40,7 @@ class AdminPerencanaanController extends Controller
     }
 
     $perencanaan->update([
-        'jobdesk' => json_encode($validated['jobdesk']), // Store as JSON
+        'jobdesk' => implode(', ', $validated['jobdesk']), // Store as JSON
         'tanggal_mulai' => $validated['start_date'],
         'tanggal_akhir' => $validated['end_date'],
         'fee' => $fee,

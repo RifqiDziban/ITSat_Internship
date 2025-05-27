@@ -41,7 +41,7 @@ class ReviewerPerencanaanController extends Controller
         }
 
         $perencanaan->update([
-            'jobdesk' => json_encode($validated['jobdesk']),
+            'jobdesk' => implode(', ', $validated['jobdesk']),
             'tanggal_mulai' => $validated['start_date'],
             'tanggal_akhir' => $validated['end_date'],
             'fee' => $fee,

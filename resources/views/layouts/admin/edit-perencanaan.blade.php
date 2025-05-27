@@ -21,7 +21,7 @@
                             'Web Developer', 'Mobile Developer', 'Data Science',
                             'Data Analyst', 'System Analyst', 'UI/UX'
                         ];
-                        $selectedJobdesks = $perencanaan->jobdesk ? json_decode($perencanaan->jobdesk) : [];
+                        $selectedJobdesks = $perencanaan->jobdesk ? explode(', ', $perencanaan->jobdesk) : [];
                     @endphp
 
                     @foreach ($jobdesks as $job)
