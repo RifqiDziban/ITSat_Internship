@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="Cache-Control" content="no-store" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internship ITsat</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    @vite('resources/css/app.css')
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="Cache-Control" content="no-store" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Internship ITsat</title>
+        <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/ITsat-Logo.png') }}">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        @vite('resources/css/app.css')
 
     <style>
         @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
@@ -53,22 +55,22 @@
 
     <aside class="relative bg-sidebar h-screen w-72 hidden sm:block shadow-xl">
         <div class="p-6">
-            <a href="{{ route('dashboard-user') }}" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">User</a>
+            <a href="{{ route('user-dashboard') }}" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">User</a>
             <button class="w-full bg-white cta-btn font-semibold py-2 mt-5 rounded-br-lg rounded-bl-lg rounded-tr-lg shadow-lg hover:shadow-xl hover:bg-gray-300 flex items-center justify-center">
                 <img src="{{ asset('assets/images/ITsat-Logo.png') }}" alt="Logo ITsat" class="w-10 h-10 mr-3">
                 Intern ITsat
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
-            <a href="{{ route('dashboard-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('user-dashboard') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
-            <a href="{{ route('profile-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('user-profile') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-user mr-3"></i>
                 Profil
             </a>
-            <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('user-perencanaan') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-table mr-3"></i>
                 Perencanaan
             </a>
@@ -80,10 +82,10 @@
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="{{ route('absensi-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('user-absensi') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-user-check mr-3"></i> Absensi
                     </a>
-                    <a href="{{ route('jurnal-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('user-jurnal-kegiatan') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                     </a>
                 </div>
@@ -96,10 +98,10 @@
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="{{ route('nilai-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('user-nilai') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-graduation-cap mr-3"></i> Nilai
                     </a>
-                    <a href="{{ route('sertifikat-user') }}" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('user-sertifikat') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-certificate mr-3"></i> Sertifikat
                     </a>
                 </div>
@@ -126,7 +128,7 @@
                         alt="Foto {{ auth()->user()->name }}">
                 </button>
                 <div x-show="isOpen" class="absolute right-0 w-40 bg-white rounded-lg shadow-lg py-2 mt-4 z-50">
-                    <a href="{{ route('profile-user') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-500 hover:text-white transition rounded-t-lg">
+                    <a href="{{ route('user-profile') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-500 hover:text-white transition rounded-t-lg">
                         <i class="fas fa-user mr-2"></i> Account
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
@@ -149,13 +151,13 @@
                 </button>
             </div>
             <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
-                <a href="{{ route('dashboard-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('user-dashboard') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
                 </a>
-                <a href="{{ route('profile-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('user-profile') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-user mr-3"></i> Profil
                 </a>
-                <a href="{{ route('perencanaan-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('user-perencanaan') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-table mr-3"></i> Perencanaan
                 </a>
                 <div x-data="{ open: false }">
@@ -166,14 +168,13 @@
                         <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                     </button>
                     <div x-show="open" class="pl-8">
-                        <a href="{{ route('absensi-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                        <a href="{{ route('user-absensi') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-user-check mr-3"></i> Absensi
                         </a>
-                        <a href="{{ route('jurnal-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                        <a href="{{ route('user-jurnal-kegiatan') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-book-open mr-3"></i> Jurnal Kegiatan
                         </a>
                     </div>
-
                 </div>
                 <div x-data="{ open: false }">
                     <button @click="open = !open" class="w-full flex items-center justify-between text-white py-2 pl-4 pr-6 nav-item focus:outline-none">
@@ -183,10 +184,10 @@
                         <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                     </button>
                     <div x-show="open" class="pl-8">
-                        <a href="{{ route('nilai-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                        <a href="{{ route('user-nilai') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-graduation-cap mr-3"></i> Nilai
                         </a>
-                        <a href="{{ route('sertifikat-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                        <a href="{{ route('user-sertifikat') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                             <i class="fas fa-certificate mr-3"></i> Sertifikat
                         </a>
                     </div>

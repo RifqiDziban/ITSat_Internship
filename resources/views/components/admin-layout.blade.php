@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="Cache-Control" content="no-store" />
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>Internship ITsat</title>
+        <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/ITsat-Logo.png') }}">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-    @vite('resources/css/app.css')
+        @vite('resources/css/app.css')
 
     <style>
         @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
@@ -56,14 +55,14 @@
 
     <aside class="relative bg-sidebar h-screen w-72 hidden sm:block shadow-xl">
         <div class="p-6">
-            <a href="{{ route('dashboard-admin') }}" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">Admin</a>
+            <a href="{{ route('admin-dashboard') }}" class="text-white text-3xl font-semibold uppercase hover:text-gray-300 flex items-center justify-center">Admin</a>
             <button class="w-full bg-white cta-btn font-semibold py-2 mt-5 rounded-br-lg rounded-bl-lg rounded-tr-lg shadow-lg hover:shadow-xl hover:bg-gray-300 flex items-center justify-center">
                 <img src="{{ asset('assets/images/ITsat-Logo.png') }}" alt="Logo ITsat" class="w-10 h-10 mr-3">
                 Intern ITsat
             </button>
         </div>
         <nav class="text-white text-base font-semibold pt-3">
-            <a href="{{ route('dashboard-admin') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('admin-dashboard') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-tachometer-alt mr-3"></i>
                 Dashboard
             </a>
@@ -72,7 +71,7 @@
                 Profil
             </a>
 
-            <a href="{{ route('daftar-perencanaan') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('admin-daftar-perencanaan') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-table mr-3"></i>
                 Daftar Perencanaan
             </a>
@@ -85,10 +84,10 @@
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-12">
-                    <a href="{{ route('data-absen-admin') }}" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('admin-daftar-absensi') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-user-check mr-3"></i>Daftar Absensi
                     </a>
-                    <a href="{{ route('jurnal-admin') }}" class="flex items-center text-white py-3 pl-6 nav-item">
+                    <a href="{{ route('admin-daftar-jurnal-kegiatan') }}" class="flex items-center text-white py-3 pl-6 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Daftar Jurnal Kegiatan
                     </a>
                 </div>
@@ -99,7 +98,7 @@
                 Penilaian
             </a>
 
-            <a href="{{ route('data-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+            <a href="{{ route('admin-daftar-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-users mr-3"></i>
                 Data Users
             </a>
@@ -150,14 +149,14 @@
         </div>
 
             <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
-                <a href="{{ route('dashboard-admin') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('admin-dashboard') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
                 </a>
                 <a href="{{ route('profile-admin') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-user mr-3"></i> Profil
                 </a>
 
-                <a href="{{ route('daftar-perencanaan') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('admin-daftar-perencanaan') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-table mr-3"></i> Daftar Perencanaan
                 </a>
 
@@ -169,10 +168,10 @@
                     <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
                 </button>
                 <div x-show="open" class="pl-8">
-                    <a href="{{ route('data-absen-admin') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                    <a href="{{ route('admin-daftar-absensi') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                         <i class="fas fa-user-check mr-3"></i> Daftar Absensi
                     </a>
-                    <a href="{{ route('jurnal-admin') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                    <a href="{{ route('admin-daftar-jurnal-kegiatan') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                         <i class="fas fa-book-open mr-3"></i> Daftar Jurnal Kegiatan
                     </a>
                 </div>
@@ -181,7 +180,7 @@
                 <a href="{{ route('admin.penilaian.index') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-chart-bar mr-3"></i> Penilaian
                 </a>
-                <a href="{{ route('data-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                <a href="{{ route('admin-daftar-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-users mr-3"></i>
                     Data Users
                 </a>
