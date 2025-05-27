@@ -1,70 +1,118 @@
 @extends('components.admin-layout')
 
 @section('content')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <div class="container mx-auto px-4 py-8">
-    <!-- Header -->
-    <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-800">Dashboard Admin</h1>
-        <p class="text-gray-600">Wellcome Back, {{ Auth::user()->name }}!</p>
+    <!-- Enhanced Header with Breadcrumb -->
+    <div class="mb-8 flex flex-col space-y-3">
+        <nav class="flex" aria-label="Breadcrumb">
+        </nav>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Dashboard Overview</h1>
+                <p class="text-gray-600 mt-1">Welcome back, <span class="font-medium text-[#B6252A]">{{ Auth::user()->name }}</span>!</p>
+            </div>
+        </div>
     </div>
 
-    <!-- Statistik Cards -->
+    <!-- Statistik Cards with Progress Indicators -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <!-- Total Users -->
-        <a href="{{ route('data-user') }}" class="transform hover:scale-105 transition-all duration-300">
-            <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 text-white">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-blue-100">Total Users</p>
-                        <p class="text-3xl font-bold mt-2">{{ $totalUsers ?? 0 }}</p>
+        <!-- Total Users Card -->
+        <a href="{{ route('data-user') }}" class="group transform hover:scale-[1.02] transition-all duration-300">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300 h-full">
+                <div class="p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-500">Total Users</span>
+                            <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalUsers ?? 0 }}</span>
+                            <span class="text-xs mt-2 flex items-center text-blue-600">
+                                <i class="fas fa-arrow-up mr-1"></i> 12% from last month
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-blue-50 text-blue-600">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
                     </div>
-                    <div class="p-3 bg-blue-400 bg-opacity-30 rounded-full">
-                        <i class="fas fa-users text-3xl"></i>
-                    </div>
-                </div>
-            </div>
-        </a>
-
-        <!-- Total Perencanaan -->
-        <a href="{{ route('daftar-perencanaan') }}" class="transform hover:scale-105 transition-all duration-300">
-            <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg shadow-lg p-6 text-white">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-green-100">Total Perencanaan</p>
-                        <p class="text-3xl font-bold mt-2">{{ $totalPerencanaan ?? 0 }}</p>
-                    </div>
-                    <div class="p-3 bg-green-400 bg-opacity-30 rounded-full">
-                        <i class="fas fa-tasks text-3xl"></i>
+                    <div class="mt-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 75%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </a>
 
-        <!-- Total Absensi -->
-        <a href="{{ route('data-absen-admin') }}" class="transform hover:scale-105 transition-all duration-300">
-            <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg shadow-lg p-6 text-white">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-yellow-100">Total Absensi</p>
-                        <p class="text-3xl font-bold mt-2">{{ $totalAbsensi ?? 0 }}</p>
+        <!-- Total Perencanaan Card -->
+        <a href="{{ route('daftar-perencanaan') }}" class="group transform hover:scale-[1.02] transition-all duration-300">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300 h-full">
+                <div class="p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-500">Total Planning</span>
+                            <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalPerencanaan ?? 0 }}</span>
+                            <span class="text-xs mt-2 flex items-center text-green-600">
+                                <i class="fas fa-arrow-up mr-1"></i> 8% from last month
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-green-50 text-green-600">
+                            <i class="fas fa-tasks text-xl"></i>
+                        </div>
                     </div>
-                    <div class="p-3 bg-yellow-400 bg-opacity-30 rounded-full">
-                        <i class="fas fa-user-check text-3xl"></i>
+                    <div class="mt-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: 60%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </a>
 
-        <!-- Total Jurnal -->
-        <a href="{{ route('jurnal-admin') }}" class="transform hover:scale-105 transition-all duration-300">
-            <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-lg p-6 text-white">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-purple-100">Total Jurnal</p>
-                        <p class="text-3xl font-bold mt-2">{{ $totalJurnal ?? 0 }}</p>
+        <!-- Total Absensi Card -->
+        <a href="{{ route('data-absen-admin') }}" class="group transform hover:scale-[1.02] transition-all duration-300">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300 h-full">
+                <div class="p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-500">Total Attendance</span>
+                            <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalAbsensi ?? 0 }}</span>
+                            <span class="text-xs mt-2 flex items-center text-yellow-600">
+                                <i class="fas fa-arrow-down mr-1"></i> 3% from last month
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-yellow-50 text-yellow-600">
+                            <i class="fas fa-user-check text-xl"></i>
+                        </div>
                     </div>
-                    <div class="p-3 bg-purple-400 bg-opacity-30 rounded-full">
-                        <i class="fas fa-book text-3xl"></i>
+                    <div class="mt-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-yellow-500 h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Total Jurnal Card -->
+        <a href="{{ route('jurnal-admin') }}" class="group transform hover:scale-[1.02] transition-all duration-300">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300 h-full">
+                <div class="p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-500">Total Journals</span>
+                            <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalJurnal ?? 0 }}</span>
+                            <span class="text-xs mt-2 flex items-center text-purple-600">
+                                <i class="fas fa-arrow-up mr-1"></i> 20% from last month
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-purple-50 text-purple-600">
+                            <i class="fas fa-book text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -109,7 +157,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="overflow-x-auto -mx-4 sm:mx-0">
             <div class="inline-block min-w-full align-middle">
                 <table class="min-w-full table-auto">
@@ -118,7 +166,7 @@
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mahasiswa</th>
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jobdesc</th>
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Periode</th>
-                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -128,8 +176,8 @@
                                 <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
                                         <div class="flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10">
-                                            <img class="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover" 
-                                                 src="{{ $activity->photo_profile ? asset('storage/' . $activity->photo_profile) : 'https://via.placeholder.com/40' }}" 
+                                            <img class="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover"
+                                                 src="{{ $activity->photo_profile ? asset('storage/' . $activity->photo_profile) : 'https://via.placeholder.com/40' }}"
                                                  alt="{{ $activity->user_name }}">
                                         </div>
                                         <div class="ml-3 sm:ml-4">
@@ -144,11 +192,10 @@
                                 </td>
                                 <td class="px-4 sm:px-6 py-4">
                                     <div class="text-sm text-gray-900">{{ $activity->title }}</div>
-                                    <div class="text-xs sm:text-sm text-gray-500">{{ Str::limit($activity->description, 50) }}</div>
                                 </td>
                                 <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                     <div class="text-xs sm:text-sm text-gray-900">
-                                        {{ \Carbon\Carbon::parse($activity->tanggal_mulai)->format('d M Y') }} - 
+                                        {{ \Carbon\Carbon::parse($activity->tanggal_mulai)->format('d M Y') }} -
                                         {{ \Carbon\Carbon::parse($activity->tanggal_akhir)->format('d M Y') }}
                                     </div>
                                 </td>
@@ -173,7 +220,7 @@
                 </table>
             </div>
         </div>
-        
+
         <!-- Pagination -->
         @if(isset($recentActivities) && $recentActivities->hasPages())
         <div class="mt-4 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
@@ -189,7 +236,7 @@
 
     <!-- Modal User Profile -->
     <div id="userProfileModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
-        <div class="relative top-20 mx-auto p-4 sm:p-5 border w-11/12 sm:w-96 shadow-lg rounded-md bg-white">
+        <div class="relative top-20 mx-auto p-4 sm:p-5 border w-11/12 sm:w-3/4 lg:w-2/3 shadow-lg rounded-md bg-white">
             <div class="mt-3">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-medium text-gray-900">Detail Profil Mahasiswa</h3>
@@ -197,30 +244,94 @@
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-                <div class="mt-2 px-4 sm:px-7 py-3">
-                    <div class="flex justify-center mb-4">
-                        <img id="modalProfileImage" src="" alt="Profile Photo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover">
+                <div class="mt-2">
+                    <!-- Profile Image Section -->
+                    <div class="bg-gray-200 p-8">
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <div class="relative group">
+                                <img id="modalProfileImage" src="" alt="Profile Photo"
+                                    class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white shadow-lg">
+                            </div>
+                        </div>
                     </div>
-                    <div class="space-y-3">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
-                            <p id="modalName" class="mt-1 text-sm text-gray-900"></p>
+
+                    <!-- Form Fields Section -->
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Personal Information -->
+                            <div class="space-y-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Pribadi</h2>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
+                                    <p id="modalName" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Email</label>
+                                    <p id="modalEmail" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Asal Kampus</label>
+                                    <p id="modalKampus" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Jurusan</label>
+                                    <p id="modalJurusan" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Semester</label>
+                                    <p id="modalSemester" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
+                                    <p id="modalPhone" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="space-y-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Tambahan</h2>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
+                                    <p id="modalTempatLahir" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
+                                    <p id="modalTanggalLahir" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Alamat</label>
+                                    <p id="modalAddress" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
+                                    <p id="modalGender" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Email</label>
-                            <p id="modalEmail" class="mt-1 text-sm text-gray-900"></p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Asal Kampus</label>
-                            <p id="modalKampus" class="mt-1 text-sm text-gray-900"></p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">No. Handphone</label>
-                            <p id="modalPhone" class="mt-1 text-sm text-gray-900"></p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Alamat</label>
-                            <p id="modalAddress" class="mt-1 text-sm text-gray-900"></p>
+
+                        <!-- KTP Section -->
+                        <div id="ktpSection" class="mt-8 bg-gray-50 p-6 rounded-xl hidden">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">KTP</h2>
+                            <div class="flex items-center">
+                                <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                                <div class="ml-2">
+                                    <a id="ktpLink" href="#" target="_blank" class="text-blue-600 hover:underline">
+                                        Lihat KTP
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -243,16 +354,107 @@
             }
         });
 
-        // User Profile Modal Functions
         function showUserProfile(userId) {
-            // Here you would typically fetch user data via AJAX
-            // For now, we'll just show the modal
-            document.getElementById('userProfileModal').classList.remove('hidden');
-        }
+        // Show loading state
+        const modal = document.getElementById('userProfileModal');
+        modal.classList.remove('hidden');
+
+        // Set placeholder while loading
+        document.getElementById('modalProfileImage').src = 'https://via.placeholder.com/150';
+        document.querySelectorAll('#userProfileModal p').forEach(el => {
+            el.textContent = 'Memuat...';
+        });
+
+        // Show loading spinner
+        const swalInstance = Swal.fire({
+            title: 'Memuat data...',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        fetch(`/dashboard/profile/${userId}`, {
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            swalInstance.close();
+
+            console.log('Profile data:', data); // Debug log
+
+            if (!data.success) {
+                throw new Error(data.message || 'Gagal memuat data profil');
+            }
+
+            // Set data ke modal
+            const user = data.data.user;
+            const profile = data.data.profile;
+
+            document.getElementById('modalProfileImage').src = user.photo_profile;
+            document.getElementById('modalName').textContent = user.name;
+            document.getElementById('modalEmail').textContent = user.email;
+
+            // Set profile data
+            document.getElementById('modalKampus').textContent = profile.asal_kampus;
+            document.getElementById('modalJurusan').textContent = profile.jurusan;
+            document.getElementById('modalSemester').textContent = profile.semester;
+            document.getElementById('modalPhone').textContent = profile.no_handphone;
+            document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
+            document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
+            document.getElementById('modalAddress').textContent = profile.alamat;
+            document.getElementById('modalGender').textContent = profile.gender;
+
+            // Handle KTP
+            const ktpSection = document.getElementById('ktpSection');
+            const ktpLink = document.getElementById('ktpLink');
+            if (profile.ktp_path) {
+                ktpSection.classList.remove('hidden');
+                ktpLink.href = profile.ktp_path;
+            } else {
+                ktpSection.classList.add('hidden');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            swalInstance.close();
+
+            // Tampilkan error di modal
+            document.getElementById('modalName').textContent = 'Error';
+            document.getElementById('modalEmail').textContent = error.message;
+
+            // Set default untuk field lainnya
+            document.querySelectorAll('#userProfileModal p:not(#modalName):not(#modalEmail)').forEach(el => {
+                el.textContent = '-';
+            });
+
+            Swal.fire({
+                title: 'Error!',
+                text: error.message,
+                icon: 'error'
+            });
+        });
+    }
 
         function closeUserProfile() {
             document.getElementById('userProfileModal').classList.add('hidden');
         }
+
+        // Search functionality
+        document.querySelector('input[type="text"]').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                // Implement search functionality here
+                console.log('Search for:', this.value);
+            }
+        });
     </script>
 </div>
 @endsection

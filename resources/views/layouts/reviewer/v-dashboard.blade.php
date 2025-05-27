@@ -1,12 +1,14 @@
 @extends('components.reviewer-layout')
 
 @section('content')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-gray-800 flex items-center">
             Dashboard
         </h1>
-        <p class="text-gray-600">Wellcome, {{ Auth::user()->name }}!</p>
+        <p class="text-gray-600">Welcome, {{ Auth::user()->name }}!</p>
     </div>
 
     <div class="mb-8 bg-[#1C2938] p-6 rounded-lg shadow-md">
@@ -15,14 +17,15 @@
         </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         <a href="{{ route('reviewer.daftar-perencanaan') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-green-100 text-green-500">
-                    <i class="fas fa-eye text-2xl"></i>
+                    <i class="fas fa-tasks text-2xl"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-gray-800 font-semibold">Lihat Daftar Perencanaan</p>
+                    <p class="text-gray-800 font-semibold">Total Perencanaan</p>
+                    <p class="text-2xl font-bold mt-1">{{ $totalPerencanaan ?? 0 }}</p>
                 </div>
             </div>
         </a>
@@ -30,11 +33,11 @@
         <a href="{{ route('data-absen-reviewer') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-yellow-100 text-yellow-500">
-                    <i class="fas fa-plus text-2xl"></i>
+                    <i class="fas fa-user-check text-2xl"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-gray-800 font-semibold">Lihat Absensi</p>
-                    <p class="text-gray-500 text-sm">Monitoring kehadiran anak magang</p>
+                    <p class="text-gray-800 font-semibold">Total Absensi</p>
+                    <p class="text-2xl font-bold mt-1">{{ $totalAbsensi ?? 0 }}</p>
                 </div>
             </div>
         </a>
@@ -42,29 +45,17 @@
         <a href="{{ route('v-daftar-jurnal') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-purple-100 text-purple-500">
-                    <i class="fas fa-plus text-2xl"></i>
+                    <i class="fas fa-book text-2xl"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-gray-800 font-semibold">Lihat Jurnal Kegiatan</p>
-                    <p class="text-gray-500 text-sm">Monitoring kegiatan anak magang</p>
-                </div>
-            </div>
-        </a>
-
-        <a href="{{ route('reviewer-profile') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-            <div class="flex items-center">
-                <div class="p-3 rounded-full bg-blue-100 text-blue-500">
-                    <i class="fas fa-user-edit text-2xl"></i>
-                </div>
-                <div class="ml-4">
-                    <p class="text-gray-800 font-semibold">Edit Profile</p>
-                    <p class="text-gray-500 text-sm">Update informasi pribadi</p>
+                    <p class="text-gray-800 font-semibold">Total Jurnal</p>
+                    <p class="text-2xl font-bold mt-1">{{ $totalJurnal ?? 0 }}</p>
                 </div>
             </div>
         </a>
     </div>
 
-  <!-- Recent Activities -->
+    <!-- Recent Activities -->
     <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-4 sm:space-y-0">
             <h2 class="text-xl font-semibold text-gray-800">Informasi Intern</h2>
@@ -111,7 +102,7 @@
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mahasiswa</th>
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jobdesc</th>
                             <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Periode</th>
-                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -182,7 +173,7 @@
 
     <!-- Modal User Profile -->
     <div id="userProfileModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
-        <div class="relative top-20 mx-auto p-4 sm:p-5 border w-11/12 sm:w-96 shadow-lg rounded-md bg-white">
+        <div class="relative top-20 mx-auto p-4 sm:p-5 border w-11/12 sm:w-3/4 lg:w-2/3 shadow-lg rounded-md bg-white">
             <div class="mt-3">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-medium text-gray-900">Detail Profil Mahasiswa</h3>
@@ -190,30 +181,94 @@
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-                <div class="mt-2 px-4 sm:px-7 py-3">
-                    <div class="flex justify-center mb-4">
-                        <img id="modalProfileImage" src="" alt="Profile Photo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover">
+                <div class="mt-2">
+                    <!-- Profile Image Section -->
+                    <div class="bg-gray-200 p-8">
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <div class="relative group">
+                                <img id="modalProfileImage" src="" alt="Profile Photo"
+                                    class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white shadow-lg">
+                            </div>
+                        </div>
                     </div>
-                    <div class="space-y-3">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
-                            <p id="modalName" class="mt-1 text-sm text-gray-900"></p>
+
+                    <!-- Form Fields Section -->
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Personal Information -->
+                            <div class="space-y-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Pribadi</h2>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
+                                    <p id="modalName" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Email</label>
+                                    <p id="modalEmail" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Asal Kampus</label>
+                                    <p id="modalKampus" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Jurusan</label>
+                                    <p id="modalJurusan" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Semester</label>
+                                    <p id="modalSemester" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
+                                    <p id="modalPhone" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="space-y-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Tambahan</h2>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
+                                    <p id="modalTempatLahir" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
+                                    <p id="modalTanggalLahir" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Alamat</label>
+                                    <p id="modalAddress" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
+                                    <p id="modalGender" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Email</label>
-                            <p id="modalEmail" class="mt-1 text-sm text-gray-900"></p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Asal Kampus</label>
-                            <p id="modalKampus" class="mt-1 text-sm text-gray-900"></p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">No. Handphone</label>
-                            <p id="modalPhone" class="mt-1 text-sm text-gray-900"></p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Alamat</label>
-                            <p id="modalAddress" class="mt-1 text-sm text-gray-900"></p>
+
+                        <!-- KTP Section -->
+                        <div id="ktpSection" class="mt-8 bg-gray-50 p-6 rounded-xl hidden">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">KTP</h2>
+                            <div class="flex items-center">
+                                <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                                <div class="ml-2">
+                                    <a id="ktpLink" href="#" target="_blank" class="text-blue-600 hover:underline">
+                                        Lihat KTP
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -221,5 +276,108 @@
         </div>
     </div>
 
+    <script>
+        // Toggle Filter Dropdown
+        document.getElementById('filterButton').addEventListener('click', function() {
+            document.getElementById('filterDropdown').classList.toggle('hidden');
+        });
+
+        // Close Filter Dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const filterDropdown = document.getElementById('filterDropdown');
+            const filterButton = document.getElementById('filterButton');
+            if (!filterButton.contains(event.target) && !filterDropdown.contains(event.target)) {
+                filterDropdown.classList.add('hidden');
+            }
+        });
+
+function showUserProfile(userId) {
+    const modal = document.getElementById('userProfileModal');
+    modal.classList.remove('hidden');
+
+    // Gunakan placeholder lokal
+    document.getElementById('modalProfileImage').src = '{{ asset('images/loading.gif') }}';
+
+    Swal.fire({
+        title: 'Memuat data...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+    });
+
+    // Gunakan route name dengan helper Laravel
+    fetch(`{{ route('reviewer.dashboard.profile', '') }}/${userId}`, {
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        Swal.close();
+
+        if (!data.success) throw new Error(data.message || 'Gagal memuat data profil');
+
+        // Update modal dengan data
+        const { user, profile } = data.data;
+        document.getElementById('modalProfileImage').src = user.photo_profile;
+        document.getElementById('modalName').textContent = user.name;
+        document.getElementById('modalEmail').textContent = user.email;
+
+        // Set profile data
+        document.getElementById('modalKampus').textContent = profile.asal_kampus;
+        document.getElementById('modalJurusan').textContent = profile.jurusan;
+        document.getElementById('modalSemester').textContent = profile.semester;
+        document.getElementById('modalPhone').textContent = profile.no_handphone;
+        document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
+        document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
+        document.getElementById('modalAddress').textContent = profile.alamat;
+        document.getElementById('modalGender').textContent = profile.gender;
+
+        // Handle KTP
+        const ktpSection = document.getElementById('ktpSection');
+        const ktpLink = document.getElementById('ktpLink');
+        if (profile.ktp_path) {
+            ktpSection.classList.remove('hidden');
+            ktpLink.href = profile.ktp_path;
+        } else {
+            ktpSection.classList.add('hidden');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        swalInstance.close();
+
+        // Tampilkan error di modal
+        document.getElementById('modalName').textContent = 'Error';
+        document.getElementById('modalEmail').textContent = error.message;
+
+        // Set default untuk field lainnya
+        document.querySelectorAll('#userProfileModal p:not(#modalName):not(#modalEmail)').forEach(el => {
+            el.textContent = '-';
+        });
+
+        Swal.fire({
+            title: 'Error!',
+            text: error.message,
+            icon: 'error'
+        });
+    });
+}
+
+        function closeUserProfile() {
+            document.getElementById('userProfileModal').classList.add('hidden');
+        }
+
+        // Search functionality
+        document.querySelector('input[type="text"]').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                // Implement search functionality here
+                console.log('Search for:', this.value);
+            }
+        });
+    </script>
 </div>
 @endsection
