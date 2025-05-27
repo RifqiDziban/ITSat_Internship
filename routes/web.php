@@ -64,6 +64,7 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin', fn() => view('layouts.admin.dashboard-admin'))->name('admin');
 
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard-admin');
+    Route::get('/dashboard/profile/{userId}', [AdminDashboardController::class, 'showProfile'])->name('dashboard.profile');
 
     Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
     Route::post('/admin/profile/store', [AdminProfileController::class, 'store'])->name('profile-admin.store');
@@ -101,6 +102,7 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::get('/reviewer', fn() => view('layouts.reviewer.v-dashboard'))->name('reviewer');
 
     Route::get('/reviewer/dashboard', [ReviewerDashboardController::class, 'index'])->name('v-dashboard');
+    Route::get('/reviewer/dashboard/profile/{userId}', [ReviewerDashboardController::class, 'showProfile'])->name('reviewer.dashboard.profile');
 
     Route::get('/reviewer/profile', [ReviewerProfileController::class, 'update'])->name('reviewer-profile');
     Route::post('/reviewer/profile/store', [ReviewerProfileController::class, 'store'])->name('reviewer-profile.store');
