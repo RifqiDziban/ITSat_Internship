@@ -8,7 +8,7 @@
         <h1 class="text-2xl font-bold text-gray-800 flex items-center">
             Dashboard
         </h1>
-        <p class="text-gray-600">Welcome, {{ Auth::user()->name }}!</p>
+        <p class="text-gray-600 mt-1">Welcome Back, <span class="font-medium text-[#B6252A]">{{ Auth::user()->name }}</span>!</p>
     </div>
 
     <div class="mb-8 bg-[#1C2938] p-6 rounded-lg shadow-md">
