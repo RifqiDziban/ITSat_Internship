@@ -92,14 +92,6 @@
                         @enderror
                     </div>
 
-                    <div class="form-group">
-                        <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
-                        <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
-                        @error('no_handphone')
-                            <span class="text-red-500 text-sm">{{ $message }}</span>
-                        @enderror
-                    </div>
                 </div>
 
                 <!-- Additional Information -->
@@ -144,6 +136,15 @@
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
+
+                    <div class="form-group">
+                        <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
+                        <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                        @error('no_handphone')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
             </div>
 
@@ -154,21 +155,29 @@
                 @if($profile->ktp_path)
                 <div class="mb-4">
                     <p class="text-sm font-medium text-gray-700 mb-2">KTP yang sudah diupload:</p>
-                    <div class="flex items-center">
-                        <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                        <div class="ml-2">
-                            <a href="{{ Storage::url($profile->ktp_path) }}" target="_blank" class="text-blue-600 hover:underline">
-                                Lihat KTP
-                            </a>
-                            <p class="text-xs text-gray-500">{{ basename($profile->ktp_path) }}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            <div class="ml-2">
+                                <a href="{{ Storage::url($profile->ktp_path) }}" target="_blank" class="text-blue-600 hover:underline">
+                                    Lihat KTP
+                                </a>
+                                <p class="text-xs text-gray-500">{{ basename($profile->ktp_path) }}</p>
+                            </div>
                         </div>
+                        <button type="button" id="hapusKtp" class="text-red-600 hover:text-red-800 flex items-center">
+                            <svg class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            Hapus KTP
+                        </button>
                     </div>
                 </div>
                 @endif
 
-                <div id="ktp-upload-container" class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-400 transition-colors duration-300">
+                <div id="ktp-upload-container" class="{{ $profile->ktp_path ? 'hidden' : 'block' }} border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-400 transition-colors duration-300">
                     <div id="ktp-dropzone" class="space-y-2">
                         <svg id="ktp-upload-icon" class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                             <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -363,8 +372,51 @@ $(document).ready(function () {
         const k = 1024;
         const sizes = ['Bytes', 'KB', 'MB', 'GB'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2) + ' ' + sizes[i];
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2) + ' ' + sizes[i]);
     }
+
+    // Handle KTP deletion
+    $('#hapusKtp').on('click', function() {
+        Swal.fire({
+            title: 'Apakah Anda yakin?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/profile/delete-ktp',
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        Swal.fire({
+                            title: 'Berhasil!',
+                            text: 'KTP berhasil dihapus.',
+                            icon: 'success',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'Oke'
+                        }).then(() => {
+                            window.location.reload();
+                        });
+                    },
+                    error: function() {
+                        Swal.fire({
+                            title: 'Gagal!',
+                            text: 'Terjadi kesalahan saat menghapus KTP.',
+                            icon: 'error',
+                            confirmButtonColor: '#dc2626',
+                            confirmButtonText: 'Tutup'
+                        });
+                    }
+                });
+            }
+        });
+    });
 });
 </script>
 @endsection

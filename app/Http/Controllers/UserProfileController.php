@@ -90,7 +90,6 @@ class UserProfileController extends Controller
             DB::commit();
 
             return redirect()->route('profile-user')->with('success', 'Profil berhasil diperbarui');
-
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Gagal memperbarui profil: ' . $e->getMessage());

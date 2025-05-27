@@ -34,11 +34,6 @@ class Profile extends Model
         return $this->belongsTo(Absensi::class);
     }
 
-    public function komentar()
-    {
-        return $this->hasMany(Komentar::class);
-    }
-
     public function jurnal()
     {
         return $this->hasMany(Jurnal::class);
