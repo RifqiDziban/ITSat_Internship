@@ -66,6 +66,12 @@
                     </div>
 
                     <div class="form-group">
+                        <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
+                        <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                    </div>
+
+                    <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Asal Kampus</label>
                         <input type="text" name="asal_kampus" value="{{ old('asal_kampus', $profile->asal_kampus) }}"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
@@ -129,13 +135,10 @@
                             @enderror
                     </div>
 
-                    <div class="form-group">
+                    <div class="mt-4">
                         <label class="block text-gray-700 font-medium mb-2">Alamat</label>
                         <textarea name="alamat" rows="3"
                             class="w-full px-4 py-9 rounded-lg border border-gray-400 transition-all duration-300">{{ old('alamat', $profile->alamat) }}</textarea>
-                        @error('alamat')
-                            <span class="text-red-500 text-sm">{{ $message }}</span>
-                        @enderror
                     </div>
                 </div>
             </div>

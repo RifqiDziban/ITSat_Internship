@@ -15,7 +15,7 @@ class UserAbsensiController extends Controller
         $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
         if (!$perencanaan) {
-            return view('layouts.user.absensi-user', [
+            return view('layouts.user.user-absensi', [
                 'message' => 'Lengkapi perencanaan terlebih dahulu untuk mengakses menu ini',
                 'absensis' => collect() // Empty collection
             ]);

@@ -129,7 +129,7 @@
                                 confirmButtonText: 'Oke',
                                 timerProgressBar: true
                             }).then(() => {
-                                window.location.href = '{{ route("jurnal-user") }}';
+                                window.location.href = '{{ route("user-jurnal-kegiatan") }}';
                             });
                         },
                         error: function (xhr) {
