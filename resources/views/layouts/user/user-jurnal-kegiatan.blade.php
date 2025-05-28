@@ -82,7 +82,7 @@
                                 </td>
                             <td class="py-3 px-6 text-center">
                                 @if ($jurnal['action'] == 'Isi')
-                                    <a href="{{ route('user-jurna-kegiatanl.add', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
+                                    <a href="{{ route('user-jurnal-kegiatan.add', ['id' => $jurnal['perencanaan_id'], 'pekan' => $jurnal['pekan_ke']]) }}"
                                         class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Isi</a>
                                 @elseif ($jurnal['action'] == 'Edit')
                                     @if($jurnal['status'] === 'rejected')

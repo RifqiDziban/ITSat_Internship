@@ -163,7 +163,7 @@
                             confirmButtonText: 'Oke',
                             timerProgressBar: true
                         }).then(() => {
-                            window.location.href = '{{ route("perencanaan-user") }}';
+                            window.location.href = '{{ route("user-perencanaan") }}';
                         });
                     },
                     error: function () {
