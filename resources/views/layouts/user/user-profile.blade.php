@@ -93,7 +93,7 @@
                     </div>
 
                 </div>
-                
+
                 <!-- Additional Information -->
                 <div class="space-y-3">
                     <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Tambahan</h2>
@@ -116,7 +116,7 @@
                         @enderror
                     </div>
 
-                    
+
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
                         <select name="gender"
@@ -128,10 +128,10 @@
                         <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                     </div>
-                
+
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Alamat</label>
-                        <textarea name="alamat" rows="3" 
+                        <textarea name="alamat" rows="3"
                             class="w-full px-4 py-9 rounded-lg border border-gray-400 transition-all duration-300">{{ old('alamat', $profile->alamat) }}</textarea>
                         @error('alamat')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
