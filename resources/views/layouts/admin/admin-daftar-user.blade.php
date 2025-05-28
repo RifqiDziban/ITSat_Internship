@@ -45,8 +45,8 @@
     <div class="overflow-x-auto bg-white rounded-lg shadow">
         <div class="max-h-[600px] overflow-y-auto">
             <table class="w-full table-auto">
-                <thead>
-                    <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                <thead class="bg-gray-200 sticky top-0 z-10">
+                    <tr class="text-gray-600 uppercase text-sm leading-normal">
                         <th class="py-3 px-6 text-left">No</th>
                         <th class="py-3 px-6 text-left">Name</th>
                         <th class="py-3 px-6 text-left">Email</th>

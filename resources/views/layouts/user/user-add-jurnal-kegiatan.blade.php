@@ -123,7 +123,7 @@
                         success: function (response) {
                             Swal.fire({
                                 title: 'Berhasil!',
-                                text: isEdit ? 'Jurnal berhasil diperbarui' : 'Jurnal berhasil ditambahkan',
+                                text: isEdit ? 'Jurnal kegiatan berhasil diperbarui' : 'Jurnal kegiatan berhasil ditambahkan',
                                 icon: 'success',
                                 confirmButtonColor: '#2563eb',
                                 confirmButtonText: 'Oke',

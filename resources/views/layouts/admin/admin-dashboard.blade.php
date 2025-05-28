@@ -19,7 +19,6 @@
                             <span class="text-sm font-medium text-gray-500">Total Users</span>
                             <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalUsers ?? 0 }}</span>
                             <span class="text-xs mt-2 flex items-center text-blue-600">
-                                <i class="fas fa-arrow-up mr-1"></i> 12% from last month
                             </span>
                         </div>
                         <div class="p-3 rounded-lg bg-blue-50 text-blue-600">
@@ -44,7 +43,6 @@
                             <span class="text-sm font-medium text-gray-500">Total Perencanaan</span>
                             <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalPerencanaan ?? 0 }}</span>
                             <span class="text-xs mt-2 flex items-center text-green-600">
-                                <i class="fas fa-arrow-up mr-1"></i> 8% from last month
                             </span>
                         </div>
                         <div class="p-3 rounded-lg bg-green-50 text-green-600">
@@ -69,7 +67,6 @@
                             <span class="text-sm font-medium text-gray-500">Total Absensi</span>
                             <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalAbsensi ?? 0 }}</span>
                             <span class="text-xs mt-2 flex items-center text-yellow-600">
-                                <i class="fas fa-arrow-down mr-1"></i> 3% from last month
                             </span>
                         </div>
                         <div class="p-3 rounded-lg bg-yellow-50 text-yellow-600">
@@ -94,7 +91,6 @@
                             <span class="text-sm font-medium text-gray-500">Total Jurnal Kegiatan</span>
                             <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalJurnal ?? 0 }}</span>
                             <span class="text-xs mt-2 flex items-center text-purple-600">
-                                <i class="fas fa-arrow-up mr-1"></i> 20% from last month
                             </span>
                         </div>
                         <div class="p-3 rounded-lg bg-purple-50 text-purple-600">
@@ -144,8 +140,15 @@
                 </div>
                 <!-- Search -->
                 <div class="relative w-full sm:w-auto">
-                    <input type="text" placeholder="Cari mahasiswa..." class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent">
-                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    <input type="text" 
+                                placeholder="Cari Mahasiswa" 
+                                class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
+                                id="searchInput">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
                 </div>
             </div>
         </div>
@@ -215,19 +218,22 @@
 
             <!-- Pagination -->
             @if(isset($recentActivities) && $recentActivities->hasPages())
-            <div class="mt-4 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
-                <div class="text-xs sm:text-sm text-gray-500">
-                    Menampilkan {{ $recentActivities->firstItem() ?? 0 }} - {{ $recentActivities->lastItem() ?? 0 }} dari {{ $recentActivities->total() ?? 0 }} data
+            <div class="mt-6 border-t border-gray-200 pt-4">
+                <div class="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+                    <div class="text-sm text-gray-500">
+                        Menampilkan {{ $recentActivities->firstItem() ?? 0 }} - {{ $recentActivities->lastItem() ?? 0 }} dari {{ $recentActivities->total() ?? 0 }} data
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        {{ $recentActivities->links('pagination::tailwind') }}
+                    </div>
+                </div>
             </div>
-            <div class="flex space-x-2">
-                {{ $recentActivities->links() }}
-            </div>
+            @endif
         </div>
-        @endif
     </div>
     
     <!-- Modal User Profile -->
-    <div id="userProfileModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
+    <div id="userProfileModal" class="fixed inset-0 hidden overflow-y-auto h-full w-full">
         <div class="relative top-20 mx-auto p-4 sm:p-5 border w-11/12 sm:w-3/4 lg:w-2/3 shadow-lg rounded-md bg-white">
             <div class="mt-3">
                 <div class="flex justify-between items-center mb-4">
@@ -237,93 +243,63 @@
                     </button>
                 </div>
                 <div class="mt-2">
-                    <!-- Profile Image Section -->
-                    <div class="bg-gray-200 p-8">
-                        <div class="flex flex-col sm:flex-row items-center gap-6">
-                            <div class="relative group">
-                                <img id="modalProfileImage" src="" alt="Profile Photo"
-                                class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white shadow-lg">
+                    <!-- Information Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div>
+                                <span class="text-sm text-gray-500">Nama Lengkap</span>
+                                <p id="modalName" class="text-gray-800"></p>
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-sm text-gray-500">Email</span>
+                                <p id="modalEmail" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Asal Kampus</span>
+                                <p id="modalKampus" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Jurusan</span>
+                                <p id="modalJurusan" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Semester</span>
+                                <p id="modalSemester" class="text-gray-800"></p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <span class="text-sm text-gray-500">Tempat Lahir</span>
+                                <p id="modalTempatLahir" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Tanggal Lahir</span>
+                                <p id="modalTanggalLahir" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Jenis Kelamin</span>
+                                <p id="modalGender" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">No Handphone</span>
+                                <p id="modalPhone" class="text-gray-800"></p>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Alamat</span>
+                                <p id="modalAddress" class="text-gray-800"></p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Form Fields Section -->
-                    <div class="p-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <!-- Personal Information -->
-                            <div class="space-y-6">
-                                <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Pribadi</h2>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
-                                    <p id="modalName" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Email</label>
-                                    <p id="modalEmail" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Asal Kampus</label>
-                                    <p id="modalKampus" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Jurusan</label>
-                                    <p id="modalJurusan" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Semester</label>
-                                    <p id="modalSemester" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
-                                    <p id="modalPhone" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                            </div>
-
-                            <!-- Additional Information -->
-                            <div class="space-y-6">
-                                <h2 class="text-xl font-semibold text-gray-800 mb-4">Informasi Tambahan</h2>
-
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
-                                    <p id="modalTempatLahir" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
-                                    <p id="modalTanggalLahir" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Alamat</label>
-                                    <p id="modalAddress" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
-                                    <p id="modalGender" class="w-full px-4 py-3 rounded-lg border border-gray-400 bg-gray-50"></p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- KTP Section -->
-                        <div id="ktpSection" class="mt-8 bg-gray-50 p-6 rounded-xl hidden">
-                            <h2 class="text-xl font-semibold text-gray-800 mb-4">KTP</h2>
-                            <div class="flex items-center">
-                                <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                </svg>
-                                <div class="ml-2">
-                                    <a id="ktpLink" href="#" target="_blank" class="text-blue-600 hover:underline">
-                                        Lihat KTP
-                                    </a>
-                                </div>
-                            </div>
+                    <!-- KTP Section -->
+                    <div id="ktpSection" class="mt-4 pt-4 border-t border-gray-200 hidden">
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <a id="ktpDownload" href="#" download class="ml-2 text-red-600 hover:underline">
+                                Unduh KTP
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -348,94 +324,74 @@
         });
 
         function showUserProfile(userId) {
-        // Show loading state
-        const modal = document.getElementById('userProfileModal');
-        modal.classList.remove('hidden');
+            // Show modal
+            const modal = document.getElementById('userProfileModal');
+            modal.classList.remove('hidden');
 
-        // Set placeholder while loading
-        document.getElementById('modalProfileImage').src = 'https://via.placeholder.com/150';
-        document.querySelectorAll('#userProfileModal p').forEach(el => {
-            el.textContent = 'Memuat...';
-        });
-
-        // Show loading spinner
-        const swalInstance = Swal.fire({
-            title: 'Memuat data...',
-            allowOutsideClick: false,
-            didOpen: () => {
-                Swal.showLoading();
-            }
-        });
-
-        fetch(`/dashboard/profile/${userId}`, {
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                'Accept': 'application/json'
-            }
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            swalInstance.close();
-
-            console.log('Profile data:', data); // Debug log
-
-            if (!data.success) {
-                throw new Error(data.message || 'Gagal memuat data profil');
-            }
-
-            // Set data ke modal
-            const user = data.data.user;
-            const profile = data.data.profile;
-
-            document.getElementById('modalProfileImage').src = user.photo_profile;
-            document.getElementById('modalName').textContent = user.name;
-            document.getElementById('modalEmail').textContent = user.email;
-
-            // Set profile data
-            document.getElementById('modalKampus').textContent = profile.asal_kampus;
-            document.getElementById('modalJurusan').textContent = profile.jurusan;
-            document.getElementById('modalSemester').textContent = profile.semester;
-            document.getElementById('modalPhone').textContent = profile.no_handphone;
-            document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
-            document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
-            document.getElementById('modalAddress').textContent = profile.alamat;
-            document.getElementById('modalGender').textContent = profile.gender;
-
-            // Handle KTP
-            const ktpSection = document.getElementById('ktpSection');
-            const ktpLink = document.getElementById('ktpLink');
-            if (profile.ktp_path) {
-                ktpSection.classList.remove('hidden');
-                ktpLink.href = profile.ktp_path;
-            } else {
-                ktpSection.classList.add('hidden');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            swalInstance.close();
-
-            // Tampilkan error di modal
-            document.getElementById('modalName').textContent = 'Error';
-            document.getElementById('modalEmail').textContent = error.message;
-
-            // Set default untuk field lainnya
-            document.querySelectorAll('#userProfileModal p:not(#modalName):not(#modalEmail)').forEach(el => {
-                el.textContent = '-';
+            // Set placeholder while loading
+            document.querySelectorAll('#userProfileModal p, #userProfileModal h4').forEach(el => {
+                el.textContent = 'Memuat...';
             });
 
-            Swal.fire({
-                title: 'Error!',
-                text: error.message,
-                icon: 'error'
+            fetch(`/dashboard/profile/${userId}`, {
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Profile data:', data); // Debug log
+
+                if (!data.success) {
+                    throw new Error(data.message || 'Gagal memuat data profil');
+                }
+
+                // Set data ke modal
+                const user = data.data.user;
+                const profile = data.data.profile;
+
+                document.getElementById('modalName').textContent = user.name;
+                document.getElementById('modalEmail').textContent = user.email;
+
+                // Set profile data
+                document.getElementById('modalKampus').textContent = profile.asal_kampus;
+                document.getElementById('modalJurusan').textContent = profile.jurusan;
+                document.getElementById('modalSemester').textContent = profile.semester;
+                document.getElementById('modalPhone').textContent = profile.no_handphone;
+                document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
+                document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
+                document.getElementById('modalAddress').textContent = profile.alamat;
+                document.getElementById('modalGender').textContent = profile.gender;
+
+                // Handle KTP
+                const ktpSection = document.getElementById('ktpSection');
+                const ktpDownload = document.getElementById('ktpDownload');
+                if (profile.ktp_path) {
+                    ktpSection.classList.remove('hidden');
+                    ktpDownload.href = profile.ktp_path;
+                } else {
+                    ktpSection.classList.add('hidden');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+
+                // Tampilkan error di modal
+                document.getElementById('modalName').textContent = 'Error';
+                document.getElementById('modalEmail').textContent = error.message;
+
+                // Set default untuk field lainnya
+                document.querySelectorAll('#userProfileModal p:not(#modalEmail)').forEach(el => {
+                    el.textContent = '-';
+                });
             });
-        });
-    }
+        }
 
         function closeUserProfile() {
             document.getElementById('userProfileModal').classList.add('hidden');

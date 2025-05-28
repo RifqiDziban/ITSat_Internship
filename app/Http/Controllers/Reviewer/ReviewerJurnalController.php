@@ -18,7 +18,7 @@ class ReviewerJurnalController extends Controller
         return view('layouts.reviewer.v-daftar-jurnal', compact('users'));
     }
 
-   public function show($id)
+    public function show($id)
     {
         $user = User::findOrFail($id);
         $perencanaan = $user->perencanaan;
@@ -147,80 +147,102 @@ class ReviewerJurnalController extends Controller
         ]);
     }
 
-        public function approveJournal(Request $request, $journalId)
-        {
-            $request->validate([
-                'action' => 'required|in:approve,reject',
-                'comment' => 'required_if:action,reject|string|max:500'
-            ]);
+    public function approveJournal(Request $request, $journalId)
+    {
+        $request->validate([
+            'action' => 'required|in:approve,reject',
+            'comment' => 'required_if:action,reject|string|max:500'
+        ]);
 
-            $jurnal = Jurnal::findOrFail($journalId);
+        $jurnal = Jurnal::findOrFail($journalId);
 
-            if ($request->action === 'approve') {
-                $jurnal->status = 'approved';
-                $jurnal->reviewer_comment = null;
-                $message = 'Jurnal telah disetujui';
-            } else {
-                $jurnal->status = 'rejected';
-                $jurnal->reviewer_comment = $request->comment;
-                $message = 'Jurnal telah ditolak';
-            }
-
-            $jurnal->save();
-
-            return redirect()->back()
-                ->with('success', $message)
-                ->withInput();
+        if ($request->action === 'approve') {
+            $jurnal->status = 'approved';
+            $jurnal->reviewer_comment = null;
+            $message = 'Jurnal telah disetujui';
+        } else {
+            $jurnal->status = 'rejected';
+            $jurnal->reviewer_comment = $request->comment;
+            $message = 'Jurnal telah ditolak';
         }
 
+        $jurnal->save();
 
-        public function approveJournalBlock(Request $request, $blockNumber)
-        {
-            $request->validate([
-                'user_id' => 'required|exists:users,id',
-                'status' => 'required|array',
-                'status.*' => 'in:approve,reject',
-                'comments' => 'nullable|array',
-                'comments.*' => 'nullable|string|max:500' // Make comments optional
-            ]);
+        return redirect()->back()
+            ->with('success', $message)
+            ->withInput();
+    }
 
-            $user = User::findOrFail($request->user_id);
-            $perencanaan = $user->perencanaan;
 
-            if (!$perencanaan) {
-                return back()->with('error', 'Perencanaan tidak ditemukan');
+    public function approveJournalBlock(Request $request, $blockNumber)
+    {
+        $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'status' => 'required|array',
+            'status.*' => 'in:approve,reject',
+            'comments' => 'nullable|array',
+            'comments.*' => 'nullable|string|max:500' // Make comments optional
+        ]);
+
+        $user = User::findOrFail($request->user_id);
+        $perencanaan = $user->perencanaan;
+
+        if (!$perencanaan) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Perencanaan tidak ditemukan'
+                ], 404);
             }
+            return back()->with('error', 'Perencanaan tidak ditemukan');
+        }
 
-            $pekanStart = (($blockNumber - 1) * 4) + 1;
-            $pekanEnd = min($pekanStart + 3, ceil(Carbon::parse($perencanaan->tanggal_mulai)
-                ->diffInDays(Carbon::parse($perencanaan->tanggal_akhir)) / 7));
+        $pekanStart = (($blockNumber - 1) * 4) + 1;
+        $pekanEnd = min($pekanStart + 3, ceil(Carbon::parse($perencanaan->tanggal_mulai)
+            ->diffInDays(Carbon::parse($perencanaan->tanggal_akhir)) / 7));
 
-            DB::beginTransaction();
-            try {
-                for ($week = $pekanStart; $week <= $pekanEnd; $week++) {
-                    $jurnal = Jurnal::where('user_id', $user->id)
-                        ->where('pekan_ke', $week)
-                        ->first();
+        DB::beginTransaction();
+        try {
+            for ($week = $pekanStart; $week <= $pekanEnd; $week++) {
+                $jurnal = Jurnal::where('user_id', $user->id)
+                    ->where('pekan_ke', $week)
+                    ->first();
 
-                    if ($jurnal && isset($request->status[$week])) {
-                        $jurnal->status = $request->status[$week] === 'approve' ? 'approved' : 'rejected';
+                if ($jurnal && isset($request->status[$week])) {
+                    $jurnal->status = $request->status[$week] === 'approve' ? 'approved' : 'rejected';
 
-                        // Only update comment if it exists in the request
-                        if ($request->status[$week] === 'reject' && isset($request->comments[$week])) {
-                            $jurnal->reviewer_comment = $request->comments[$week];
-                        } elseif ($request->status[$week] === 'approve') {
-                            $jurnal->reviewer_comment = null;
-                        }
-
-                        $jurnal->save();
+                    // Only update comment if it exists in the request
+                    if ($request->status[$week] === 'reject' && isset($request->comments[$week])) {
+                        $jurnal->reviewer_comment = $request->comments[$week];
+                    } elseif ($request->status[$week] === 'approve') {
+                        $jurnal->reviewer_comment = null;
                     }
-                }
 
-                DB::commit();
-                return back()->with('success', 'Status jurnal berhasil diperbarui');
-            } catch (\Exception $e) {
-                DB::rollBack();
-                return back()->with('error', 'Gagal memperbarui status jurnal: ' . $e->getMessage());
+                    $jurnal->save();
+                }
             }
+
+            DB::commit();
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Status jurnal berhasil diperbarui'
+                ]);
+            }
+
+            return back()->with('success', 'Status jurnal berhasil diperbarui');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal memperbarui status jurnal: ' . $e->getMessage()
+                ], 500);
+            }
+
+            return back()->with('error', 'Gagal memperbarui status jurnal: ' . $e->getMessage());
         }
+    }
 }

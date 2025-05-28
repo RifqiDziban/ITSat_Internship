@@ -143,7 +143,7 @@
                 success: function(response) {
                     Swal.fire({
                         title: 'Berhasil!',
-                        text: 'Jurnal berhasil diperbarui dan status kembali ke "Belum verifikasi"',
+                        text: 'Jurnal berhasil diperbarui',
                         icon: 'success',
                         confirmButtonColor: '#2563eb',
                         timer: 3000
