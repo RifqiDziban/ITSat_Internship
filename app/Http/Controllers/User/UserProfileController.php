@@ -21,17 +21,17 @@ class UserProfileController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'photo_profile' => 'nullable|image|max:2048',
+            'asal_kampus' => 'required',
+            'jurusan' => 'required|string|max:100',
+            'semester' => 'required|string|max:20',
             'no_handphone' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required|date',
-            'alamat' => 'required',
             'gender' => 'required',
+            'alamat' => 'required',
+            'ktp' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120', // Changed to nullable
             'password' => 'nullable|min:6',
-            'photo_profile' => 'nullable|image|max:2048',
-            'asal_kampus' => 'required',
-            'jurusan' => 'nullable|string|max:100',
-            'semester' => 'nullable|string|max:20',
-            'ktp' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
         ]);
 
         DB::beginTransaction();
@@ -90,10 +90,16 @@ class UserProfileController extends Controller
             $profile->save();
             DB::commit();
 
-            return redirect()->route('user-profile')->with('success', 'Profil berhasil diperbarui');
+            return response()->json([
+                'success' => true,
+                'message' => 'Profil berhasil diperbarui'
+            ]);
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Gagal memperbarui profil: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal memperbarui profil: ' . $e->getMessage()
+            ], 500);
         }
     }
 }
