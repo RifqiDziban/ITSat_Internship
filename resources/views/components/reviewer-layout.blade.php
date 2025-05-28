@@ -190,7 +190,7 @@
             </main>
 
         <footer class="w-full bg-white text-right p-4">
-            <a target="_blank" href="">&copy; 2025 PKL Polinela. All Rights
+            <a target="_blank" href="">&copy; 2025 PKL Polinela All Rights
                 Reserved.</a>
         </footer>
         </div>
