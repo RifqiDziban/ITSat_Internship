@@ -11,9 +11,9 @@
             </a>
     </div>
 
-    <div class="overflow-x-auto bg-white rounded-lg shadow">
+    <div class="overflow-x-auto max-h-[600px] overflow-y-auto bg-white rounded-lg shadow">
         <table class="w-full table-auto">
-            <thead>
+            <thead class="sticky top-0 z-10">
                 <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
                     <th class="py-3 px-6 text-start">No</th>
                     <th class="py-3 px-6 text-start">Nama</th>

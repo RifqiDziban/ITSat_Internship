@@ -67,6 +67,7 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
 
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin-dashboard');
     Route::get('/dashboard/profile/{userId}', [AdminDashboardController::class, 'showProfile'])->name('dashboard.profile');
+    Route::get('/admin/dashboard/data', [AdminDashboardController::class, 'getData'])->name('admin.dashboard.data');
 
     Route::get('/admin/profile', [AdminProfileController::class, 'update'])->name('profile-admin');
     Route::post('/admin/profile/store', [AdminProfileController::class, 'store'])->name('profile-admin.store');

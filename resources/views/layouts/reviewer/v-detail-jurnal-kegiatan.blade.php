@@ -3,17 +3,28 @@
 @section('content')
 <div class="min-h-screen py-8">
     <div class="container mx-auto px-4">
-        <div class="flex flex-col md:flex-row justify-end items-center mb-3">
-            <a href="{{ route('reviewer.v-data-jurnal-kegiatan', $user->id) }}"
-                class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
-                <i class="fas fa-arrow-left mr-2"></i> Kembali
-            </a>
-        </div>
-
         @if(session('success'))
-            <div class="mb-4 p-4 bg-green-100 border-l-4 border-green-500 text-green-700">
-                <p>{{ session('success') }}</p>
-            </div>
+            <script>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: '{{ session('success') }}',
+                    confirmButtonColor: '#3085d6',
+                    confirmButtonText: 'OK'
+                });
+            </script>
+        @endif
+
+        @if(session('error'))
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: '{{ session('error') }}',
+                    confirmButtonColor: '#d33',
+                    confirmButtonText: 'OK'
+                });
+            </script>
         @endif
 
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
@@ -49,7 +60,7 @@
                     </div>
                 </div>
 
-                <form action="{{ route('reviewer.approve-journal-block', $blockNumber) }}" method="POST">
+                <form id="jurnalForm" action="{{ route('reviewer.approve-journal-block', $blockNumber) }}" method="POST">
                     @csrf
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
 
@@ -136,11 +147,11 @@
 
                     <div class="flex justify-end space-x-4">
                         <a href="{{ route('reviewer.v-data-jurnal-kegiatan', $user->id) }}"
-                            class="inline-flex items-center px-4 py-2 bg-gray-200 text-gray-700 rounded-md font-semibold text-xs uppercase tracking-widest hover:bg-gray-300 transition-all">
+                            class="inline-flex items-center px-4 py-2 bg-red-900 text-white rounded-md hover:bg-gray-900 transition duration-300">
                             Batal
                         </a>
-                        <button type="submit"
-                            class="inline-flex items-center px-4 py-2 bg-green-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all">
+                        <button type="submit" id="submitBtn"
+                            class="inline-flex items-center px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-gray-900 transition duration-300">
                             Simpan
                         </button>
                     </div>
@@ -151,35 +162,105 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    $(document).ready(function() {
         // Show/hide comment fields based on radio selection
         @for ($week = $pekanStart; $week <= $pekanEnd; $week++)
-            if(document.getElementById('reject-{{ $week }}')) {
+            if($('#reject-{{ $week }}').length) {
                 // Initial state
                 toggleCommentField({{ $week }});
 
                 // Add event listeners
-                document.getElementById('approve-{{ $week }}').addEventListener('change', function() {
+                $('#approve-{{ $week }}').on('change', function() {
                     toggleCommentField({{ $week }});
                 });
-                document.getElementById('reject-{{ $week }}').addEventListener('change', function() {
+                $('#reject-{{ $week }}').on('change', function() {
                     toggleCommentField({{ $week }});
                 });
             }
         @endfor
 
         function toggleCommentField(week) {
-            const rejectRadio = document.getElementById('reject-' + week);
-            const commentContainer = document.getElementById('comment-container-' + week);
+            const rejectRadio = $('#reject-' + week);
+            const commentContainer = $('#comment-container-' + week);
 
-            if(rejectRadio.checked) {
-                commentContainer.classList.remove('hidden');
-                commentContainer.querySelector('textarea').required = true;
+            if(rejectRadio.is(':checked')) {
+                commentContainer.removeClass('hidden');
+                commentContainer.find('textarea').prop('required', true);
             } else {
-                commentContainer.classList.add('hidden');
-                commentContainer.querySelector('textarea').required = false;
+                commentContainer.addClass('hidden');
+                commentContainer.find('textarea').prop('required', false);
             }
         }
+
+        // Handle form submission with AJAX
+        $('#jurnalForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Validasi form
+            const rejectRadios = $('input[value="reject"]:checked');
+            let isValid = true;
+            
+            rejectRadios.each(function() {
+                const week = $(this).attr('id').split('-')[1];
+                const commentContainer = $('#comment-container-' + week);
+                const comment = commentContainer.find('textarea').val();
+                
+                if (!comment.trim()) {
+                    isValid = false;
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Mohon isi komentar untuk jurnal yang ditolak!',
+                        confirmButtonColor: '#d33',
+                        confirmButtonText: 'OK'
+                    });
+                    return false; // Break the loop
+                }
+            });
+            
+            if (isValid) {
+                // Disable submit button
+                $('#submitBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan...');
+                
+                // Get form data
+                const formData = new FormData(this);
+                
+                // Send AJAX request
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Berhasil!',
+                            text: 'Status jurnal berhasil diperbarui',
+                            confirmButtonColor: '#3085d6',
+                            confirmButtonText: 'OK'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload();
+                            }
+                        });
+                    },
+                    error: function(xhr) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Terjadi kesalahan saat memperbarui status jurnal',
+                            confirmButtonColor: '#d33',
+                            confirmButtonText: 'OK'
+                        });
+                    },
+                    complete: function() {
+                        // Re-enable submit button
+                        $('#submitBtn').prop('disabled', false).html('Simpan');
+                    }
+                });
+            }
+        });
     });
 </script>
 @endsection

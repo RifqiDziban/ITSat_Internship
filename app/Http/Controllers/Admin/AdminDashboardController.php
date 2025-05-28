@@ -20,6 +20,11 @@ class AdminDashboardController extends Controller
         $totalAbsensi = Absensi::count();
         $totalJurnal = Jurnal::count();
 
+        // Jika request AJAX, kembalikan data dalam format JSON
+        if (request()->ajax()) {
+            return $this->getData(request());
+        }
+
         // Ambil data recent activities (perencanaan dengan relasi user dan profile)
         $recentActivities = Perencanaan::with(['user', 'user.profile'])
             ->latest()

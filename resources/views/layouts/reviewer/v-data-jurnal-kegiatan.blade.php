@@ -39,7 +39,7 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
                                 <a href="{{ route('reviewer.v-detail-jurnal-kegiatan', ['id' => $user->id, 'block' => $block['block_number']]) }}"
-                                    class="text-blue-600 hover:text-blue-900">View</a>
+                                    class="text-red-600 hover:text-red-900">View</a>
                                 </td>
                             </tr>
                         @endforeach

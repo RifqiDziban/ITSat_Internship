@@ -197,12 +197,11 @@
                 @yield('content')
             </main>
 
-        <footer class="w-full bg-white text-right p-4">
-            <a target="_blank" href="">&copy; 2025 PKL Polinela. All Rights
-                Reserved.</a>
-        </footer>
-    </div>
-
+            <footer class="w-full bg-white text-right p-4">
+                <a target="_blank" href="">&copy; 2025 PKL Polinela All Rights
+                    Reserved.</a>
+            </footer>
+        </div>
     </div>
 
     <!-- AlpineJS -->
@@ -210,6 +209,13 @@
 
     <!-- Font Awesome -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" integrity="sha256-KzZiKy0DWYsnwMF+X1DvQngQ2/FxF7MF3Ff72XcpuPs=" crossorigin="anonymous"></script>
+
+    <!-- Library yang diperlukan -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+
+    @yield('scripts')
+
     @else
     <script>window.location = "/login";</script>
     @endif
