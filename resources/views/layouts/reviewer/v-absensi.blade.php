@@ -12,8 +12,8 @@
     </div>
 
     <div class="overflow-x-auto bg-white rounded-lg shadow">
-        <table class="w-full table-auto">
-            <thead>
+        <div class="max-h-[600px] overflow-y-auto">
+            <table class="w-full table-auto">
                 <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
                     <th class="py-3 px-6 text-start">No</th>
                     <th class="py-3 px-6 text-start">Nama</th>
