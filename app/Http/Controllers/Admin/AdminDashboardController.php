@@ -28,8 +28,8 @@ class AdminDashboardController extends Controller
         // Ambil data recent activities (perencanaan dengan relasi user dan profile)
         $recentActivities = Perencanaan::with(['user', 'user.profile'])
             ->latest()
-            ->paginate(10)
-            ->through(function ($item) {
+            ->get()
+            ->map(function ($item) {
                 return (object) [
                     'user_id' => $item->user->id,
                     'user_name' => $item->user->name,

@@ -267,7 +267,7 @@ $(document).ready(function () {
         // Validasi KTP (hanya jika belum ada)
         if (!$('input[name="ktp"]')[0].files.length && !$('#ktp-file-info').is(':visible') && !'{{ $profile->ktp_path }}') {
             isValid = false;
-            $('#ktp-upload-container').append('<span class="error-message text-red-500 text-sm">Kolom ini harus diisi</span>');
+            $('#ktp-upload-container').append('<span class="error-message text-red-500 text-sm">KTP Perlu di Upload!</span>');
         }
 
         if (!isValid) {

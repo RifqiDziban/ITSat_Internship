@@ -69,8 +69,7 @@ class AdminDataUserController extends Controller
         $user->role = $validated['role'];
         $user->save();
 
-        return response()->json(['message' => 'Berhasi!
-        Update Data User']);
+        return response()->json(['message' => 'Data User diperbarui!']);
     }
 
     public function destroy($id)
@@ -78,7 +77,6 @@ class AdminDataUserController extends Controller
         $user = User::findOrFail($id);
         $user->delete();
 
-        return response()->json(['message' => 'Berhasil!
-        Menghapus Data User']);
+        return response()->json(['message' => 'Menghapus Data User']);
     }
 }

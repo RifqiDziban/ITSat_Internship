@@ -114,7 +114,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
                 <!-- Filter Dropdown -->
                 <div class="relative w-full sm:w-auto">
-                    <button id="filterButton" class="w-full sm:w-auto px-4 py-2 bg-[#B6252A] text-white rounded-md hover:bg-gray-900 transition-colors flex items-center justify-center">
+                    <button id="filterButton" class="w-full sm:w-auto px-4 py-2 bg-[#B6252A] text-white rounded-md hover:bg-red-600 transition-colors flex items-center justify-center">
                         <i class="fas fa-filter mr-2"></i> Filter Jobdesk
                     </button>
                     <div id="filterDropdown" class="hidden absolute right-0 mt-2 w-full sm:w-64 bg-white rounded-md shadow-lg z-10 border border-gray-200">
@@ -131,7 +131,7 @@
                                         <option value="data_analysis">Data Analysis</option>
                                     </select>
                                 </div>
-                                <button class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
+                                <button class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors text-sm">
                                     Filter
                                 </button>
                             </div>
@@ -155,20 +155,21 @@
         
         <div class="overflow-x-auto -mx-4 sm:mx-0">
             <div class="inline-block min-w-full align-middle">
-                <table class="min-w-full table-auto">
-                    <thead>
-                        <tr class="bg-gray-50">
-                            <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mahasiswa</th>
-                            <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jobdesc</th>
-                            <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Periode</th>
-                            <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @if(isset($recentActivities) && $recentActivities->count() > 0)
-                        @foreach($recentActivities as $activity)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                <div class="overflow-y-auto" style="max-height: 500px;">
+                    <table class="min-w-full table-auto">
+                        <thead class="sticky top-0 bg-gray-50">
+                            <tr>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mahasiswa</th>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jobdesc</th>
+                                <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Periode</th>
+                                <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @if(isset($recentActivities) && $recentActivities->count() > 0)
+                            @foreach($recentActivities as $activity)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
                                         <div class="flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10">
                                             <img class="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover"
@@ -215,20 +216,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- Pagination -->
-            @if(isset($recentActivities) && $recentActivities->hasPages())
-            <div class="mt-6 border-t border-gray-200 pt-4">
-                <div class="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
-                    <div class="text-sm text-gray-500">
-                        Menampilkan {{ $recentActivities->firstItem() ?? 0 }} - {{ $recentActivities->lastItem() ?? 0 }} dari {{ $recentActivities->total() ?? 0 }} data
-                    </div>
-                    <div class="flex items-center space-x-2">
-                        {{ $recentActivities->links('pagination::tailwind') }}
-                    </div>
-                </div>
-            </div>
-            @endif
         </div>
     </div>
     
@@ -306,104 +293,104 @@
             </div>
         </div>
     </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        // Toggle Filter Dropdown
-        document.getElementById('filterButton').addEventListener('click', function() {
-            document.getElementById('filterDropdown').classList.toggle('hidden');
-        });
-        
-        // Close Filter Dropdown when clicking outside
-        document.addEventListener('click', function(event) {
-            const filterDropdown = document.getElementById('filterDropdown');
-            const filterButton = document.getElementById('filterButton');
-            if (!filterButton.contains(event.target) && !filterDropdown.contains(event.target)) {
-                filterDropdown.classList.add('hidden');
-            }
-        });
-
-        function showUserProfile(userId) {
-            // Show modal
-            const modal = document.getElementById('userProfileModal');
-            modal.classList.remove('hidden');
-
-            // Set placeholder while loading
-            document.querySelectorAll('#userProfileModal p, #userProfileModal h4').forEach(el => {
-                el.textContent = 'Memuat...';
-            });
-
-            fetch(`/dashboard/profile/${userId}`, {
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Profile data:', data); // Debug log
-
-                if (!data.success) {
-                    throw new Error(data.message || 'Gagal memuat data profil');
-                }
-
-                // Set data ke modal
-                const user = data.data.user;
-                const profile = data.data.profile;
-
-                document.getElementById('modalName').textContent = user.name;
-                document.getElementById('modalEmail').textContent = user.email;
-
-                // Set profile data
-                document.getElementById('modalKampus').textContent = profile.asal_kampus;
-                document.getElementById('modalJurusan').textContent = profile.jurusan;
-                document.getElementById('modalSemester').textContent = profile.semester;
-                document.getElementById('modalPhone').textContent = profile.no_handphone;
-                document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
-                document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
-                document.getElementById('modalAddress').textContent = profile.alamat;
-                document.getElementById('modalGender').textContent = profile.gender;
-
-                // Handle KTP
-                const ktpSection = document.getElementById('ktpSection');
-                const ktpDownload = document.getElementById('ktpDownload');
-                if (profile.ktp_path) {
-                    ktpSection.classList.remove('hidden');
-                    ktpDownload.href = profile.ktp_path;
-                } else {
-                    ktpSection.classList.add('hidden');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-
-                // Tampilkan error di modal
-                document.getElementById('modalName').textContent = 'Error';
-                document.getElementById('modalEmail').textContent = error.message;
-
-                // Set default untuk field lainnya
-                document.querySelectorAll('#userProfileModal p:not(#modalEmail)').forEach(el => {
-                    el.textContent = '-';
-                });
-            });
-        }
-
-        function closeUserProfile() {
-            document.getElementById('userProfileModal').classList.add('hidden');
-        }
-
-        // Search functionality
-        document.querySelector('input[type="text"]').addEventListener('keyup', function(e) {
-            if (e.key === 'Enter') {
-                // Implement search functionality here
-                console.log('Search for:', this.value);
-            }
-        });
-    </script>
 </div>
+    
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Toggle Filter Dropdown
+    document.getElementById('filterButton').addEventListener('click', function() {
+        document.getElementById('filterDropdown').classList.toggle('hidden');
+    });
+    
+    // Close Filter Dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        const filterDropdown = document.getElementById('filterDropdown');
+        const filterButton = document.getElementById('filterButton');
+        if (!filterButton.contains(event.target) && !filterDropdown.contains(event.target)) {
+            filterDropdown.classList.add('hidden');
+        }
+    });
+
+    function showUserProfile(userId) {
+        // Show modal
+        const modal = document.getElementById('userProfileModal');
+        modal.classList.remove('hidden');
+
+        // Set placeholder while loading
+        document.querySelectorAll('#userProfileModal p, #userProfileModal h4').forEach(el => {
+            el.textContent = 'Memuat...';
+        });
+
+        fetch(`/dashboard/profile/${userId}`, {
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Profile data:', data); // Debug log
+
+            if (!data.success) {
+                throw new Error(data.message || 'Gagal memuat data profil');
+            }
+
+            // Set data ke modal
+            const user = data.data.user;
+            const profile = data.data.profile;
+
+            document.getElementById('modalName').textContent = user.name;
+            document.getElementById('modalEmail').textContent = user.email;
+
+            // Set profile data
+            document.getElementById('modalKampus').textContent = profile.asal_kampus;
+            document.getElementById('modalJurusan').textContent = profile.jurusan;
+            document.getElementById('modalSemester').textContent = profile.semester;
+            document.getElementById('modalPhone').textContent = profile.no_handphone;
+            document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
+            document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
+            document.getElementById('modalAddress').textContent = profile.alamat;
+            document.getElementById('modalGender').textContent = profile.gender;
+
+            // Handle KTP
+            const ktpSection = document.getElementById('ktpSection');
+            const ktpDownload = document.getElementById('ktpDownload');
+            if (profile.ktp_path) {
+                ktpSection.classList.remove('hidden');
+                ktpDownload.href = profile.ktp_path;
+            } else {
+                ktpSection.classList.add('hidden');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+
+            // Tampilkan error di modal
+            document.getElementById('modalName').textContent = 'Error';
+            document.getElementById('modalEmail').textContent = error.message;
+
+            // Set default untuk field lainnya
+            document.querySelectorAll('#userProfileModal p:not(#modalEmail)').forEach(el => {
+                el.textContent = '-';
+            });
+        });
+    }
+
+    function closeUserProfile() {
+        document.getElementById('userProfileModal').classList.add('hidden');
+    }
+
+    // Search functionality
+    document.querySelector('input[type="text"]').addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') {
+            // Implement search functionality here
+            console.log('Search for:', this.value);
+        }
+    });
+</script>
 @endsection

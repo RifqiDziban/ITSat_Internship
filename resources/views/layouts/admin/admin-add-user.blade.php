@@ -1,51 +1,84 @@
 @extends('components.admin-layout')
 
 @section('content')
-<div class="max-w-4xl mx-auto p-6 bg-white shadow-md rounded-lg">
-    <h2 class="text-2xl font-bold mb-6">Add New User</h2>
+<div class="min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="px-6 py-4 bg-[#CD3F3E]">
+                <h2 class="text-2xl font-bold text-white">Tambah Users Baru</h2>
+            </div>
 
-    @if ($errors->any())
-    <div class="bg-red-200 text-red-800 p-4 rounded-md mb-4">
-        <ul>
-            @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+            @if ($errors->any())
+            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 m-4" role="alert">
+                <ul class="list-disc list-inside">
+                    @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
+
+            <form id="addUserForm" action="{{ route('users.store') }}" method="POST" class="p-6 space-y-6">
+                @csrf
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="name" class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" name="name" id="name" class="w-full pl-10 px-4 py-2 border border-gray-400 rounded-lg transition duration-200" required>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input type="email" name="email" id="email" class="w-full pl-10 px-4 py-2 border border-gray-400 rounded-lg transition duration-200" required>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" name="password" id="password" class="w-full pl-10 px-4 py-2 border border-gray-400 rounded-lg transition duration-200" required>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="role" class="block text-sm font-medium text-gray-700">Role</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-user-tag text-gray-400"></i>
+                            </div>
+                            <select name="role" id="role" class="w-full pl-10 px-4 py-2 border border-gray-400 rounded-lg transition duration-200" required>
+                                <option value="">-- Pilih Role --</option>
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                                <option value="reviewer">Reviewer</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button Group -->
+                <div class="flex pt-5 justify-end gap-2">
+                    <a href="{{ route('users.index') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
+                        Batal
+                    </a>
+                    <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-    @endif
-
-    <form id="addUserForm" action="{{ route('users.store') }}" method="POST">
-        @csrf
-        <div class="mb-4">
-            <label for="name" class="block text-sm font-medium text-gray-700">Nama</label>
-            <input type="text" name="name" id="name" class="mt-1 p-2 w-full border rounded-md" required>
-        </div>
-
-        <div class="mb-4">
-            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-            <input type="email" name="email" id="email" class="mt-1 p-2 w-full border rounded-md" required>
-        </div>
-
-        <div class="mb-4">
-            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-            <input type="password" name="password" id="password" class="mt-1 p-2 w-full border rounded-md" required>
-        </div>
-
-        <div class="mb-4">
-            <label for="role" class="block text-sm font-medium text-gray-700">Role</label>
-            <select name="role" id="role" class="mt-1 p-2 w-full border rounded-md" required>
-                <option value="">-- Pilih Role --</option>
-                <option value="admin">Admin</option>
-                <option value="user">User</option>
-                <option value="reviewer">Reviewer</option>
-            </select>
-        </div>
-
-        <div class="flex pt-5 justify-end gap-2">
-            <a href="{{ route('users.index') }}" class="bg-red-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">Batal</a>
-            <button type="submit" class="bg-blue-900 text-white px-6 py-2 rounded-md hover:bg-gray-900 transition duration-300">Simpan</button>
-        </div>
-    </form>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
