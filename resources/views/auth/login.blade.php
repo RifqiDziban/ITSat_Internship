@@ -82,7 +82,6 @@
                          alt="Logo">
                 </div>
                 <h2 class="text-4xl font-bold text-white mb-4">Internship ITsat</h2>
-                <p class="text-lg text-white/80">Platform Sistem Manajemen Magang</p>
             </div>
         </div>
     </div>

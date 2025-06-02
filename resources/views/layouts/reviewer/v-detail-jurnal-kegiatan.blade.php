@@ -45,9 +45,9 @@
                     <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
                         <div class="flex items-center mb-3">
                             <i class="fas fa-calendar-week text-red-600 mr-3"></i>
-                            <h3 class="font-semibold text-gray-800">Blok</h3>
+                            <h3 class="font-semibold text-gray-800">Rekap Task</h3>
                         </div>
-                        <p class="text-gray-700 text-sm sm:text-base">Blok {{ $blockNumber }}</p>
+                        <p class="text-gray-700 text-sm sm:text-base">Bulan Ke-{{ $blockNumber }} </p>
                     </div>
                     <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
                         <div class="flex items-center mb-3">
