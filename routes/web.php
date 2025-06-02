@@ -27,7 +27,9 @@ use Illuminate\Support\Facades\Auth;
 
 // Halaman login
 Route::get('/', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login/submit', [AuthController::class, 'submitLogin'])->name('login.submit');
+Route::post('/login/submit', [AuthController::class, 'submitLogin'])
+    ->middleware('throttle:login')
+    ->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // USER ROUTES
@@ -111,15 +113,10 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::post('/reviewer/profile/store', [ReviewerProfileController::class, 'store'])->name('reviewer-profile.store');
 
     Route::get('/reviewer/perencanaan', [ReviewerPerencanaanController::class, 'index'])->name('reviewer.daftar-perencanaan');
-    Route::get('/reviewer/perencanaan/{id}/edit', [ReviewerPerencanaanController::class, 'edit'])->name('reviewer.edit-perencanaan');
-    Route::put('/reviewer/perencanaan/{id}/update', [ReviewerPerencanaanController::class, 'update'])->name('reviewer.perencanaan.update');
-    Route::delete('/reviewer/perencanaan/{id}/destroy', [ReviewerPerencanaanController::class, 'destroy'])->name('reviewer.perencanaan.destroy');
 
     Route::get('/reviewer/absensi/', [ReviewerAbsensiController::class, 'dataAbsen'])->name('data-absen-reviewer');
     Route::get('/reviewer/absensi/{userId}/list', [ReviewerAbsensiController::class, 'index'])->name('absensi-reviewer');
-    Route::get('/reviewer/absensi/{id}/edit', [ReviewerAbsensiController::class, 'edit'])->name('edit-absensi-reviewer');
-    Route::put('/reviewer/absensi/{id}/update', [ReviewerAbsensiController::class, 'update'])->name('update-absensi-reviewer');
-    Route::delete('/reviewer/absensi/{id}/{userId}/destroy', [ReviewerAbsensiController::class, 'destroy'])->name('delete-absensi-reviewer');
+
 
     Route::get('/reviewer/daftar-jurnal', [ReviewerJurnalController::class, 'index'])->name('v-daftar-jurnal');
     Route::get('/reviewer/jurnal/{id}/data', [ReviewerJurnalController::class, 'show'])->name('reviewer.v-data-jurnal-kegiatan');

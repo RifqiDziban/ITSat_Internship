@@ -150,7 +150,7 @@
 
                 $.ajax({
                     url: actionUrl,
-                    method: '{{ $perencanaan ? "POST" : "POST" }}',
+                    method: 'POST',
                     data: formData,
                     contentType: false,
                     processData: false,

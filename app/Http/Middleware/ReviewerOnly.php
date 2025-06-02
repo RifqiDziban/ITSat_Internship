@@ -12,6 +12,6 @@ class ReviewerOnly
         if (Auth::check() && Auth::user()->role === 'reviewer') {
             return $next($request);
         }
-        return redirect('/')->with('gagal', 'Akses ditolak.');
+        abort(403, 'Unauthorized action.');
     }
 }

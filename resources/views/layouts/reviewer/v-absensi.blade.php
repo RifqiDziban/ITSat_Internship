@@ -22,7 +22,6 @@
                     <th class="py-3 px-6 text-start">Jam Keluar</th>
                     <th class="py-3 px-6 text-center">Keterangan</th>
                     <th class="py-3 px-6 text-start">Catatan</th>
-                    <th class="py-3 px-6 text-center">Actions</th>
                 </tr>
             </thead>
             <tbody class="text-gray-600 text-sm font-light">
@@ -55,20 +54,6 @@
                         @else
                             -
                         @endif
-                    </td>
-                    <td class="py-3 px-6 text-center">
-                        <div class="flex item-center justify-center">
-                            <a href="{{ route('edit-absensi-reviewer', $absensi->id) }}" class="w-4 mr-2 transform hover:text-blue-500 hover:scale-110" title="Edit">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <form id="delete-form-{{ $absensi->id }}" action="{{ route('delete-absensi-reviewer', ['id' => $absensi->id, 'userId' => $absensi->user_id]) }}" method="POST" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="button" class="w-4 ml-2 transform hover:text-red-500 hover:scale-110" title="Delete" onclick="confirmDelete({{ $absensi->id }})">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
-                        </div>
                     </td>
                 </tr>
                 @endforeach

@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Absensi;
 use App\Models\Perencanaan;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\Request;
+use App\Http\Requests\User\StoreUserAbsensiRequest;
+use Carbon\Carbon;
 
 class UserAbsensiController extends Controller
 {
@@ -38,12 +39,24 @@ class UserAbsensiController extends Controller
                 ->with('error', 'Lengkapi perencanaan terlebih dahulu');
         }
 
+        // Cek apakah sudah ada absen hari ini
+        $today = Carbon::today()->toDateString();
+        $existingAbsensi = Absensi::where('user_id', Auth::id())
+            ->where('perencanaan_id', $perencanaan->id)
+            ->whereDate('tanggal', $today)
+            ->first();
+
+        if ($existingAbsensi) {
+            return redirect()->route('user-absensi')
+                ->with('error', 'Anda sudah melakukan absen hari ini');
+        }
+
         return view('layouts.user.user-add-absensi', [
             'perencanaan_id' => $perencanaan->id
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreUserAbsensiRequest $request)
     {
         try {
             $perencanaan = Perencanaan::where('user_id', Auth::id())->first();
@@ -53,23 +66,19 @@ class UserAbsensiController extends Controller
                     ->with('error', 'Lengkapi perencanaan terlebih dahulu');
             }
 
-            $validated = $request->validate([
-                'perencanaan_id' => 'required|exists:perencanaans,id',
-                'tanggal' => 'required|date',
-                'keterangan' => 'required|in:Hadir,Sakit,Izin',
-                'jam_masuk' => 'required_if:keterangan,Hadir|nullable|date_format:H:i',
-                'jam_keluar' => [
-                    'required_if:keterangan,Hadir',
-                    'nullable',
-                    'date_format:H:i',
-                    function ($attribute, $value, $fail) use ($request) {
-                        if ($request->keterangan === 'Hadir' && $value && $request->jam_masuk && $value <= $request->jam_masuk) {
-                            $fail('Jam keluar harus setelah jam masuk');
-                        }
-                    }
-                ],
-                'catatan' => 'required_if:keterangan,Sakit,Izin|nullable|string|max:2000'
-            ]);
+            // Validasi absensi ganda
+            $existingAbsensi = Absensi::where('user_id', Auth::id())
+                ->where('perencanaan_id', $perencanaan->id)
+                ->whereDate('tanggal', $request->tanggal)
+                ->first();
+
+            if ($existingAbsensi) {
+                return redirect()->back()
+                    ->with('error', 'Anda sudah melakukan absen pada tanggal ini')
+                    ->withInput();
+            }
+
+            $validated = $request->validated();
 
             $data = [
                 'user_id' => Auth::id(),

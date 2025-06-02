@@ -46,7 +46,7 @@
             </div>
         </div>
 
-        <!-- Form Fields Section -->
+          <!-- Form Fields Section -->
         <div class="p-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Personal Information -->
@@ -66,15 +66,20 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
-                        <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
-                    </div>
+                    <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
+                    <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                        inputmode="numeric" pattern="[0-9]*" maxlength="15">
+                    @error('no_handphone')
+                        <span class="text-red-500 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Asal Kampus</label>
                         <input type="text" name="asal_kampus" value="{{ old('asal_kampus', $profile->asal_kampus) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="text" maxlength="100">
                         @error('asal_kampus')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
@@ -83,7 +88,8 @@
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Jurusan</label>
                         <input type="text" name="jurusan" value="{{ old('jurusan', $profile->jurusan) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="text" maxlength="100">
                         @error('jurusan')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
@@ -92,7 +98,8 @@
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Semester</label>
                         <input type="text" name="semester" value="{{ old('semester', $profile->semester) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="numeric" pattern="[0-9]*" maxlength="2">
                         @error('semester')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
@@ -107,7 +114,8 @@
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
                         <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $profile->tempat_lahir) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="text" maxlength="75">
                         @error('tempat_lahir')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
@@ -137,7 +145,8 @@
                     <div class="mt-4">
                         <label class="block text-gray-700 font-medium mb-2">Alamat</label>
                         <textarea name="alamat" rows="3"
-                            class="w-full px-4 py-9 rounded-lg border border-gray-400 transition-all duration-300">{{ old('alamat', $profile->alamat) }}</textarea>
+                            class="w-full px-4 py-9 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="text" maxlength="255">{{ old('alamat', $profile->alamat) }}</textarea>
                     </div>
                 </div>
             </div>
@@ -205,7 +214,7 @@
                     <small class="text-gray-500 block mb-2">*Kosongkan jika tidak ingin mengubah password</small>
                     <div class="relative">
                         <input type="password" name="password" id="password"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300" inputmode="text" maxlength="255">
                         <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
                             <svg id="eyeOpen" class="w-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
@@ -239,6 +248,16 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 $(document).ready(function () {
+    // Restrict phone number to digits only
+    $('input[name="no_handphone"]').on('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    // Restrict semester to digits only
+    $('input[name="semester"]').on('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
     // Submit form pakai AJAX
     $('#profileForm').on('submit', function (e) {
         e.preventDefault();
@@ -248,13 +267,13 @@ $(document).ready(function () {
         $('.error-message').remove();
 
         // Check if all required fields are filled
-        let isValid = true;
         const requiredFields = [
             'asal_kampus', 'jurusan', 'semester',
             'no_handphone', 'tempat_lahir', 'tanggal_lahir',
             'gender', 'alamat'
         ];
 
+        let isValid = true;
         requiredFields.forEach(field => {
             const element = $(`[name="${field}"]`);
             if ((!element.val() || element.val().trim() === '')) {
@@ -341,7 +360,6 @@ $(document).ready(function () {
             }
         });
     });
-
     // Preview foto langsung saat dipilih
     $('#photoProfile').on('change', function (e) {
         const [file] = this.files;
@@ -427,7 +445,7 @@ $(document).ready(function () {
         const k = 1024;
         const sizes = ['Bytes', 'KB', 'MB', 'GB'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]; // Di sini ditambahkan tanda kurung penutup
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     }
 
     // Toggle Password Visibility

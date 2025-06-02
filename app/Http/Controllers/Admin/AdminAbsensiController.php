@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Absensi;
 use App\Models\Perencanaan;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\UpdateAdminAbsensiRequest;
 
 class AdminAbsensiController extends Controller
 {
@@ -32,26 +32,8 @@ class AdminAbsensiController extends Controller
         return view('layouts.admin.admin-edit-absensi', compact('absensi'));
     }
 
-    public function update(Request $request, $id)
+   public function update(UpdateAdminAbsensiRequest $request, $id)
     {
-        $request->validate([
-            'perencanaan_id' => 'required|exists:perencanaans,id',
-            'tanggal' => 'required|date',
-            'keterangan' => 'required|in:Hadir,Sakit,Izin',
-            'jam_masuk' => 'required_if:keterangan,Hadir|nullable|date_format:H:i',
-            'jam_keluar' => [
-                'required_if:keterangan,Hadir',
-                'nullable',
-                'date_format:H:i',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($request->keterangan === 'Hadir' && $value && $request->jam_masuk && $value <= $request->jam_masuk) {
-                        $fail('Jam keluar harus setelah jam masuk');
-                    }
-                }
-            ],
-            'catatan' => 'required_if:keterangan,Sakit,Izin|nullable|string|max:2000'
-        ]);
-
         $absensi = Absensi::findOrFail($id);
 
         $data = [
@@ -74,6 +56,7 @@ class AdminAbsensiController extends Controller
         return redirect()->route('admin-data-absensi', ['userId' => $absensi->user_id])
             ->with('success', 'Absensi berhasil diperbarui');
     }
+
 
     public function destroy($id, $userId)
     {

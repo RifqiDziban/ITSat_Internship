@@ -105,7 +105,7 @@
                 <div class="relative">
                     <input type="date" name="tanggal" id="tanggal"
                         class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg transition duration-200"
-                        value="{{ old('tanggal', date('Y-m-d')) }}" required>
+                        value="{{ old('tanggal', date('Y-m-d')) }}" required max="{{ date('Y-m-d') }}">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <i class="fas fa-calendar text-gray-400"></i>
                     </div>
@@ -237,12 +237,23 @@
             }
 
             // Validate tanggal
-            if (!document.getElementById('tanggal').value) {
-                document.getElementById('tanggal').classList.add('border-red-500');
+            const tanggalInput = document.getElementById('tanggal');
+            const today = new Date().toISOString().split('T')[0];
+
+            if (!tanggalInput.value) {
+                tanggalInput.classList.add('border-red-500');
                 const error = document.createElement('span');
                 error.className = 'text-red-500 text-xs';
                 error.textContent = 'Tanggal harus diisi';
-                document.getElementById('tanggal').parentNode.appendChild(error);
+                tanggalInput.parentNode.appendChild(error);
+                isValid = false;
+            }
+            else if (tanggalInput.value > today) {
+                tanggalInput.classList.add('border-red-500');
+                const error = document.createElement('span');
+                error.className = 'text-red-500 text-xs';
+                error.textContent = 'Tanggal tidak boleh lebih dari hari ini';
+                tanggalInput.parentNode.appendChild(error);
                 isValid = false;
             }
 
@@ -257,6 +268,20 @@
                 });
             }
         });
+
+        // Set max date to today
+        document.getElementById('tanggal').max = new Date().toISOString().split('T')[0];
+
+        // Tampilkan pesan error jika ada
+        @if(session('error'))
+            Swal.fire({
+                title: 'Perhatian!',
+                text: '{{ session('error') }}',
+                icon: 'error',
+                confirmButtonColor: '#2563eb',
+                confirmButtonText: 'Oke',
+            });
+        @endif
     });
 </script>
 @endsection

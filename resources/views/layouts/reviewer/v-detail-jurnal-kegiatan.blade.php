@@ -136,8 +136,8 @@
                                             Komentar (wajib jika menolak)
                                         </label>
                                         <textarea id="comment-{{ $week }}" name="comments[{{ $week }}]" rows="3"
-                                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm"
-                                            placeholder="Berikan alasan penolakan...">{{ $jurnalsByWeek[$week]['data']->reviewer_comment ?? '' }}</textarea>
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" inputmode="text" maxlength="500"
+                                            placeholder="Berikan alasan penolakan..." >{{ $jurnalsByWeek[$week]['data']->reviewer_comment ?? '' }}</textarea>
                                     </div>
                                 </div>
                                 @endif
@@ -195,16 +195,16 @@
         // Handle form submission with AJAX
         $('#jurnalForm').on('submit', function(e) {
             e.preventDefault();
-            
+
             // Validasi form
             const rejectRadios = $('input[value="reject"]:checked');
             let isValid = true;
-            
+
             rejectRadios.each(function() {
                 const week = $(this).attr('id').split('-')[1];
                 const commentContainer = $('#comment-container-' + week);
                 const comment = commentContainer.find('textarea').val();
-                
+
                 if (!comment.trim()) {
                     isValid = false;
                     Swal.fire({
@@ -217,14 +217,14 @@
                     return false; // Break the loop
                 }
             });
-            
+
             if (isValid) {
                 // Disable submit button
                 $('#submitBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan...');
-                
+
                 // Get form data
                 const formData = new FormData(this);
-                
+
                 // Send AJAX request
                 $.ajax({
                     url: $(this).attr('action'),

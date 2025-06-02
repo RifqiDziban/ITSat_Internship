@@ -5,7 +5,7 @@
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
         <div class="p-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
-                <h2 class="text-2xl font-bold text-gray-800">Daftar Jurnal Kegiatan, {{ $user->name }}</h2>
+                <h2 class="text-2xl font-bold text-gray-800">Daftar jurnal kegiatan, {{ $user->name }}</h2>
                 <a href="{{ route('v-daftar-jurnal') }}"
                     class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
                     <i class="fas fa-arrow-left mr-2"></i>
@@ -14,14 +14,15 @@
             </div>
         </div>
 
-        <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50 sticky top-0 z-10">
+                <thead class="bg-gray-50">
                     <tr>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Bulan</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Rentang Waktu</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah Pekan</th>
+
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
                     </tr>
                 </thead>
@@ -39,7 +40,7 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
                                 <a href="{{ route('reviewer.v-detail-jurnal-kegiatan', ['id' => $user->id, 'block' => $block['block_number']]) }}"
-                                    class="text-red-600 hover:text-red-900">View</a>
+                                    class="text-blue-600 hover:text-blue-900">View</a>
                                 </td>
                             </tr>
                         @endforeach
