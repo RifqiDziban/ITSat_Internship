@@ -56,6 +56,28 @@ class ReviewerJurnalController extends Controller
                 ->get()
                 ->keyBy('pekan_ke');
 
+            // Cek apakah semua jurnal dalam blok ini sudah disetujui
+            $isCompleted = true;
+            $hasAnyJournal = false;
+
+            for ($i = $week; $i < $week + $weeksInBlock; $i++) {
+                if (isset($jurnals[$i])) {
+                    $hasAnyJournal = true;
+                    if ($jurnals[$i]->status !== Jurnal::STATUS_APPROVED) {
+                        $isCompleted = false;
+                        break;
+                    }
+                } else {
+                    $isCompleted = false;
+                    break;
+                }
+            }
+
+            // Jika tidak ada jurnal sama sekali, tidak dianggap completed
+            if (!$hasAnyJournal) {
+                $isCompleted = false;
+            }
+
             $jurnalBlocks[] = [
                 'block_number' => $currentBlock,
                 'pekan_mulai' => $week,
@@ -63,7 +85,8 @@ class ReviewerJurnalController extends Controller
                 'total_pekan' => $weeksInBlock,
                 'tanggal_mulai' => $blockStartDate,
                 'tanggal_akhir' => $blockEndDate,
-                'jurnals' => $jurnals
+                'jurnals' => $jurnals,
+                'is_completed' => $isCompleted
             ];
 
             $currentBlock++;
@@ -181,7 +204,7 @@ class ReviewerJurnalController extends Controller
             'status' => 'required|array',
             'status.*' => 'in:approve,reject',
             'comments' => 'nullable|array',
-            'comments.*' => 'nullable|string|max:500' // Make comments optional
+            'comments.*' => 'nullable|string|max:500'
         ]);
 
         $user = User::findOrFail($request->user_id);
@@ -209,12 +232,18 @@ class ReviewerJurnalController extends Controller
                     ->first();
 
                 if ($jurnal && isset($request->status[$week])) {
-                    $jurnal->status = $request->status[$week] === 'approve' ? 'approved' : 'rejected';
+                    // Update status berdasarkan aksi reviewer
+                    $jurnal->status = $request->status[$week] === 'approve' ?
+                        Jurnal::STATUS_APPROVED :
+                        Jurnal::STATUS_REJECTED;
 
-                    // Only update comment if it exists in the request
-                    if ($request->status[$week] === 'reject' && isset($request->comments[$week])) {
+                    // Update komentar jika ditolak
+                    if ($request->status[$week] === 'reject') {
+                        if (!isset($request->comments[$week]) || empty($request->comments[$week])) {
+                            throw new \Exception('Komentar wajib diisi untuk jurnal yang ditolak');
+                        }
                         $jurnal->reviewer_comment = $request->comments[$week];
-                    } elseif ($request->status[$week] === 'approve') {
+                    } else {
                         $jurnal->reviewer_comment = null;
                     }
 

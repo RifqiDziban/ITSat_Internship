@@ -22,7 +22,7 @@
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Bulan</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Rentang Waktu</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah Pekan</th>
-
+                        <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                         <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
                     </tr>
                 </thead>
@@ -38,9 +38,16 @@
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
                                 Pekan {{ $block['pekan_mulai'] }} - {{ $block['pekan_akhir'] }} ({{ $block['total_pekan'] }} Pekan)
                             </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-start text-sm">
+                                @if($block['is_completed'])
+                                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">
+                                        Completed
+                                    </span>
+                                @endif
+                            </td>
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">
                                 <a href="{{ route('reviewer.v-detail-jurnal-kegiatan', ['id' => $user->id, 'block' => $block['block_number']]) }}"
-                                    class="text-blue-600 hover:text-blue-900">View</a>
+                                    class="text-red-600 hover:text-red-900">View</a>
                                 </td>
                             </tr>
                         @endforeach
