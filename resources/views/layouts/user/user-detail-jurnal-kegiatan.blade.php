@@ -68,7 +68,7 @@
                         </p>
                     </div>
                 </div>
-                
+
                 <div class="flex items-center mb-4">
                     <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
                         <i class="fas fa-tasks text-red-600 text-lg"></i>

@@ -68,4 +68,49 @@ class AdminJurnalKegiatanController extends Controller
         $user = $jurnal->user;
         return view('layouts.admin.admin-detail-jurnal-kegiatan', compact('jurnal', 'user'));
     }
+
+    public function edit($id)
+    {
+        $jurnal = Jurnal::with('user')->findOrFail($id);
+        return view('layouts.admin.admin-edit-jurnal-kegiatan', compact('jurnal'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'task' => 'required|string',
+        ]);
+
+        $jurnal = Jurnal::findOrFail($id);
+        $jurnal->update([
+            'task' => $request->task,
+        ]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Jurnal berhasil diperbarui'
+            ]);
+        }
+
+        return redirect()->route('admin-detail-jurnal-kegiatan', $jurnal->id)
+            ->with('success', 'Jurnal berhasil diperbarui');
+    }
+
+    public function destroy($id)
+    {
+        $jurnal = Jurnal::findOrFail($id);
+        $user_id = $jurnal->user_id;
+        $jurnal->delete();
+
+        if (request()->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Jurnal berhasil dihapus'
+            ]);
+        }
+
+        return redirect()->route('admin-data-jurnal-kegiatan', $user_id)
+            ->with('success', 'Jurnal berhasil dihapus');
+    }
 }
