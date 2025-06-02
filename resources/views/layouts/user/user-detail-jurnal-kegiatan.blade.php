@@ -47,6 +47,28 @@
 
             <!-- Task Section -->
             <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
+                <!-- Jurnal Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-calendar-week text-red-600 mr-3"></i>
+                            <h3 class="font-semibold text-gray-800">Pekan</h3>
+                        </div>
+                        <p class="text-gray-700 text-sm sm:text-base">Pekan ke-{{ $jurnal->pekan_ke }}</p>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-calendar-alt text-red-600 mr-3"></i>
+                            <h3 class="font-semibold text-gray-800">Tanggal Mulai - Akhir</h3>
+                        </div>
+                        <p class="text-gray-700 text-sm sm:text-base">
+                            {{ \Carbon\Carbon::parse($jurnal->tanggal_mulai)->format('d M Y') }} s.d.
+                            {{ \Carbon\Carbon::parse($jurnal->tanggal_akhir)->format('d M Y') }}
+                        </p>
+                    </div>
+                </div>
+                
                 <div class="flex items-center mb-4">
                     <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
                         <i class="fas fa-tasks text-red-600 text-lg"></i>

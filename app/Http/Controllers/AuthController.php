@@ -34,11 +34,11 @@ class AuthController extends Controller
             session(['auth_token' => $token]);
 
             if ($user->role === 'admin') {
-                return redirect()->route('admin')->with('success', 'Login berhasil!');
+                return redirect()->route('admin-dashboard')->with('success', 'Login berhasil!');
             } elseif ($user->role === 'reviewer') {
-                return redirect()->route('reviewer')->with('success', 'Login berhasil!');
+                return redirect()->route('v-dashboard')->with('success', 'Login berhasil!');
             } else {
-                return redirect()->route('user')->with('success', 'Login berhasil!');
+                return redirect()->route('user-dashboard')->with('success', 'Login berhasil!');
             }
         }
 

@@ -7,7 +7,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">Daftar Perencanaan</h2>
-                    <p class="text-gray-500 mt-1">Kelola Perencanaan Magang</p>
+                    <p class="text-gray-500 mt-1">Monitoring dan Kelola Perencanaan Kegiatan Magang Mahasiswa</p>
                 </div>
                 <div class="mt-4 md:mt-0">
                     <div class="relative">

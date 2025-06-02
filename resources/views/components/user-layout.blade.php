@@ -10,43 +10,17 @@
         <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
         @vite('resources/css/app.css')
-
-    <style>
-        @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
-
-        .font-family-karla {
-            font-family: karla;
-        }
-
-        .bg-sidebar {
-            background: #1C2938;
-        }
-
-        .cta-btn {
-            color: rgb(0, 0, 0);
-        }
-
-        .upgrade-btn {
-            background: #B6252A;
-        }
-
-        .upgrade-btn:hover {
-            background: #B6252A;
-        }
-
-        .active-nav-link {
-        background: #1C2938;
-        }
-
-        .nav-item:hover {
-            background: #B6252A;
-        }
-
-        .account-link:hover {
-            background: #B6252A;
-        }
-    </style> 
-
+        <style>
+            @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
+            .font-family-karla { font-family: karla; }
+            .bg-sidebar { background: #1C2938; }
+            .cta-btn { color: rgb(0, 0, 0); }
+            .upgrade-btn { background: #B6252A; }
+            .upgrade-btn:hover { background: #B6252A; }
+            .active-nav-link { background: #1C2938; }
+            .nav-item:hover { background: #B6252A; }
+            .account-link:hover { background: #B6252A; }
+        </style>
 </head>
 
 <body class="bg-gray-100 font-family-karla flex">
@@ -203,7 +177,7 @@
                 @yield('content')
             </main>
             <footer class="w-full bg-white text-right p-4">
-                <a target="_blank" href="">&copy; 2025 PKL Polinela All Rights
+                <a target="_blank" href="">&copy; 2025 PKL Polinela. All Rights
                     Reserved.</a>
             </footer>
         </div>

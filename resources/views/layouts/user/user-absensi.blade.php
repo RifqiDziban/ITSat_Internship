@@ -2,6 +2,20 @@
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
+    
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800 flex items-center">Data Kehadiran</h1>
+        @if(!isset($message) && isset($absensis))
+        <div class="flex items-center gap-2">
+            <a href="{{ route('user-add-absensi') }}">
+                <button class="bg-gray-900 text-white px-4 py-2 hover:bg-gray-900 rounded-md transition duration-300">
+                    Tambah Absensi
+                </button>
+            </a>
+        </div>
+        @endif
+    </div>
+    
     @if(isset($message))
         <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md mb-6">
             <div class="flex items-center">
@@ -15,20 +29,7 @@
             </a>
         </div>
     @endif
-
-    <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-gray-800 flex items-center">Data Kehadiran</h1>
-        @if(!isset($message) && isset($absensis))
-            <div class="flex items-center gap-2">
-                <a href="{{ route('user-add-absensi') }}">
-                    <button class="bg-gray-900 text-white px-4 py-2 hover:bg-gray-900 rounded-md transition duration-300">
-                        Tambah Absensi
-                    </button>
-                </a>
-            </div>
-        @endif
-    </div>
-
+    
     @if(!isset($message) && isset($absensis))
     <div class="overflow-x-auto bg-white rounded-lg shadow">
         <div class="max-h-[600px] overflow-y-auto">

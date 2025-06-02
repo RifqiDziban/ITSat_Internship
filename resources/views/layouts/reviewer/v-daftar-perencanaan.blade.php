@@ -7,7 +7,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">Daftar Perencanaan</h2>
-                    <p class="text-gray-500 mt-1">Kelola Perencanaan Magang</p>
+                    <p class="text-gray-500 mt-1">Monitoring Perencanaan Kegiatan Magang Mahasiswa</p>
                 </div>
                 <div class="mt-4 md:mt-0">
                     <div class="relative">
@@ -43,9 +43,6 @@
                         </th>
                         <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
                             Periode Magang
-                        </th>
-                        <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Actions
                         </th>
                     </tr>
                 </thead>
@@ -83,14 +80,6 @@
                                     </span>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 text-center text-sm font-medium">
-                                <a href="{{ route('reviewer.edit-perencanaan', $perencanaan->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
-                                <form action="{{ route('reviewer.perencanaan.destroy', $perencanaan->id) }}" method="POST" class="inline" id="delete-form-{{ $perencanaan->id }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="button" class="text-red-600 hover:text-red-900" onclick="confirmDelete({{ $perencanaan->id }})">Delete</button>
-                                </form>
-                            </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -98,24 +87,4 @@
         </div>
     </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    function confirmDelete(id) {
-        Swal.fire({
-            title: 'Apakah Anda Yakin?',
-            text: 'Data ini akan dihapus secara permanen.',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Ya, Hapus',
-            cancelButtonText: 'Batal',
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                document.getElementById('delete-form-' + id).submit();
-            }
-        });
-    }
-</script>
 @endsection
