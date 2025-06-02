@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Support\Facades\Hash;
-use App\Models\User;
-use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
@@ -17,14 +15,12 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function submitLogin(Request $request)
+    public function submitLogin(LoginRequest $request)
     {
         $this->ensureIsNotRateLimited($request);
 
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
-        ]);
+        // validasi sudah otomatis oleh LoginRequest
+        $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
@@ -43,6 +39,7 @@ class AuthController extends Controller
         }
 
         RateLimiter::hit($this->throttleKey($request));
+
         return back()->withErrors([
             'email' => 'Email atau password salah.',
         ])->withInput();
@@ -66,7 +63,6 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        // Hapus token
         if (Auth::check()) {
             Auth::user()->tokens()->delete();
         }
@@ -76,30 +72,5 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
-    }
-
-    public function showRegistration()
-    {
-        return view('auth.register');
-    }
-
-    public function submitRegistration(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => 'user', // Default role
-        ]);
-
-        Auth::login($user);
-
-        return redirect()->route('user');
     }
 }

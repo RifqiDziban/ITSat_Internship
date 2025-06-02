@@ -52,7 +52,7 @@
                         <div class="relative">
                             <textarea name="task" id="task" rows="6"
                                 class="w-full pl-4 pr-4 py-3 rounded-lg border border-gray-300 text-gray-700 focus:outline-none focus:border-gray-900 focus:ring-1"
-                                required>{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
+                                required inputmode="text" maxlength="10000">{{ old('task', isset($jurnal) ? $jurnal->task : '') }}</textarea>
                         </div>
                         @error('task')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
@@ -137,7 +137,7 @@
                             if (xhr.responseJSON && xhr.responseJSON.message) {
                                 errorMessage = xhr.responseJSON.message;
                             }
-                            
+
                             Swal.fire({
                                 title: 'Gagal!',
                                 text: errorMessage,

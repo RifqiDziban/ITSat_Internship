@@ -68,7 +68,11 @@
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">No Handphone</label>
                         <input type="text" name="no_handphone" value="{{ old('no_handphone', $profile->no_handphone) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="numeric" pattern="[0-9]*" maxlength="15">
+                        @error('no_handphone')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
 
@@ -79,13 +83,19 @@
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
                         <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $profile->tempat_lahir) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300" inputmode="text" maxlength="75">
+                        @error('tempat_lahir')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
                         <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                        @error('tanggal_lahir')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="form-group">
@@ -95,14 +105,20 @@
                             <option value="Laki-laki" {{ $profile->gender == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
                             <option value="Perempuan" {{ $profile->gender == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                         </select>
+                        @error('gender')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
             </div>
 
             <div class="mt-4">
                 <label class="block text-gray-700 font-medium mb-2">Alamat</label>
-                <textarea name="alamat" rows="3" 
-                    class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">{{ old('alamat', $profile->alamat) }}</textarea>
+                <textarea name="alamat" rows="3"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300" inputmode="text" maxlength="255">{{ old('alamat', $profile->alamat) }}</textarea>
+                @error('alamat')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
 
             <!-- Password Section -->
@@ -113,7 +129,7 @@
                     <small class="text-gray-500 block mb-2">*Kosongkan jika tidak ingin mengubah password</small>
                     <div class="relative">
                         <input type="password" name="password" id="password"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300">
+                            class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300" inputmode="text" maxlength="255">
                         <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
                             <svg id="eyeOpen" class="w-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
@@ -126,6 +142,9 @@
                             </svg>
                         </button>
                     </div>
+                    @error('password')
+                        <span class="text-red-500 text-sm">{{ $message }}</span>
+                    @enderror
                 </div>
             </div>
 
@@ -144,6 +163,11 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 $(document).ready(function () {
+    // Restrict phone number to digits only
+    $('input[name="no_handphone"]').on('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
     // Toggle Password Visibility
     $('#togglePassword').on('click', function() {
         const passwordField = $('#password');
@@ -166,8 +190,40 @@ $(document).ready(function () {
         e.preventDefault();
 
         // Reset border dan pesan error sebelumnya
-        $('input, select').removeClass('border-red-500');
-        $('span.text-red-500').remove();
+        $('input, select, textarea').removeClass('border-red-500');
+        $('.error-message').remove();
+
+        // Check if all required fields are filled
+        const requiredFields = [
+            'no_handphone', 'tempat_lahir', 'tanggal_lahir',
+            'gender', 'alamat'
+        ];
+
+        let isValid = true;
+        requiredFields.forEach(field => {
+            const element = $(`[name="${field}"]`);
+            if ((!element.val() || element.val().trim() === '')) {
+                isValid = false;
+                element.addClass('border-red-500');
+                element.after('<span class="error-message text-red-500 text-sm">Kolom ini harus diisi</span>');
+            }
+        });
+
+        if (!isValid) {
+            Swal.fire({
+                title: 'Data Belum Lengkap!',
+                text: 'Harap lengkapi semua kolom yang wajib diisi.',
+                icon: 'error',
+                confirmButtonColor: '#dc2626',
+                confirmButtonText: 'Tutup'
+            });
+
+            // Scroll to first error
+            $('html, body').animate({
+                scrollTop: $('.border-red-500').first().offset().top - 100
+            }, 500);
+            return;
+        }
 
         let formData = new FormData(this);
         let actionUrl = $(this).attr('action');
@@ -185,6 +241,10 @@ $(document).ready(function () {
                     icon: 'success',
                     confirmButtonColor: '#2563eb',
                     confirmButtonText: 'Oke',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        location.reload();
+                    }
                 });
             },
             error: function (xhr) {
@@ -192,11 +252,23 @@ $(document).ready(function () {
                     const errors = xhr.responseJSON.errors;
                     for (let field in errors) {
                         const errorMessage = errors[field][0];
-                        const fieldElement = $(`[name=${field}]`);
+                        const fieldElement = $(`[name="${field}"]`);
                         fieldElement.addClass('border-red-500');
-                        fieldElement.next('span').remove();
-                        fieldElement.after(`<span class="text-red-500 text-sm">${errorMessage}</span>`);
+                        fieldElement.after(`<span class="error-message text-red-500 text-sm">${errorMessage}</span>`);
                     }
+
+                    Swal.fire({
+                        title: 'Data Belum Lengkap!',
+                        text: 'Harap perbaiki kesalahan pada form.',
+                        icon: 'error',
+                        confirmButtonColor: '#dc2626',
+                        confirmButtonText: 'Tutup'
+                    });
+
+                    // Scroll to first error
+                    $('html, body').animate({
+                        scrollTop: $('.border-red-500').first().offset().top - 100
+                    }, 500);
                 } else {
                     Swal.fire({
                         title: 'Gagal!',

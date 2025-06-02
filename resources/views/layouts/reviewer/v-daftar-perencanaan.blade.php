@@ -11,8 +11,8 @@
                 </div>
                 <div class="mt-4 md:mt-0">
                     <div class="relative">
-                        <input type="text" 
-                            placeholder="Cari Mahasiswa" 
+                        <input type="text"
+                            placeholder="Cari Mahasiswa"
                             class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
                             id="searchInput">
                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">

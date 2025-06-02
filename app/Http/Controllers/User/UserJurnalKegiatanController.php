@@ -15,7 +15,9 @@ class UserJurnalKegiatanController extends Controller
         $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
         if (!$perencanaan) {
-            return view('layouts.user.user-jurnal-kegiatan', ['message' => 'Lengkapi perencaan terlabih dahulu untuk mengakses menu ini.']);
+            return view('layouts.user.user-jurnal-kegiatan',[
+            'message' => 'Lengkapi perencanaan terlabih dahulu untuk mengakses menu ini.',
+            ]);
         }
 
         $startDate = Carbon::parse($perencanaan->tanggal_mulai)->setTimezone('Asia/Jakarta')->startOfDay();
