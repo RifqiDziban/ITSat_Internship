@@ -15,8 +15,8 @@ class UserJurnalKegiatanController extends Controller
         $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
 
         if (!$perencanaan) {
-            return view('layouts.user.user-jurnal-kegiatan',[
-            'message' => 'Lengkapi perencanaan terlabih dahulu untuk mengakses menu ini.',
+            return view('layouts.user.user-jurnal-kegiatan', [
+                'message' => 'Lengkapi perencanaan terlabih dahulu untuk mengakses menu ini.',
             ]);
         }
 
@@ -134,7 +134,7 @@ class UserJurnalKegiatanController extends Controller
                 'tanggal_mulai' => $request->tanggal_mulai,
                 'tanggal_akhir' => $request->tanggal_akhir,
                 'task' => $request->task,
-                'status' => 'pending',
+                'status' => Jurnal::STATUS_PENDING,
                 'reviewer_comment' => null
             ]
         );
@@ -155,16 +155,25 @@ class UserJurnalKegiatanController extends Controller
             'tanggal_akhir' => 'required|date'
         ]);
 
+        // Jika status sebelumnya ditolak, reset ke pending
+        $newStatus = $jurnal->status === Jurnal::STATUS_REJECTED ?
+            Jurnal::STATUS_PENDING :
+            $jurnal->status;
+
         $jurnal->update([
             'task' => $validated['task'],
             'pekan_ke' => $validated['pekan'],
             'tanggal_mulai' => $validated['tanggal_mulai'],
             'tanggal_akhir' => $validated['tanggal_akhir'],
-            'status' => 'pending' // Reset status when user edits
+            'status' => $newStatus,
+            'reviewer_comment' => $newStatus === Jurnal::STATUS_PENDING ? null : $jurnal->reviewer_comment
         ]);
 
-        return redirect()->route('user-jurnal-kegiatan')
-            ->with('success', 'Jurnal berhasil diperbarui dan status kembali ke "Belum verifikasi"');
+        $message = $newStatus === Jurnal::STATUS_PENDING ?
+            'Jurnal berhasil diperbarui dan status kembali ke "Belum verifikasi"' :
+            'Jurnal berhasil diperbarui';
+
+        return redirect()->route('user-jurnal-kegiatan')->with('success', $message);
     }
 
 

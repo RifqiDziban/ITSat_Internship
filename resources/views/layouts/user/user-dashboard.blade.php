@@ -58,7 +58,7 @@
                     <i class="fas fa-user-edit text-2xl"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-gray-800 font-semibold">Edit Profile</p>
+                    <p class="text-gray-800 font-semibold">Edit Profil</p>
                     <p class="text-gray-500 text-sm">Update informasi pribadi</p>
                 </div>
             </div>
@@ -70,7 +70,7 @@
             <div class="text-gray-700 space-y-2">
                 <p class="font-medium">Untuk memulai penggunaan aplikasi, silakan ikuti langkah-langkah berikut:</p>
                 <ol class="list-decimal list-inside space-y-1 ml-2">
-                    <li>Lengkapi data profil Anda di halaman <a href="{{ route('user-profile') }}" class="underline hover:text-blue-900">Edit Profile</a></li>
+                    <li>Lengkapi data profil Anda di halaman <a href="{{ route('user-profile') }}" class="underline hover:text-blue-900">Edit Profil</a></li>
                     <li>Buat perencanaan kegiatan magang Anda di halaman <a href="{{ route('user-perencanaan') }}" class="underline hover:text-blue-900">Lihat Perencanaan</a></li>
                     <li>Setelah melengkapi profil dan perencanaan, Anda dapat mengakses fitur:</li>
                     <ul class="list-disc list-inside ml-6 space-y-1">

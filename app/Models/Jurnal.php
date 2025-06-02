@@ -9,7 +9,21 @@ class Jurnal extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'perencanaan_id', 'profile_id', 'pekan_ke', 'tanggal_mulai', 'tanggal_akhir', 'task'];
+    const STATUS_EMPTY = 'empty';
+    const STATUS_PENDING = 'pending';
+    const STATUS_APPROVED = 'approved';
+    const STATUS_REJECTED = 'rejected';
+
+    protected $fillable = [
+        'user_id',
+        'perencanaan_id',
+        'pekan_ke',
+        'tanggal_mulai',
+        'tanggal_akhir',
+        'task',
+        'status',
+        'reviewer_comment'
+    ];
 
     public function user()
     {
@@ -26,5 +40,3 @@ class Jurnal extends Model
         return $this->belongsTo(Profile::class);
     }
 }
-
-
