@@ -88,6 +88,9 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/daftar-jurnal', [AdminJurnalKegiatanController::class, 'index'])->name('admin-daftar-jurnal-kegiatan');
     Route::get('/admin/jurnal/{id}/data', [AdminJurnalKegiatanController::class, 'show'])->name('admin-data-jurnal-kegiatan');
     Route::get('/admin/jurnal/{id}/detail', [AdminJurnalKegiatanController::class, 'showDetail'])->name('admin-detail-jurnal-kegiatan');
+    Route::get('/jurnal-kegiatan/edit/{id}', [AdminJurnalKegiatanController::class, 'edit'])->name('admin-edit-jurnal-kegiatan');
+    Route::put('/jurnal-kegiatan/update/{id}', [AdminJurnalKegiatanController::class, 'update'])->name('admin-update-jurnal-kegiatan');
+    Route::delete('/jurnal-kegiatan/delete/{id}', [AdminJurnalKegiatanController::class, 'destroy'])->name('admin-delete-jurnal-kegiatan');
 
     Route::get('/admin/penilaian', [AdminPenilaianController::class, 'index'])->name('admin.penilaian.index');
     Route::get('/admin/penilaian/add/{perencanaan}', [AdminPenilaianController::class, 'add'])->name('admin.penilaian.add');
