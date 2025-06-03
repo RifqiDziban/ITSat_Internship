@@ -198,7 +198,7 @@
                             </label>
                             <p class="pl-1">atau drag and drop</p>
                         </div>
-                        <p class="text-xs text-gray-500">PDF, JPG, PNG (maks. 5MB)</p>
+                        <p class="text-xs text-gray-500">PDF, JPG, PNG (maks. 2MB)</p>
                     </div>
                 </div>
                 @error('ktp')

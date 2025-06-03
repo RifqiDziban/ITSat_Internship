@@ -110,7 +110,6 @@
                     isValid = false;
                     $('#jobdesk-error').removeClass('hidden');
 
-                    // Show SweetAlert notification
                     Swal.fire({
                         title: 'Perhatian!',
                         text: 'Mohon pilih 1-5 jobdesk.',
@@ -122,29 +121,46 @@
                     $('#jobdesk-error').addClass('hidden');
                 }
 
-                if ($('#tanggal_mulai').val() === "") {
+                // Date validation
+                const tanggalMulai = $('#tanggal_mulai').val();
+                const tanggalAkhir = $('#tanggal_akhir').val();
+
+                if (tanggalMulai === "") {
                     isValid = false;
                     $('#tanggal_mulai').addClass('border-red-500');
                     $('#tanggal_mulai').after('<span class="text-red-500 text-sm">Tanggal mulai harus diisi</span>');
                 }
 
-                if ($('#tanggal_akhir').val() === "") {
+                if (tanggalAkhir === "") {
                     isValid = false;
                     $('#tanggal_akhir').addClass('border-red-500');
                     $('#tanggal_akhir').after('<span class="text-red-500 text-sm">Tanggal selesai harus diisi</span>');
+                }
+
+                // Check if end date is before start date
+                if (tanggalMulai && tanggalAkhir) {
+                    const startDate = new Date(tanggalMulai);
+                    const endDate = new Date(tanggalAkhir);
+
+                    if (endDate < startDate) {
+                        isValid = false;
+                        $('#tanggal_akhir').addClass('border-red-500');
+                        $('#tanggal_akhir').after('<span class="text-red-500 text-sm">Tanggal selesai harus setelah tanggal mulai</span>');
+
+                        Swal.fire({
+                            title: 'Perhatian!',
+                            text: 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+                            icon: 'warning',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'Oke'
+                        });
+                    }
                 }
 
                 if (!isValid) {
                     if (selectedJobdesks < 1 || selectedJobdesks > 5) {
                         return; // Already showed the jobdesk error
                     }
-                    Swal.fire({
-                        title: 'Perhatian!',
-                        text: 'Mohon lengkapi semua kolom yang wajib diisi.',
-                        icon: 'warning',
-                        confirmButtonColor: '#2563eb',
-                        confirmButtonText: 'Oke'
-                    });
                     return;
                 }
 
@@ -166,10 +182,25 @@
                             window.location.href = '{{ route("user-perencanaan") }}';
                         });
                     },
-                    error: function () {
+                    error: function (xhr) {
+                        let errorMessage = 'Terjadi kesalahan saat menyimpan data.';
+
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        } else if (xhr.responseJSON && xhr.responseJSON.errors) {
+                            // Handle other validation errors from server
+                            const errors = xhr.responseJSON.errors;
+                            for (const field in errors) {
+                                if (errors[field][0]) {
+                                    errorMessage = errors[field][0];
+                                    break;
+                                }
+                            }
+                        }
+
                         Swal.fire({
                             title: 'Gagal!',
-                            text: 'Terjadi kesalahan saat menyimpan data.',
+                            text: errorMessage,
                             icon: 'error',
                             confirmButtonColor: '#dc2626',
                             confirmButtonText: 'Tutup'

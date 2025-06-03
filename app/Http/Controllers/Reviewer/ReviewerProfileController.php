@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Reviewer;
 use App\Http\Controllers\Controller;
 use App\Models\Profile;
 use Illuminate\Http\Request;
+use App\Http\Requests\Reviewer\UpdateReviewerProfileRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -18,18 +19,8 @@ class ReviewerProfileController extends Controller
         return view('layouts.reviewer.v-profile', compact('profile'));
     }
 
-    public function store(Request $request)
+      public function store(UpdateReviewerProfileRequest $request)
     {
-        $request->validate([
-            'no_handphone' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required|date',
-            'alamat' => 'required',
-            'gender' => 'required',
-            'password' => 'nullable|min:6',
-            'photo_profile' => 'nullable|image|max:2048',
-        ]);
-
         $profile = Auth::user()->profile()->updateOrCreate(
             ['user_id' => Auth::id()],
             [
@@ -38,10 +29,10 @@ class ReviewerProfileController extends Controller
                 'tanggal_lahir' => $request->tanggal_lahir,
                 'alamat' => $request->alamat,
                 'gender' => $request->gender,
-                'asal_kampus' => null,  // Reviewer tidak memiliki field asal_kampus
-                'jurusan' => null,     // Reviewer tidak memiliki field jurusan
-                'semester' => null,     // Reviewer tidak memiliki field semester
-                'ktp_path' => null,     // Reviewer tidak memiliki field KTP
+                'asal_kampus' => null,
+                'jurusan' => null,
+                'semester' => null,
+                'ktp_path' => null,
             ]
         );
 
@@ -51,9 +42,7 @@ class ReviewerProfileController extends Controller
             $user->save();
         }
 
-        // Mengupload foto profil jika ada
         if ($request->hasFile('photo_profile')) {
-            // Hapus foto lama jika ada
             if ($profile->photo_profile) {
                 Storage::disk('public')->delete($profile->photo_profile);
             }

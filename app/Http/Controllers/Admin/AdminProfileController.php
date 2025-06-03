@@ -7,7 +7,7 @@ use App\Models\Profile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\UpdateAdminProfileRequest;
 
 class AdminProfileController extends Controller
 {
@@ -18,18 +18,8 @@ class AdminProfileController extends Controller
         return view('layouts.admin.admin-profile', compact('profile'));
     }
 
-    public function store(Request $request)
+        public function store(UpdateAdminProfileRequest $request)
     {
-        $request->validate([
-            'no_handphone' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required|date',
-            'alamat' => 'required',
-            'gender' => 'required',
-            'password' => 'nullable|min:6',
-            'photo_profile' => 'nullable|image|max:2048',
-        ]);
-
         $profile = Auth::user()->profile()->updateOrCreate(
             ['user_id' => Auth::id()],
             [
@@ -38,24 +28,22 @@ class AdminProfileController extends Controller
                 'tanggal_lahir' => $request->tanggal_lahir,
                 'alamat' => $request->alamat,
                 'gender' => $request->gender,
-                'asal_kampus' => null,  // Admin tidak memiliki field asal_kampus
-                'jurusan' => null,      // Admin tidak memiliki field jurusan
-                'semester' => null,      // Admin tidak memiliki field semester
-                'ktp_path' => null,      // Admin tidak memiliki field KTP
+                'asal_kampus' => null,
+                'jurusan' => null,
+                'semester' => null,
+                'ktp_path' => null,
             ]
         );
 
         if ($request->password) {
             $user = Auth::user();
-            $user->password = Hash::make($request->password);
+            $user->password = \Hash::make($request->password);
             $user->save();
         }
 
-        // Mengupload foto profil jika ada
         if ($request->hasFile('photo_profile')) {
-            // Hapus foto lama jika ada
             if ($profile->photo_profile) {
-                Storage::disk('public')->delete($profile->photo_profile);
+                \Storage::disk('public')->delete($profile->photo_profile);
             }
 
             $path = $request->file('photo_profile')->store('profiles', 'public');
@@ -66,4 +54,5 @@ class AdminProfileController extends Controller
 
         return redirect()->route('profile-admin')->with('success', 'Profile updated successfully');
     }
+
 }

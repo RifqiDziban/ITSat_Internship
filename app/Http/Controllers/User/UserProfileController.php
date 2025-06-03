@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
+use App\Http\Requests\User\UpdateUserProfileRequest;
+
 
 class UserProfileController extends Controller
 {
@@ -18,22 +19,8 @@ class UserProfileController extends Controller
         return view('layouts.user.user-profile', compact('profile'));
     }
 
-    public function store(Request $request)
+    public function store(UpdateUserProfileRequest $request)
     {
-        $request->validate([
-            'photo_profile' => 'nullable|image|max:2048',
-            'asal_kampus' => 'required',
-            'jurusan' => 'required|string|max:100',
-            'semester' => 'required|string|max:20',
-            'no_handphone' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required|date',
-            'gender' => 'required',
-            'alamat' => 'required',
-            'ktp' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120', // Changed to nullable
-            'password' => 'nullable|min:6',
-        ]);
-
         DB::beginTransaction();
 
         try {
@@ -57,9 +44,7 @@ class UserProfileController extends Controller
                 $user->save();
             }
 
-            // Handle photo profile upload
             if ($request->hasFile('photo_profile')) {
-                // Delete old photo if exists
                 if ($profile->photo_profile) {
                     Storage::disk('public')->delete($profile->photo_profile);
                 }
@@ -68,21 +53,14 @@ class UserProfileController extends Controller
                 $profile->photo_profile = $path;
             }
 
-            // Handle KTP upload
             if ($request->hasFile('ktp')) {
-                // Delete old KTP if exists
                 if ($profile->ktp_path) {
                     Storage::disk('public')->delete($profile->ktp_path);
                 }
 
                 $file = $request->file('ktp');
-                $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
                 $extension = $file->getClientOriginalExtension();
-
-                // Buat nama file yang unik
                 $fileName = 'ktp_' . Auth::id() . '_' . time() . '.' . $extension;
-
-                // Simpan file ke folder ktp
                 $path = $file->storeAs('ktp', $fileName, 'public');
                 $profile->ktp_path = $path;
             }
@@ -102,4 +80,5 @@ class UserProfileController extends Controller
             ], 500);
         }
     }
+
 }
