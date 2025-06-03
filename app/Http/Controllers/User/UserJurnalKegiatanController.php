@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Jurnal;
 use App\Models\Perencanaan;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use App\Http\Requests\User\StoreJurnalRequest;
+use App\Http\Requests\User\UpdateJurnalRequest;
+
 
 class UserJurnalKegiatanController extends Controller
 {
@@ -113,16 +115,10 @@ class UserJurnalKegiatanController extends Controller
             'tanggal_akhir' => Carbon::parse($jurnal->tanggal_akhir)
         ]);
     }
-    public function store(Request $request)
+
+    public function store(StoreJurnalRequest $request)
     {
         $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
-
-        $request->validate([
-            'pekan' => 'required|numeric',
-            'task' => 'required|string',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_akhir' => 'required|date'
-        ]);
 
         Jurnal::updateOrCreate(
             [
@@ -142,29 +138,22 @@ class UserJurnalKegiatanController extends Controller
         return redirect()->route('user-jurnal-kegiatan')->with('success', 'Jurnal berhasil disimpan');
     }
 
-    public function update(Request $request, Jurnal $jurnal)
+
+    public function update(UpdateJurnalRequest $request, Jurnal $jurnal)
     {
         if ($jurnal->user_id !== auth()->id()) {
             abort(403);
         }
 
-        $validated = $request->validate([
-            'task' => 'required|string',
-            'pekan' => 'required|numeric',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_akhir' => 'required|date'
-        ]);
-
-        // Jika status sebelumnya ditolak, reset ke pending
         $newStatus = $jurnal->status === Jurnal::STATUS_REJECTED ?
             Jurnal::STATUS_PENDING :
             $jurnal->status;
 
         $jurnal->update([
-            'task' => $validated['task'],
-            'pekan_ke' => $validated['pekan'],
-            'tanggal_mulai' => $validated['tanggal_mulai'],
-            'tanggal_akhir' => $validated['tanggal_akhir'],
+            'task' => $request->task,
+            'pekan_ke' => $request->pekan,
+            'tanggal_mulai' => $request->tanggal_mulai,
+            'tanggal_akhir' => $request->tanggal_akhir,
             'status' => $newStatus,
             'reviewer_comment' => $newStatus === Jurnal::STATUS_PENDING ? null : $jurnal->reviewer_comment
         ]);
@@ -175,6 +164,7 @@ class UserJurnalKegiatanController extends Controller
 
         return redirect()->route('user-jurnal-kegiatan')->with('success', $message);
     }
+
 
 
     public function detail($id, $pekan)

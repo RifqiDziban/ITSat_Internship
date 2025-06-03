@@ -26,7 +26,7 @@
                             <i class="fas fa-info-circle text-red-600 text-lg"></i>
                         </div>
                         <div>
-                            <h3 class="font-semibold text-gray-800 text-lg">Status Jurnal</h3>
+                            <h3 class="font-semibold text-gray-800 text-lg">Status Log Kegiatan</h3>
                         </div>
                     </div>
                     @php

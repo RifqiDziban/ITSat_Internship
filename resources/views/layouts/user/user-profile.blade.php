@@ -120,7 +120,7 @@
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
                         <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}"
@@ -142,7 +142,7 @@
                         <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                     </div>
-                    
+
                     <div class="mt-3">
                         <label class="block text-gray-700 font-medium mb-1">Alamat <span class="text-xs text-gray-500 italic">*sesuai ktp</span></label>
                         <textarea name="alamat" rows="3"
@@ -152,10 +152,10 @@
 
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Lama Magang</label>
-                        <input type="text" name="" value=""
+                        <input type="text" name="lama_magang" value="{{ old('lama_magang', $profile->lama_magang) }}"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
-                            inputmode="text" maxlength="75">
-                        @error('#')
+                            placeholder="Contoh: 3 bulan" maxlength="50">
+                        @error('lama_magang')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
@@ -281,7 +281,7 @@ $(document).ready(function () {
         const requiredFields = [
             'asal_kampus', 'jurusan', 'semester',
             'no_handphone', 'tempat_lahir', 'tanggal_lahir',
-            'gender', 'alamat'
+            'gender', 'alamat','lama_magang'
         ];
 
         let isValid = true;

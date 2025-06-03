@@ -35,6 +35,7 @@ class UserProfileController extends Controller
                     'asal_kampus' => $request->asal_kampus,
                     'jurusan' => $request->jurusan,
                     'semester' => $request->semester,
+                    'lama_magang' => $request->lama_magang,
                 ]
             );
 

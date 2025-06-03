@@ -18,6 +18,7 @@ class UpdateUserProfileRequest extends FormRequest
             'asal_kampus' => 'required',
             'jurusan' => 'required|string|max:100',
             'semester' => 'required|string|max:20',
+            'lama_magang' => 'nullable|string|max:50',
             'no_handphone' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required|date',

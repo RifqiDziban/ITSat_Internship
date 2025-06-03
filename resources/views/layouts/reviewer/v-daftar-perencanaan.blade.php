@@ -47,7 +47,7 @@
                     </tr>
                 </thead>
 
-                <tbody class="bg-white divide-y divide-gray-200">
+                <tbody id="perencanaanTableBody" class="bg-white divide-y divide-gray-200">
                     @foreach ($perencanaans as $perencanaan)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">{{ $loop->iteration }}</td>
@@ -87,4 +87,33 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Fungsi pencarian dengan debounce untuk performa lebih baik
+    let searchTimer;
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#perencanaanTableBody tr');
+
+            rows.forEach(row => {
+                const name = row.querySelector('td:nth-child(2) .text-sm.font-medium').textContent.toLowerCase();
+                const email = row.querySelector('td:nth-child(2) .text-sm.text-gray-500').textContent.toLowerCase();
+                const jobdesk = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                const fee = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+
+                if (name.includes(searchValue) ||
+                    email.includes(searchValue) ||
+                    jobdesk.includes(searchValue) ||
+                    fee.includes(searchValue)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }, 300); // Debounce 300ms setelah user berhenti mengetik
+    });
+</script>
 @endsection

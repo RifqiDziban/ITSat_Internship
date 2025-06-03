@@ -81,14 +81,14 @@
                 </div>
             </div>
         </a>
-        
+
         <!-- Total Jurnal Card -->
         <a href="{{ route('admin-daftar-jurnal-kegiatan') }}" class="group transform hover:scale-[1.02] transition-all duration-300">
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300 h-full">
                 <div class="p-6">
                     <div class="flex justify-between items-start">
                         <div class="flex flex-col">
-                            <span class="text-sm font-medium text-gray-500">Total Jurnal Kegiatan</span>
+                            <span class="text-sm font-medium text-gray-500">Total Log Kegiatan</span>
                             <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalJurnal ?? 0 }}</span>
                             <span class="text-xs mt-2 flex items-center text-purple-600">
                             </span>
@@ -106,7 +106,7 @@
             </div>
         </a>
     </div>
-    
+
     <!-- Recent Activities -->
     <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-4 sm:space-y-0">
@@ -140,8 +140,8 @@
                 </div>
                 <!-- Search -->
                 <div class="relative w-full sm:w-auto">
-                    <input type="text" 
-                                placeholder="Cari Mahasiswa" 
+                    <input type="text"
+                                placeholder="Cari Mahasiswa"
                                 class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
                                 id="searchInput">
                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">
@@ -152,7 +152,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="overflow-x-auto -mx-4 sm:mx-0">
             <div class="inline-block min-w-full align-middle">
                 <div class="overflow-y-auto" style="max-height: 500px;">
@@ -218,7 +218,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Modal User Profile -->
     <div id="userProfileModal" class="fixed inset-0 hidden overflow-y-auto h-full w-full">
         <div class="relative top-20 mx-auto p-4 sm:p-5 border w-11/12 sm:w-3/4 lg:w-2/3 shadow-lg rounded-md bg-white">
@@ -298,14 +298,14 @@
         </div>
     </div>
 </div>
-    
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     // Toggle Filter Dropdown
     document.getElementById('filterButton').addEventListener('click', function() {
         document.getElementById('filterDropdown').classList.toggle('hidden');
     });
-    
+
     // Close Filter Dropdown when clicking outside
     document.addEventListener('click', function(event) {
         const filterDropdown = document.getElementById('filterDropdown');
@@ -357,9 +357,11 @@
             document.getElementById('modalSemester').textContent = profile.semester;
             document.getElementById('modalPhone').textContent = profile.no_handphone;
             document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
+            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
             document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
             document.getElementById('modalAddress').textContent = profile.alamat;
             document.getElementById('modalGender').textContent = profile.gender;
+            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
 
             // Handle KTP
             const ktpSection = document.getElementById('ktpSection');

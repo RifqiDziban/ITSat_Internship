@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\StoreUserRequest;
+use App\Http\Requests\Admin\UpdateUserRequest;
+
 
 class AdminDataUserController extends Controller
 {
@@ -21,14 +23,9 @@ class AdminDataUserController extends Controller
         return view('layouts.admin.admin-add-user');
     }
 
-    public function store(Request $request)
+    public function store(StoreUserRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|string|min:8',
-            'role' => 'required|in:admin,user,reviewer',
-        ]);
+        $validated = $request->validated();
 
         $user = new User();
         $user->name = $validated['name'];
@@ -39,9 +36,7 @@ class AdminDataUserController extends Controller
         $user->remember_token = Str::random(60);
         $user->save();
 
-        return response()->json([
-            'message' => 'User berhasil ditambahkan!'
-        ]);
+        return response()->json(['message' => 'User berhasil ditambahkan!']);
     }
 
     public function edit($id)
@@ -50,17 +45,11 @@ class AdminDataUserController extends Controller
         return view('layouts.admin.admin-edit-user', compact('user'));
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdateUserRequest $request, $id)
     {
+        $validated = $request->validated();
+
         $user = User::findOrFail($id);
-
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'password' => 'nullable|string|min:8',
-            'role' => 'required|in:admin,user,reviewer',
-        ]);
-
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         if (!empty($validated['password'])) {
