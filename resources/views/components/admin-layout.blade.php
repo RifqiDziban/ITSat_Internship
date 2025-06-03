@@ -53,7 +53,7 @@
             </a>
             <a href="{{ route('admin-daftar-jurnal-kegiatan') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-book-open mr-3"></i>
-                Daftar Jurnal Kegiatan
+                Daftar Log Kegiatan
             </a>
             <a href="{{ route('admin-daftar-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
                 <i class="fas fa-users mr-3"></i>
@@ -118,7 +118,7 @@
                     <i class="fas fa-user-check mr-3"></i> Daftar Absensi
                 </a>
                 <a href="{{ route('admin-daftar-jurnal-kegiatan') }}" class="flex items-center text-white py-2 pl-4 nav-item">
-                    <i class="fas fa-book-open mr-3"></i> Daftar Jurnal Kegiatan
+                    <i class="fas fa-book-open mr-3"></i> Daftar Log Kegiatan
                 </a>
                 <a href="{{ route('admin-daftar-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-users mr-3"></i>
