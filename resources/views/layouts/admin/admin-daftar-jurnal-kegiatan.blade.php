@@ -7,12 +7,12 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">Daftar Log</h2>
-                    <p class="text-gray-500 mt-1">Monitoring dan Monitoring Log Kegiatan Magang</p>
+                    <p class="text-gray-500 mt-1">Monitoring Log Kegiatan Magang</p>
                 </div>
                 <div class="mt-4 md:mt-0">
                     <div class="relative">
-                        <input type="text" 
-                                placeholder="Cari Mahasiswa" 
+                        <input type="text"
+                                placeholder="Cari Mahasiswa"
                                 class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
                                 id="searchInput">
                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">
@@ -24,7 +24,7 @@
                 </div>
             </div>
         </div>
-        
+
 
         <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
             <table class="min-w-full divide-y divide-gray-200">
@@ -41,7 +41,7 @@
                         </th>
                     </tr>
                 </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
+                <tbody id="jurnalTableBody" class="bg-white divide-y divide-gray-200">
                     @foreach ($users as $user)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">{{ $loop->iteration }}</td>
@@ -68,4 +68,28 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Fungsi pencarian dengan debounce untuk performa lebih baik
+    let searchTimer;
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#jurnalTableBody tr');
+
+            rows.forEach(row => {
+                const name = row.querySelector('td:nth-child(2) .text-sm.font-medium').textContent.toLowerCase();
+                const email = row.querySelector('td:nth-child(2) .text-sm.text-gray-500').textContent.toLowerCase();
+
+                if (name.includes(searchValue) || email.includes(searchValue)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }, 300); // Debounce 300ms setelah user berhenti mengetik
+    });
+</script>
 @endsection

@@ -107,7 +107,7 @@
         </a>
     </div>
 
-    <!-- Recent Activities -->
+     <!-- Recent Activities -->
     <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-4 sm:space-y-0">
             <h2 class="text-xl font-semibold text-gray-800">Informasi Mahasiswa</h2>
@@ -123,15 +123,18 @@
                             <div class="space-y-3">
                                 <div>
                                     <label class="block text-sm text-gray-600 mb-1">Jobdesk</label>
-                                    <select class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
+                                    <select id="jobdeskFilter" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
                                         <option value="">All Jobdesk</option>
-                                        <option value="web_development">Web Development</option>
-                                        <option value="mobile_development">Mobile Development</option>
                                         <option value="ui_ux_design">UI/UX Design</option>
                                         <option value="data_analysis">Data Analysis</option>
+                                        <option value="it_support">IT Support</option>
+                                        <option value="it_operation">IT Operation</option>
+                                        <option value="full_stack_developer">Full Stack Developer</option>
+                                        <option value="web_developer">Web Developer</option>
+                                        <option value="mobile_developer">Mobile Developer</option>
                                     </select>
                                 </div>
-                                <button class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors text-sm">
+                                <button id="applyFilter" class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors text-sm">
                                     Filter
                                 </button>
                             </div>
@@ -141,14 +144,14 @@
                 <!-- Search -->
                 <div class="relative w-full sm:w-auto">
                     <input type="text"
-                                placeholder="Cari Mahasiswa"
-                                class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
-                                id="searchInput">
-                        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                            </svg>
-                        </div>
+                        placeholder="Cari Mahasiswa"
+                        class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
+                        id="searchInput">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
         </div>
@@ -165,10 +168,10 @@
                                 <th class="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Detail</th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
+                        <tbody id="activitiesTableBody" class="bg-white divide-y divide-gray-200">
                             @if(isset($recentActivities) && $recentActivities->count() > 0)
                             @foreach($recentActivities as $activity)
-                            <tr class="hover:bg-gray-50">
+                            <tr class="hover:bg-gray-50" data-jobdesk="{{ strtolower(str_replace(' ', '_', $activity->title)) }}">
                                 <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center">
                                         <div class="flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10">
@@ -310,11 +313,57 @@
     document.addEventListener('click', function(event) {
         const filterDropdown = document.getElementById('filterDropdown');
         const filterButton = document.getElementById('filterButton');
-        if (!filterButton.contains(event.target) && !filterDropdown.contains(event.target)) {
-            filterDropdown.classList.add('hidden');
+        if (!filterButton.contains(event.target) && (!filterDropdown || !filterDropdown.contains(event.target))) {
+            document.getElementById('filterDropdown').classList.add('hidden');
         }
     });
 
+    // Debounce timer variable
+    let searchTimer;
+
+    // Combined search and filter function
+    function applyCombinedFilters() {
+        const searchValue = document.getElementById('searchInput').value.toLowerCase();
+        const selectedJobdesk = document.getElementById('jobdeskFilter').value.toLowerCase();
+        const rows = document.querySelectorAll('#activitiesTableBody tr');
+
+        rows.forEach(row => {
+            const name = row.querySelector('td:nth-child(1) .text-sm.font-medium').textContent.toLowerCase();
+            const email = row.querySelector('td:nth-child(1) .text-xs.sm\\:text-sm.text-gray-500').textContent.toLowerCase();
+            const jobdesk = row.querySelector('td:nth-child(2) .text-sm').textContent.toLowerCase();
+            const rowJobdesk = row.getAttribute('data-jobdesk').toLowerCase();
+
+            const matchesSearch = name.includes(searchValue) || email.includes(searchValue) || jobdesk.includes(searchValue);
+            const matchesFilter = selectedJobdesk === '' || rowJobdesk.includes(selectedJobdesk);
+
+            if (matchesSearch && matchesFilter) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    // Search functionality with debounce
+    document.getElementById('searchInput').addEventListener('input', function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(applyCombinedFilters, 300);
+    });
+
+    // Filter functionality
+    document.getElementById('applyFilter').addEventListener('click', function() {
+        applyCombinedFilters();
+        document.getElementById('filterDropdown').classList.add('hidden');
+    });
+
+    // Reset filters
+    document.getElementById('resetFilter')?.addEventListener('click', function() {
+        document.getElementById('jobdeskFilter').value = '';
+        document.getElementById('searchInput').value = '';
+        applyCombinedFilters();
+    });
+
+    // User profile modal functions
     function showUserProfile(userId) {
         // Show modal
         const modal = document.getElementById('userProfileModal');
@@ -338,7 +387,7 @@
             return response.json();
         })
         .then(data => {
-            console.log('Profile data:', data); // Debug log
+            console.log('Profile data:', data);
 
             if (!data.success) {
                 throw new Error(data.message || 'Gagal memuat data profil');
@@ -350,18 +399,15 @@
 
             document.getElementById('modalName').textContent = user.name;
             document.getElementById('modalEmail').textContent = user.email;
-
-            // Set profile data
-            document.getElementById('modalKampus').textContent = profile.asal_kampus;
-            document.getElementById('modalJurusan').textContent = profile.jurusan;
-            document.getElementById('modalSemester').textContent = profile.semester;
-            document.getElementById('modalPhone').textContent = profile.no_handphone;
-            document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
-            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
-            document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
-            document.getElementById('modalAddress').textContent = profile.alamat;
-            document.getElementById('modalGender').textContent = profile.gender;
-            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
+            document.getElementById('modalKampus').textContent = profile.asal_kampus || '-';
+            document.getElementById('modalJurusan').textContent = profile.jurusan || '-';
+            document.getElementById('modalSemester').textContent = profile.semester || '-';
+            document.getElementById('modalPhone').textContent = profile.no_handphone || '-';
+            document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir || '-';
+            document.getElementById('modalLamaMagang').textContent = profile.lama_magang || '-';
+            document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir || '-';
+            document.getElementById('modalAddress').textContent = profile.alamat || '-';
+            document.getElementById('modalGender').textContent = profile.gender || '-';
 
             // Handle KTP
             const ktpSection = document.getElementById('ktpSection');
@@ -369,21 +415,22 @@
             if (profile.ktp_path) {
                 ktpSection.classList.remove('hidden');
                 ktpDownload.href = profile.ktp_path;
+                ktpDownload.textContent = 'Unduh KTP';
             } else {
                 ktpSection.classList.add('hidden');
             }
         })
         .catch(error => {
             console.error('Error:', error);
-
-            // Tampilkan error di modal
             document.getElementById('modalName').textContent = 'Error';
             document.getElementById('modalEmail').textContent = error.message;
 
-            // Set default untuk field lainnya
             document.querySelectorAll('#userProfileModal p:not(#modalEmail)').forEach(el => {
                 el.textContent = '-';
             });
+
+            const ktpSection = document.getElementById('ktpSection');
+            ktpSection.classList.add('hidden');
         });
     }
 
@@ -391,12 +438,9 @@
         document.getElementById('userProfileModal').classList.add('hidden');
     }
 
-    // Search functionality
-    document.querySelector('input[type="text"]').addEventListener('keyup', function(e) {
-        if (e.key === 'Enter') {
-            // Implement search functionality here
-            console.log('Search for:', this.value);
-        }
+    // Initialize the table with all rows visible
+    document.addEventListener('DOMContentLoaded', function() {
+        applyCombinedFilters();
     });
 </script>
 @endsection

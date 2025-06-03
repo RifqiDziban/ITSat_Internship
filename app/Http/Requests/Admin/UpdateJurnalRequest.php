@@ -23,7 +23,7 @@ class UpdateJurnalRequest extends FormRequest
         return [
             'task.required' => 'Task tidak boleh kosong.',
             'task.string' => 'Task harus berupa teks.',
-            'task.max' => 'Task maksimal 1000 karakter.',
+            'task.max' => 'Task maksimal 10000 karakter.',
         ];
     }
 }
