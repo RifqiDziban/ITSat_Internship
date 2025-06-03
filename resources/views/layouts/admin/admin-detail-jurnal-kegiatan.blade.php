@@ -17,9 +17,8 @@
             </div>
         @endif
         <!-- Main Content -->
-        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <!-- Jurnal Information Section -->
-                        <!-- Status Section -->
+        <div class="space-y-6">
+            <!-- Status Section -->
             <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center">
@@ -42,7 +41,8 @@
                     </span>
                 </div>
             </div>
-            <div class="p-4 sm:p-8">
+
+            <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
                 <!-- User Info Card -->
                 <div class="bg-red-50 rounded-xl p-6 mb-8 border border-red-100">
                     <div class="flex items-center mb-4">
