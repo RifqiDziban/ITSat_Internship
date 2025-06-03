@@ -15,7 +15,7 @@ class UpdateJurnalRequest extends FormRequest
     {
         return [
             'pekan' => 'required|numeric|min:1',
-            'task' => 'required|string|max:1000',
+            'task' => 'required|string|max:10000',
             'tanggal_mulai' => 'required|date',
             'tanggal_akhir' => 'required|date|after_or_equal:tanggal_mulai',
         ];

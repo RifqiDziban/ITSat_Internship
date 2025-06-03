@@ -90,6 +90,15 @@
                         </p>
                     </div>
                 </div>
+                @if($jurnal->status === 'rejected' && $jurnal->reviewer_comment)
+                <div class="mt-4 bg-red-50 rounded-lg p-4 border border-red-100">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-comment-alt text-red-600 mr-2"></i>
+                        <h4 class="font-medium text-gray-800">Komentar Reviewer</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm sm:text-base">{{ $jurnal->reviewer_comment }}</p>
+                </div>
+                @endif
             </div>
         </div>
     </div>

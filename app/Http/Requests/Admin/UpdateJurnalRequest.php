@@ -14,7 +14,7 @@ class UpdateJurnalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'task' => 'required|string|max:1000|not_regex:/<script\b[^>]*>(.*?)<\/script>/i',
+            'task' => 'required|string|max:10000|not_regex:/<script\b[^>]*>(.*?)<\/script>/i',
         ];
     }
 
@@ -23,7 +23,7 @@ class UpdateJurnalRequest extends FormRequest
         return [
             'task.required' => 'Task tidak boleh kosong.',
             'task.string' => 'Task harus berupa teks.',
-            'task.max' => 'Task maksimal 1000 karakter.',
+            'task.max' => 'Task maksimal 10000 karakter.',
         ];
     }
 }
