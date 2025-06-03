@@ -120,11 +120,11 @@
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
-
+                    
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
                         <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $profile->tanggal_lahir) }}"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                        class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
                         @error('tanggal_lahir')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
@@ -134,19 +134,29 @@
                         <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
                         <select name="gender"
                             class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
-                        <option value="Laki-laki" {{ $profile->gender == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                        <option value="Laki-laki" {{ $profile->gender == 'Laki-laki' ? 'selected' : '' }}>Laki-Laki</option>
                         <option value="Perempuan" {{ $profile->gender == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                         </select>
                             @error('gender')
                         <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                     </div>
-
-                    <div class="mt-4">
-                        <label class="block text-gray-700 font-medium mb-2">Alamat</label>
+                    
+                    <div class="mt-3">
+                        <label class="block text-gray-700 font-medium mb-1">Alamat <span class="text-xs text-gray-500 italic">*sesuai ktp</span></label>
                         <textarea name="alamat" rows="3"
-                            class="w-full px-4 py-9 rounded-lg border border-gray-400 transition-all duration-300"
-                            inputmode="text" maxlength="255">{{ old('alamat', $profile->alamat) }}</textarea>
+                        class="w-full px-4 py-9 rounded-lg border border-gray-400 transition-all duration-300"
+                        inputmode="text" maxlength="255">{{ old('alamat', $profile->alamat) }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="block text-gray-700 font-medium mb-2">Lama Magang</label>
+                        <input type="text" name="" value=""
+                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300"
+                            inputmode="text" maxlength="75">
+                        @error('#')
+                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
             </div>

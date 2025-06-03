@@ -229,51 +229,55 @@
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-                <div class="mt-2">
+                <div class="mt-2 max-h-[calc(100vh-200px)] overflow-y-auto">
                     <!-- Information Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="space-y-3">
-                            <div>
-                                <span class="text-sm text-gray-500">Nama Lengkap</span>
-                                <p id="modalName" class="text-gray-800"></p>
+                        <div class="space-y-4">
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Nama Lengkap</span>
+                                <p id="modalName" class="text-gray-800 break-words"></p>
                             </div>
-                            <div class="mt-2">
-                                <span class="text-sm text-gray-500">Email</span>
-                                <p id="modalEmail" class="text-gray-800"></p>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Email</span>
+                                <p id="modalEmail" class="text-gray-800 break-all"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Asal Kampus</span>
-                                <p id="modalKampus" class="text-gray-800"></p>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Asal Kampus</span>
+                                <p id="modalKampus" class="text-gray-800 break-words"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Jurusan</span>
-                                <p id="modalJurusan" class="text-gray-800"></p>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Jurusan</span>
+                                <p id="modalJurusan" class="text-gray-800 break-words"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Semester</span>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Semester</span>
                                 <p id="modalSemester" class="text-gray-800"></p>
                             </div>
-                        </div>
-                        <div class="space-y-3">
-                            <div>
-                                <span class="text-sm text-gray-500">Tempat Lahir</span>
-                                <p id="modalTempatLahir" class="text-gray-800"></p>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Lama Magang</span>
+                                <p id="modalLamaMagang" class="text-gray-800"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Tanggal Lahir</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Tempat Lahir</span>
+                                <p id="modalTempatLahir" class="text-gray-800 break-words"></p>
+                            </div>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Tanggal Lahir</span>
                                 <p id="modalTanggalLahir" class="text-gray-800"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Jenis Kelamin</span>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Jenis Kelamin</span>
                                 <p id="modalGender" class="text-gray-800"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">No Handphone</span>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">No Handphone</span>
                                 <p id="modalPhone" class="text-gray-800"></p>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Alamat</span>
-                                <p id="modalAddress" class="text-gray-800"></p>
+                            <div class="p-2">
+                                <span class="text-sm text-gray-500 block mb-1">Alamat</span>
+                                <p id="modalAddress" class="text-gray-800 break-words whitespace-pre-line"></p>
                             </div>
                         </div>
                     </div>
