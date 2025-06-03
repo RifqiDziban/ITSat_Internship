@@ -68,6 +68,7 @@ class AdminDashboardController extends Controller
                 'semester' => 'Belum diisi',
                 'no_handphone' => 'Belum diisi',
                 'tempat_lahir' => 'Belum diisi',
+                'lama_magang' => 'Belum diisi',
                 'tanggal_lahir' => 'Belum diisi',
                 'alamat' => 'Belum diisi',
                 'gender' => 'Belum diisi',
@@ -83,6 +84,7 @@ class AdminDashboardController extends Controller
                     'semester' => $user->profile->semester ?? 'Belum diisi',
                     'no_handphone' => $user->profile->no_handphone ?? 'Belum diisi',
                     'tempat_lahir' => $user->profile->tempat_lahir ?? 'Belum diisi',
+                    'lama_magang' => $user->profile->lama_magang ?? 'Belum diisi',
                     'tanggal_lahir' => $user->profile->tanggal_lahir
                         ? \Carbon\Carbon::parse($user->profile->tanggal_lahir)->format('d-m-Y')
                         : 'Belum diisi',
