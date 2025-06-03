@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Jurnal;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\UpdateJurnalRequest;
 
 class AdminJurnalKegiatanController extends Controller
 {
@@ -75,12 +75,8 @@ class AdminJurnalKegiatanController extends Controller
         return view('layouts.admin.admin-edit-jurnal-kegiatan', compact('jurnal'));
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdateJurnalRequest $request, $id)
     {
-        $request->validate([
-            'task' => 'required|string',
-        ]);
-
         $jurnal = Jurnal::findOrFail($id);
         $jurnal->update([
             'task' => $request->task,
@@ -96,6 +92,7 @@ class AdminJurnalKegiatanController extends Controller
         return redirect()->route('admin-detail-jurnal-kegiatan', $jurnal->id)
             ->with('success', 'Jurnal berhasil diperbarui');
     }
+
 
     public function destroy($id)
     {

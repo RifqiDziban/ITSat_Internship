@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Perencanaan;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\UpdatePerencanaanRequest;
+
 
 class AdminPerencanaanController extends Controller
 {
@@ -20,17 +21,12 @@ class AdminPerencanaanController extends Controller
         return view('layouts.admin.admin-edit-perencanaan', compact('perencanaan'));
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdatePerencanaanRequest $request, $id)
     {
         $perencanaan = Perencanaan::findOrFail($id);
-        $fee = preg_replace('/[^0-9]/', '', $request->fee);
 
-        $validated = $request->validate([
-            'jobdesk' => 'required|array|min:1|max:5',
-            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
-        ]);
+        // Bersihkan fee dari karakter non-numerik
+        $fee = preg_replace('/[^0-9]/', '', $request->fee);
 
         if (empty($fee)) {
             $fee = null;
@@ -41,15 +37,16 @@ class AdminPerencanaanController extends Controller
         }
 
         $perencanaan->update([
-            'jobdesk' => implode(', ', $validated['jobdesk']), // Store as JSON
-            'tanggal_mulai' => $validated['start_date'],
-            'tanggal_akhir' => $validated['end_date'],
+            'jobdesk' => implode(', ', $request->jobdesk),
+            'tanggal_mulai' => $request->start_date,
+            'tanggal_akhir' => $request->end_date,
             'fee' => $fee,
             'updated_at' => now(),
         ]);
 
         return redirect()->route('admin-daftar-perencanaan')->with('success', 'Perencanaan berhasil diperbarui');
     }
+
 
     public function destroy($id)
     {

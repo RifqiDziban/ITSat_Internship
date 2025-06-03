@@ -32,7 +32,7 @@
     <!-- Search and Add User -->
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
         <div class="w-full md:w-1/3 mb-4 md:mb-0">
-            <input type="text" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-gray-900">
+            <input type="text" id="searchInput" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-gray-900">
         </div>
         <a href="{{ route('users.add') }}">
             <button class="bg-[#CD3F3E] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
@@ -54,7 +54,7 @@
                         <th class="py-3 px-6 text-center">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="text-gray-600 text-sm font-light">
+                <tbody id="userTableBody" class="text-gray-600 text-sm font-light">
                     @foreach($users as $user)
                     <tr class="border-b border-gray-200 hover:bg-gray-100">
                         <td class="py-3 px-6 text-left">{{ $loop->iteration }}</td>
@@ -133,6 +133,24 @@
                 }
             })
         }
+
+        // Fungsi pencarian
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#userTableBody tr');
+
+            rows.forEach(row => {
+                const name = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                const email = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                const role = row.querySelector('td:nth-child(4) span').textContent.toLowerCase();
+
+                if (name.includes(searchValue) || email.includes(searchValue) || role.includes(searchValue)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
     </script>
 
 </div>
