@@ -11,8 +11,8 @@
                 </div>
                 <div class="mt-4 md:mt-0">
                     <div class="relative">
-                        <input type="text" 
-                            placeholder="Cari Mahasiswa" 
+                        <input type="text"
+                            placeholder="Cari Mahasiswa"
                             class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
                             id="searchInput">
                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">
@@ -50,7 +50,7 @@
                     </tr>
                 </thead>
 
-                <tbody class="bg-white divide-y divide-gray-200">
+                <tbody id="perencanaanTableBody" class="bg-white divide-y divide-gray-200">
                     @foreach ($perencanaans as $perencanaan)
                         <tr class="hover:bg-gray-50 transition-colors duration-150">
                             <td class="px-6 py-4 whitespace-nowrap text-start text-sm text-gray-900">{{ $loop->iteration }}</td>
@@ -117,5 +117,25 @@
             }
         });
     }
+
+    // Fungsi pencarian
+    document.getElementById('searchInput').addEventListener('input', function() {
+        const searchValue = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#perencanaanTableBody tr');
+
+        rows.forEach(row => {
+            const name = row.querySelector('td:nth-child(2) .text-sm.font-medium').textContent.toLowerCase();
+            const email = row.querySelector('td:nth-child(2) .text-sm.text-gray-500').textContent.toLowerCase();
+            const jobdesk = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+
+            if (name.includes(searchValue) ||
+                email.includes(searchValue) ||
+                jobdesk.includes(searchValue)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
 </script>
 @endsection

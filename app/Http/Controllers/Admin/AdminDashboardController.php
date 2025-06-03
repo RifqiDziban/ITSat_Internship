@@ -8,7 +8,6 @@ use App\Models\Perencanaan;
 use App\Models\Absensi;
 use Illuminate\Support\Facades\Log;
 use App\Models\Jurnal;
-use Illuminate\Http\Request;
 
 class AdminDashboardController extends Controller
 {
@@ -111,7 +110,7 @@ class AdminDashboardController extends Controller
                 ]
             ]);
         } catch (\Exception $e) {
-            \Log::error("Error fetching profile: " . $e->getMessage());
+            Log::error("Error fetching profile: " . $e->getMessage());
             return response()->json([
                 'success' => false,
                 'message' => 'Terjadi kesalahan sistem'

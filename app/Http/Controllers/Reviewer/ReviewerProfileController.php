@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Reviewer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Profile;
-use Illuminate\Http\Request;
 use App\Http\Requests\Reviewer\UpdateReviewerProfileRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;

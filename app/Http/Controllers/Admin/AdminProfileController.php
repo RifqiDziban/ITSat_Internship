@@ -37,13 +37,13 @@ class AdminProfileController extends Controller
 
         if ($request->password) {
             $user = Auth::user();
-            $user->password = \Hash::make($request->password);
+            $user->password = Hash::make($request->password);
             $user->save();
         }
 
         if ($request->hasFile('photo_profile')) {
             if ($profile->photo_profile) {
-                \Storage::disk('public')->delete($profile->photo_profile);
+                Storage::disk('public')->delete($profile->photo_profile);
             }
 
             $path = $request->file('photo_profile')->store('profiles', 'public');
