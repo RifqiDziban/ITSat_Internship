@@ -5,7 +5,7 @@
     <div class="bg-white rounded-xl shadow-md overflow-hidden">
         <div class="p-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
-                <h2 class="text-2xl font-bold text-gray-800">Daftar jurnal kegiatan, {{ $user->name }}</h2>
+                <h2 class="text-2xl font-bold text-gray-800">Daftar Log Kegiatan, {{ $user->name }}</h2>
                 <a href="{{ route('v-daftar-jurnal') }}"
                     class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
                     <i class="fas fa-arrow-left mr-2"></i>

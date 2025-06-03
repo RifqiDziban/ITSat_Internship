@@ -88,7 +88,7 @@
                 <div class="p-6">
                     <div class="flex justify-between items-start">
                         <div class="flex flex-col">
-                            <span class="text-sm font-medium text-gray-500">Total Jurnal Kegiatan</span>
+                            <span class="text-sm font-medium text-gray-500">Total Log Kegiatan</span>
                             <span class="text-2xl font-bold mt-1 text-gray-800">{{ $totalJurnal ?? 0 }}</span>
                             <span class="text-xs mt-2 flex items-center text-purple-600">
                             </span>
@@ -361,6 +361,7 @@
             document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
             document.getElementById('modalAddress').textContent = profile.alamat;
             document.getElementById('modalGender').textContent = profile.gender;
+            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
 
             // Handle KTP
             const ktpSection = document.getElementById('ktpSection');

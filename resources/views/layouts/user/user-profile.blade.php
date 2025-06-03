@@ -133,7 +133,8 @@
                     <div class="form-group">
                         <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
                         <select name="gender"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                        class="w-full px-4 py-3 rounded-lg border border-gray-400 transition-all duration-300">
+                        <option value="">Jenis Kelamin</option>
                         <option value="Laki-laki" {{ $profile->gender == 'Laki-laki' ? 'selected' : '' }}>Laki-Laki</option>
                         <option value="Perempuan" {{ $profile->gender == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                         </select>

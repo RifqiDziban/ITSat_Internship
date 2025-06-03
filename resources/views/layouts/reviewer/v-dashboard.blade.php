@@ -47,7 +47,7 @@
                     <i class="fas fa-book text-2xl"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-gray-800 font-semibold">Lihat Jurnal Kegiatan</p>
+                    <p class="text-gray-800 font-semibold">Lihat Log Kegiatan</p>
                     <p class="text-2xl font-bold mt-1">{{ $totalJurnal ?? 0 }}</p>
                 </div>
             </div>

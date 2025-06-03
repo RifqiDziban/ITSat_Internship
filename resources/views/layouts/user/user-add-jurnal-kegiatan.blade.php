@@ -4,7 +4,7 @@
 <div class="container mx-auto px-4 py-8">
     <div class="mx-auto p-6 bg-white shadow-md rounded-lg">
         <h2 class="text-lg sm:text-xl font-bold mb-2">
-            {{ isset($jurnal) ? 'Edit Log Kegiatan' : 'Tambah Jurnal Kegiatan' }}
+            {{ isset($jurnal) ? 'Edit Log Kegiatan' : 'Tambah Log Kegiatan' }}
         </h2>
         <form action="{{ isset($jurnal) ? route('user-jurnal-kegiatan.update', ['id' => $jurnal->id, 'pekan' => $jurnal->pekan_ke]) : route('user-jurnal-kegiatan.store') }}" method="POST" id="jurnalForm">
             @csrf
