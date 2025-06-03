@@ -32,6 +32,7 @@ class ReviewerProfileController extends Controller
                 'jurusan' => null,
                 'semester' => null,
                 'ktp_path' => null,
+                'lama_magang' => null,
             ]
         );
 

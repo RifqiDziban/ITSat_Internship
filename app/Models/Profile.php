@@ -21,6 +21,7 @@ class Profile extends Model
         'jurusan',
         'semester',
         'ktp_path',
+        'lama_magang',
 
     ];
 

@@ -40,7 +40,7 @@
                 </div>
             </div>
         </a>
-        
+
         <a href="{{ route('v-daftar-jurnal') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
             <div class="flex items-center">
                 <div class="p-3 rounded-full bg-purple-100 text-purple-500">
@@ -87,8 +87,8 @@
                 </div>
                  <!-- Search -->
                  <div class="relative w-full sm:w-auto">
-                    <input type="text" 
-                                placeholder="Cari Mahasiswa" 
+                    <input type="text"
+                                placeholder="Cari Mahasiswa"
                                 class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
                                 id="searchInput">
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3">
@@ -305,6 +305,7 @@
             document.getElementById('modalSemester').textContent = profile.semester;
             document.getElementById('modalPhone').textContent = profile.no_handphone;
             document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
+            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
             document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
             document.getElementById('modalAddress').textContent = profile.alamat;
             document.getElementById('modalGender').textContent = profile.gender;
