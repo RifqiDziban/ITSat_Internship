@@ -14,7 +14,7 @@ class UpdateJurnalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'task' => 'required|string|max:1000|not_regex:/<script\b[^>]*>(.*?)<\/script>/i',
+            'task' => 'required|string|max:10000|not_regex:/<script\b[^>]*>(.*?)<\/script>/i',
         ];
     }
 

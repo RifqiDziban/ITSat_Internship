@@ -65,7 +65,7 @@
     </aside>
 
     <div class="relative w-full flex flex-col h-screen overflow-y-hidden">
-        <header class="w-full items-center bg-white py-2 px-6 hidden sm:flex">
+        <header class="w-full items-center bg-gray-100 py-2 px-6 hidden sm:flex">
             <div class="w-1/2"></div>
             <div x-data="{ isOpen: false }" class="relative w-1/2 flex justify-end">
                 <button @click="isOpen = !isOpen" class="relative z-10 w-12 h-12 rounded-full overflow-hidden border-2 border-gray-400 hover:border-gray-300 focus:border-gray-300 focus:outline-none">
@@ -126,7 +126,7 @@
             <main class="w-full flex-grow p-6">
                 @yield('content')
             </main>
-            <footer class="w-full bg-white text-right p-4">
+            <footer class="w-full bg-gray-100 text-right p-4">
                 <a target="_blank" href="" class="text-sm">&copy; 2025 PKL Polinela. All Rights
                     Reserved.</a>
             </footer>
