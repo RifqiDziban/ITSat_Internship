@@ -95,26 +95,6 @@
                 </div>
                 @endif
             </div>
-
-            <!-- Delete Section -->
-            <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
-                <div class="flex items-center mb-4">
-                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
-                        <i class="fas fa-trash-alt text-red-600 text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 text-lg">Hapus Jurnal</h3>
-                        <p class="text-gray-600 text-sm">Aksi ini tidak dapat dibatalkan</p>
-                    </div>
-                </div>
-                <form id="deleteJurnalForm" action="{{ route('admin-delete-jurnal-kegiatan', $jurnal->id) }}" method="POST">
-                    @csrf
-                    @method('DELETE')
-                    <button type="button" onclick="confirmDelete()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-300 shadow-sm">
-                        <i class="fas fa-trash mr-2"></i> Hapus Jurnal
-                    </button>
-                </form>
-            </div>
         </div>
     </div>
 </div>
@@ -259,3 +239,4 @@
     @endif
 </script>
 @endsection
+
