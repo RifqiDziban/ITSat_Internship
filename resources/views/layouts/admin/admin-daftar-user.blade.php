@@ -35,7 +35,7 @@
             <input type="text" id="searchInput" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-gray-900">
         </div>
         <a href="{{ route('users.add') }}">
-            <button class="bg-[#CD3F3E] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
+            <button class="bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
                 + Tambah User
             </button>
         </a>

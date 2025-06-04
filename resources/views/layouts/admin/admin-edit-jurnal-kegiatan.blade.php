@@ -6,7 +6,7 @@
         <!-- Header with Back Button -->
         <div class="mb-6">
             <div class="flex justify-end">
-                <a href="{{ route('admin-detail-jurnal-kegiatan', $jurnal->id) }}"
+                <a href="{{ route('admin-data-jurnal-kegiatan', $jurnal->user_id) }}"
                     class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
                     <i class="fas fa-arrow-left mr-2"></i> Kembali
                 </a>
@@ -41,8 +41,17 @@
 
             <!-- Task Section -->
             <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
+                @if($jurnal->status === 'rejected' && $jurnal->reviewer_comment)
+                <div class="mt-4 bg-red-50 rounded-lg p-4 border border-red-100">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-comment-alt text-red-600 mr-2"></i>
+                        <h4 class="font-medium text-gray-800">Komentar Reviewer</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm sm:text-base">{{ $jurnal->reviewer_comment }}</p>
+                </div>
+                @endif
                 <!-- Jurnal Details -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 mt-2">
                     <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
                         <div class="flex items-center mb-3">
                             <i class="fas fa-calendar-week text-red-600 mr-3"></i>
@@ -79,164 +88,72 @@
                         <textarea name="task" id="task" rows="8" class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-200" required>{{ old('task', $jurnal->task) }}</textarea>
                     </div>
                     <div class="flex justify-end space-x-4">
-                        <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-300 shadow-sm">
-                            <i class="fas fa-save mr-2"></i> Simpan Perubahan
+                        <button type="submit" class="px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-gray-900 transition-all duration-300 shadow-sm">
+                            Simpan Perubahan
                         </button>
                     </div>
                 </form>
-
-                @if($jurnal->status === 'rejected' && $jurnal->reviewer_comment)
-                <div class="mt-4 bg-red-50 rounded-lg p-4 border border-red-100">
-                    <div class="flex items-center mb-2">
-                        <i class="fas fa-comment-alt text-red-600 mr-2"></i>
-                        <h4 class="font-medium text-gray-800">Komentar Reviewer</h4>
-                    </div>
-                    <p class="text-gray-700 text-sm sm:text-base">{{ $jurnal->reviewer_comment }}</p>
-                </div>
-                @endif
             </div>
         </div>
     </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    document.getElementById('editJurnalForm').addEventListener('submit', function(e) {
-        e.preventDefault();
+    $(document).ready(function() {
+        // Handle form submission
+        $('#editJurnalForm').on('submit', function(e) {
+            e.preventDefault();
 
-        const form = this;
-        const formData = new FormData(form);
+            // Ambil data form
+            var formData = new FormData(this);
 
-        Swal.fire({
-            title: 'Konfirmasi',
-            text: 'Apakah Anda yakin ingin menyimpan perubahan?',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Ya, Simpan',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
+            // Kirim request AJAX
+            $.ajax({
+                url: $(this).attr('action'),
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.success) {
                         Swal.fire({
                             title: 'Berhasil!',
-                            text: data.message,
+                            text: response.message || 'Data jurnal berhasil diperbarui',
                             icon: 'success',
                             confirmButtonColor: '#3085d6',
                             confirmButtonText: 'OK'
-                        }).then(() => {
-                            window.location.href = "{{ route('admin-detail-jurnal-kegiatan', $jurnal->id) }}";
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = response.redirect || "{{ route('admin-data-jurnal-kegiatan', $jurnal->user_id) }}";
+                            }
                         });
                     } else {
                         Swal.fire({
                             title: 'Gagal!',
-                            text: data.message,
+                            text: response.message || 'Terjadi kesalahan saat menyimpan data',
                             icon: 'error',
                             confirmButtonColor: '#d33',
                             confirmButtonText: 'OK'
                         });
                     }
-                })
-                .catch(error => {
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Terjadi kesalahan sistem';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    
                     Swal.fire({
                         title: 'Error!',
-                        text: 'Terjadi kesalahan saat menyimpan data',
+                        text: errorMessage,
                         icon: 'error',
                         confirmButtonColor: '#d33',
                         confirmButtonText: 'OK'
                     });
-                });
-            }
+                }
+            });
         });
     });
-
-    function confirmDelete() {
-        Swal.fire({
-            title: 'Apakah Anda Yakin?',
-            text: 'Jurnal ini akan dihapus secara permanen!',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Ya, Hapus!',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                const form = document.getElementById('deleteJurnalForm');
-
-                fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        Swal.fire({
-                            title: 'Berhasil!',
-                            text: data.message,
-                            icon: 'success',
-                            confirmButtonColor: '#3085d6',
-                            confirmButtonText: 'OK'
-                        }).then(() => {
-                            window.location.href = "{{ route('admin-data-jurnal-kegiatan', $jurnal->user_id) }}";
-                        });
-                    } else {
-                        Swal.fire({
-                            title: 'Gagal!',
-                            text: data.message,
-                            icon: 'error',
-                            confirmButtonColor: '#d33',
-                            confirmButtonText: 'OK'
-                        });
-                    }
-                })
-                .catch(error => {
-                    Swal.fire({
-                        title: 'Error!',
-                        text: 'Terjadi kesalahan saat menghapus data',
-                        icon: 'error',
-                        confirmButtonColor: '#d33',
-                        confirmButtonText: 'OK'
-                    });
-                });
-            }
-        });
-    }
-
-    @if(session('success'))
-        Swal.fire({
-            title: 'Berhasil!',
-            text: '{{ session('success') }}',
-            icon: 'success',
-            confirmButtonColor: '#3085d6',
-            confirmButtonText: 'OK'
-        });
-    @endif
-
-    @if(session('error'))
-        Swal.fire({
-            title: 'Gagal!',
-            text: '{{ session('error') }}',
-            icon: 'error',
-            confirmButtonColor: '#d33',
-            confirmButtonText: 'OK'
-        });
-    @endif
 </script>
 @endsection
 

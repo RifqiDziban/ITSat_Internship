@@ -90,9 +90,11 @@
                                     </div>
 
                                     @if($jurnalsByWeek[$week]['exists'])
-                                        <p class="text-gray-700 break-words leading-relaxed text-sm sm:text-base">
-                                            {{ $jurnalsByWeek[$week]['data']->task }}
-                                        </p>
+                                        <div class="max-h-[300px] overflow-y-auto pr-2">
+                                            <p class="text-gray-700 whitespace-pre-line leading-relaxed text-sm sm:text-base">
+                                                {{ $jurnalsByWeek[$week]['data']->task }}
+                                            </p>
+                                        </div>
 
                                         @if($jurnalsByWeek[$week]['data']->reviewer_comment)
                                             <div class="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
