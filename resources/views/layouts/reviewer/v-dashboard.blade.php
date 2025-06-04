@@ -70,16 +70,24 @@
                             <div class="space-y-3">
                                 <div>
                                     <label class="block text-sm text-gray-600 mb-1">Jobdesk</label>
-                                    <select class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
-                                        <option value="">All Jobdesk</option>
-                                        <option value="web_development">Web Development</option>
-                                        <option value="mobile_development">Mobile Development</option>
-                                        <option value="ui_ux_design">UI/UX Design</option>
-                                        <option value="data_analysis">Data Analysis</option>
+                                    <select id="jobdeskFilter" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
+                                        <option value="">Semua Jobdesk</option>
+                                        <option value="it_support">IT Support</option>
+                                        <option value="it_operation">IT Operation</option>
+                                        <option value="full_stack_developer">Full Stack Developer</option>
+                                        <option value="web_developer">Web Developer</option>
+                                        <option value="mobile_developer">Mobile Developer</option>
+                                        <option value="data_science">Data Science</option>
+                                        <option value="data_analyst">Data Analyst</option>
+                                        <option value="system_analyst">System Analyst</option>
+                                        <option value="ui_ux">UI/UX</option>
                                     </select>
                                 </div>
-                                <button class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
+                                <button id="applyFilter" class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
                                     Filter
+                                </button>
+                                <button id="resetFilter" class="w-full bg-gray-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
+                                    Kembali
                                 </button>
                             </div>
                         </div>
@@ -258,9 +266,72 @@
         document.addEventListener('click', function(event) {
             const filterDropdown = document.getElementById('filterDropdown');
             const filterButton = document.getElementById('filterButton');
-            if (!filterButton.contains(event.target) && !filterDropdown.contains(event.target)) {
-                filterDropdown.classList.add('hidden');
+            if (!filterButton.contains(event.target) && (!filterDropdown || !filterDropdown.contains(event.target))) {
+                document.getElementById('filterDropdown').classList.add('hidden');
             }
+        });
+
+        // Debounce timer variable
+        let searchTimer;
+
+        // Combined search and filter function
+        function applyCombinedFilters() {
+            const searchValue = document.getElementById('searchInput').value.toLowerCase();
+            const selectedJobdesk = document.getElementById('jobdeskFilter').value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+
+            rows.forEach(row => {
+                if (row.querySelector('td[colspan="4"]')) return; // Skip the "no data" row
+
+                const name = row.querySelector('td:nth-child(1) .text-sm.font-medium').textContent.toLowerCase();
+                const email = row.querySelector('td:nth-child(1) .text-xs.sm\\:text-sm.text-gray-500').textContent.toLowerCase();
+                const jobdesk = row.querySelector('td:nth-child(2) .text-sm').textContent.toLowerCase();
+                const rowJobdesk = row.getAttribute('data-jobdesk')?.toLowerCase() || '';
+
+                const matchesSearch = name.includes(searchValue) || email.includes(searchValue) || jobdesk.includes(searchValue);
+                const matchesFilter = selectedJobdesk === '' || rowJobdesk.includes(selectedJobdesk);
+
+                if (matchesSearch && matchesFilter) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Check if any rows are visible
+            const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
+            const noDataRow = document.querySelector('tbody tr td[colspan="4"]');
+            
+            if (visibleRows.length === 0 && noDataRow) {
+                noDataRow.parentElement.style.display = '';
+            } else if (noDataRow) {
+                noDataRow.parentElement.style.display = 'none';
+            }
+        }
+
+        // Search functionality with debounce
+        document.getElementById('searchInput').addEventListener('input', function() {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(applyCombinedFilters, 300);
+        });
+
+        // Filter functionality
+        document.getElementById('applyFilter').addEventListener('click', function() {
+            applyCombinedFilters();
+            document.getElementById('filterDropdown').classList.add('hidden');
+        });
+
+        // Reset filters
+        document.getElementById('resetFilter').addEventListener('click', function() {
+            document.getElementById('jobdeskFilter').value = '';
+            document.getElementById('searchInput').value = '';
+            applyCombinedFilters();
+            document.getElementById('filterDropdown').classList.add('hidden');
+        });
+
+        // Initialize the table with all rows visible
+        document.addEventListener('DOMContentLoaded', function() {
+            applyCombinedFilters();
         });
 
         function showUserProfile(userId) {
@@ -332,18 +403,10 @@
                 el.textContent = '-';
             });
         });
-    }
+        }
 
         function closeUserProfile() {
             document.getElementById('userProfileModal').classList.add('hidden');
         }
-
-        // Search functionality
-        document.querySelector('input[type="text"]').addEventListener('keyup', function(e) {
-            if (e.key === 'Enter') {
-                // Implement search functionality here
-                console.log('Search for:', this.value);
-            }
-        });
     </script>
 @endsection

@@ -114,7 +114,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
                 <!-- Filter Dropdown -->
                 <div class="relative w-full sm:w-auto">
-                    <button id="filterButton" class="w-full sm:w-auto px-4 py-2 bg-[#B6252A] text-white rounded-md hover:bg-red-600 transition-colors flex items-center justify-center">
+                    <button id="filterButton" class="w-full sm:w-auto px-4 py-2 bg-[#B6252A] text-white rounded-md hover:bg-gray-900 transition-colors flex items-center justify-center">
                         <i class="fas fa-filter mr-2"></i> Filter Jobdesk
                     </button>
                     <div id="filterDropdown" class="hidden absolute right-0 mt-2 w-full sm:w-64 bg-white rounded-md shadow-lg z-10 border border-gray-200">
@@ -124,18 +124,23 @@
                                 <div>
                                     <label class="block text-sm text-gray-600 mb-1">Jobdesk</label>
                                     <select id="jobdeskFilter" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
-                                        <option value="">All Jobdesk</option>
-                                        <option value="ui_ux_design">UI/UX Design</option>
-                                        <option value="data_analysis">Data Analysis</option>
+                                        <option value="">Semua Jobdesk</option>
                                         <option value="it_support">IT Support</option>
                                         <option value="it_operation">IT Operation</option>
                                         <option value="full_stack_developer">Full Stack Developer</option>
                                         <option value="web_developer">Web Developer</option>
                                         <option value="mobile_developer">Mobile Developer</option>
+                                        <option value="data_science">Data Science</option>
+                                        <option value="data_analyst">Data Analyst</option>
+                                        <option value="system_analyst">System Analyst</option>
+                                        <option value="ui_ux">UI/UX</option>
                                     </select>
                                 </div>
-                                <button id="applyFilter" class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors text-sm">
+                                <button id="applyFilter" class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
                                     Filter
+                                </button>
+                                <button id="resetFilter" class="w-full bg-gray-900 text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
+                                    Kembali
                                 </button>
                             </div>
                         </div>
@@ -328,6 +333,8 @@
         const rows = document.querySelectorAll('#activitiesTableBody tr');
 
         rows.forEach(row => {
+            if (row.querySelector('td[colspan="4"]')) return; // Skip the "no data" row
+
             const name = row.querySelector('td:nth-child(1) .text-sm.font-medium').textContent.toLowerCase();
             const email = row.querySelector('td:nth-child(1) .text-xs.sm\\:text-sm.text-gray-500').textContent.toLowerCase();
             const jobdesk = row.querySelector('td:nth-child(2) .text-sm').textContent.toLowerCase();
@@ -342,6 +349,16 @@
                 row.style.display = 'none';
             }
         });
+
+        // Check if any rows are visible
+        const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
+        const noDataRow = document.querySelector('#activitiesTableBody tr td[colspan="4"]');
+        
+        if (visibleRows.length === 0 && noDataRow) {
+            noDataRow.parentElement.style.display = '';
+        } else if (noDataRow) {
+            noDataRow.parentElement.style.display = 'none';
+        }
     }
 
     // Search functionality with debounce
@@ -357,10 +374,11 @@
     });
 
     // Reset filters
-    document.getElementById('resetFilter')?.addEventListener('click', function() {
+    document.getElementById('resetFilter').addEventListener('click', function() {
         document.getElementById('jobdeskFilter').value = '';
         document.getElementById('searchInput').value = '';
         applyCombinedFilters();
+        document.getElementById('filterDropdown').classList.add('hidden');
     });
 
     // User profile modal functions
