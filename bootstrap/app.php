@@ -26,10 +26,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth' => \App\Http\Middleware\Authenticate::class,
             'userOnly' => \App\Http\Middleware\UserOnly::class,
             'adminOnly' => \App\Http\Middleware\AdminOnly::class,
+            'reviewerOnly' => \App\Http\Middleware\ReviewerOnly::class,
             'preventBack' => \App\Http\Middleware\PreventBackHistory::class,
         ]);
     })
 
     ->withExceptions(function (Exceptions $exceptions) {
         //
-    })->create();
+    })
+    ->create();

@@ -2,47 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.user.login');
+        return view('auth.login');
     }
 
-    public function submitLogin(Request $request)
+    public function submitLogin(LoginRequest $request)
     {
         $this->ensureIsNotRateLimited($request);
 
-        $credentials = $request->validate([
-            'email' => 'required|email:rfc,dns',
-            'password' => 'required|string|min:6|max:100',
-            'role' => 'required|in:admin,user',
-        ]);
+        // validasi sudah otomatis oleh LoginRequest
+        $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
+        if (Auth::attempt($credentials)) {
             $user = Auth::user();
+            $token = $user->createToken('auth_token')->plainTextToken;
 
-            if ($user->role !== $credentials['role']) {
-                Auth::logout();
-                RateLimiter::hit($this->throttleKey($request));
-                return back()->with('gagal', 'Anda tidak memiliki akses di halaman ini.');
+            // Simpan token di session
+            session(['auth_token' => $token]);
+
+            if ($user->role === 'admin') {
+                return redirect()->route('admin-dashboard')->with('success', 'Login berhasil!');
+            } elseif ($user->role === 'reviewer') {
+                return redirect()->route('v-dashboard')->with('success', 'Login berhasil!');
+            } else {
+                return redirect()->route('user-dashboard')->with('success', 'Login berhasil!');
             }
-
-            Auth::logoutOtherDevices($credentials['password']);
-            RateLimiter::clear($this->throttleKey($request));
-
-            return $user->role === 'admin'
-                ? redirect()->route('admin')
-                : redirect()->route('user');
         }
 
         RateLimiter::hit($this->throttleKey($request));
-        return back()->with('gagal', 'Email atau password salah')->withInput(); // Ensure 'gagal' is correctly added
+
+        return back()->withErrors([
+            'email' => 'Email atau password salah.',
+        ])->withInput();
     }
 
     protected function ensureIsNotRateLimited(Request $request): void
@@ -63,13 +63,14 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        $role = Auth::user()->role ?? 'user';
+        if (Auth::check()) {
+            Auth::user()->tokens()->delete();
+        }
 
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route($role === 'admin' ? 'login-admin' : 'login')
-            ->with('status', 'Berhasil logout');
+        return redirect()->route('login');
     }
 }

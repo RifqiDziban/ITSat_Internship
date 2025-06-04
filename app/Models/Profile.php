@@ -18,6 +18,11 @@ class Profile extends Model
         'alamat',
         'gender',
         'asal_kampus',
+        'jurusan',
+        'semester',
+        'ktp_path',
+        'lama_magang',
+
     ];
 
     public function user()
@@ -28,5 +33,10 @@ class Profile extends Model
     public function absensi()
     {
         return $this->belongsTo(Absensi::class);
+    }
+
+    public function jurnal()
+    {
+        return $this->hasMany(Jurnal::class);
     }
 }

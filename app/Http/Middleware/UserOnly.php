@@ -1,7 +1,5 @@
 <?php
 
-// app/Http/Middleware/UserOnly.php
-
 namespace App\Http\Middleware;
 
 use Closure;
@@ -14,6 +12,6 @@ class UserOnly
             if (Auth::check() && Auth::user()->role === 'user') {
                 return $next($request);
             }
-        return redirect('/')->with('gagal', 'Akses ditolak.');
+        abort(403, 'Unauthorized action.');
     }
 }

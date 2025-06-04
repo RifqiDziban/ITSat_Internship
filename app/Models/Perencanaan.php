@@ -15,10 +15,30 @@ class Perencanaan extends Model
         'user_id', 'jobdesk', 'tanggal_mulai', 'tanggal_akhir', 'fee'
     ];
 
-    // Relasi ke User
+    public function perencanaan()
+    {
+        return $this->belongsTo(Perencanaan::class);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
     }
+
+    public function profile()
+    {
+        return $this->belongsTo(Profile::class);
+    }
+
+    public function jurnal()
+    {
+        return $this->hasMany(Jurnal::class);
+    }
+
+        public function penilaian()
+    {
+        return $this->hasOne(Penilaian::class);
+    }
+
 }
 
