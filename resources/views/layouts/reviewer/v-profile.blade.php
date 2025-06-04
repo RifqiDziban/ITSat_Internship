@@ -151,7 +151,7 @@
             <!-- Submit Button -->
             <div class="mt-8 flex justify-end">
                 <button type="submit"
-                    class="px-8 py-3 bg-red-600 text-white rounded-lg hover:bg-gray-900 transition-all duration-300 flex items-center">
+                    class="px-8 py-3 bg-[#CD3F3E] text-white rounded-lg hover:bg-gray-900 transition-all duration-300 flex items-center">
                     <i class="fas fa-save mr-2"></i>
                     Update
                 </button>

@@ -85,9 +85,11 @@
                         <h3 class="font-semibold text-gray-800">Task</h3>
                     </div>
                     <div class="bg-white rounded-lg p-4 border border-gray-100">
-                        <p class="text-gray-700 break-words leading-relaxed text-sm sm:text-base">
-                            {{ $jurnal->task }}
-                        </p>
+                        <div class="max-h-[300px] overflow-y-auto pr-2">
+                            <p class="text-gray-700 whitespace-pre-line leading-relaxed text-sm sm:text-base">
+                                {{ $jurnal->task }}
+                            </p>
+                        </div>
                     </div>
                 </div>
                 @if($jurnal->status === 'rejected' && $jurnal->reviewer_comment)
