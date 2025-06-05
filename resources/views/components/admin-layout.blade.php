@@ -87,7 +87,7 @@
                         alt="Foto {{ auth()->user()->name }}">
                 </button>
                 <div id="profileDropdown" class="profile-dropdown absolute right-0 w-40 bg-white rounded-lg shadow-lg py-2 mt-16 z-50 transform -translate-y-2">
-                    <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-500 hover:text-white transition rounded-t-lg">
+                    <a href="{{ route('profile-admin') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-500 hover:text-white transition rounded-t-lg">
                         <i class="fas fa-user mr-2"></i> Account
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
