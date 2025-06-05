@@ -4,7 +4,6 @@
 <div class="container mx-auto px-4 py-8">
     <!-- Header Card -->
     <div class="bg-[#1C2938] rounded-t-xl p-6 shadow-lg">
-
         <div class="flex items-center gap-4">
             <div class="bg-white/20 p-3 rounded-full">
                 <i class="fas fa-calendar-check text-3xl text-white"></i>
@@ -109,15 +108,12 @@
                 </h3>
                 <div class="relative">
                     <input type="date" name="tanggal" id="tanggal"
-                        class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg transition duration-200"
-                        value="{{ old('tanggal', \Carbon\Carbon::parse($absensi->tanggal)->format('Y-m-d')) }}" required>
+                        class="w-full px-4 py-3 pl-10 border border-gray-400 rounded-lg transition duration-200 bg-gray-100"
+                        value="{{ \Carbon\Carbon::parse($absensi->tanggal)->format('Y-m-d') }}" readonly>
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-calendar text-gray-400"></i>
+                        <i class="fas fa-calendar text-gray-800"></i>
                     </div>
                 </div>
-                @error('tanggal')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
             </div>
 
             <!-- Button Group -->
@@ -220,16 +216,6 @@
                     catatanInput.parentNode.appendChild(error);
                     isValid = false;
                 }
-            }
-
-            // Validate tanggal
-            if (!document.getElementById('tanggal').value) {
-                document.getElementById('tanggal').classList.add('border-red-500');
-                const error = document.createElement('span');
-                error.className = 'text-red-500 text-xs';
-                error.textContent = 'Tanggal harus diisi';
-                document.getElementById('tanggal').parentNode.appendChild(error);
-                isValid = false;
             }
 
             if (!isValid) {

@@ -7,7 +7,7 @@
             Data Log Kegiatan
         </h1>
         <div class="text-sm text-gray-600">
-            Hari Ini: <span id="real-time-clock">{{ now()->setTimezone('Asia/Jakarta')->format('d-M-Y H:i:s') }}</span> WIB
+            Hari Ini: <span id="currentDate">{{ now()->setTimezone('Asia/Jakarta')->format('d F Y') }}</span>
         </div>
     </div>
 
@@ -114,24 +114,6 @@
 </div>
 
 <script>
-    // Real-time clock update
-    function updateClock() {
-        const now = new Date();
-        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-
-        const date = now.getDate();
-        const month = months[now.getMonth()];
-        const year = now.getFullYear();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        const seconds = String(now.getSeconds()).padStart(2, '0');
-
-        document.getElementById('real-time-clock').textContent =
-            `${date}-${month}-${year} ${hours}:${minutes}:${seconds}`;
-    }
-
-    updateClock();
-    setInterval(updateClock, 1000);
+    // No real-time clock update needed, date is rendered by Blade
 </script>
 @endsection

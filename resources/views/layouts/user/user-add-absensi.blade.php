@@ -104,15 +104,12 @@
                 </h3>
                 <div class="relative">
                     <input type="date" name="tanggal" id="tanggal"
-                        class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg transition duration-200"
-                        value="{{ old('tanggal', date('Y-m-d')) }}" required max="{{ date('Y-m-d') }}">
+                        class="w-full px-4 py-3 pl-10 border border-gray-400 rounded-lg transition duration-200 bg-gray-100"
+                        value="{{ date('Y-m-d') }}" readonly>
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-calendar text-gray-400"></i>
+                        <i class="fas fa-calendar text-gray-800"></i>
                     </div>
                 </div>
-                @error('tanggal')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
             </div>
 
             <!-- Button Group -->
@@ -177,6 +174,12 @@
         // Add event listener
         keteranganSelect.addEventListener('change', toggleFields);
 
+        // Set tanggal hari ini dan nonaktifkan input
+        const today = new Date().toISOString().split('T')[0];
+        const tanggalInput = document.getElementById('tanggal');
+        tanggalInput.value = today;
+        tanggalInput.readOnly = true;
+
         // Form validation
         document.getElementById('absensiForm').addEventListener('submit', function(e) {
             const keterangan = keteranganSelect.value;
@@ -236,27 +239,6 @@
                 }
             }
 
-            // Validate tanggal
-            const tanggalInput = document.getElementById('tanggal');
-            const today = new Date().toISOString().split('T')[0];
-
-            if (!tanggalInput.value) {
-                tanggalInput.classList.add('border-red-500');
-                const error = document.createElement('span');
-                error.className = 'text-red-500 text-xs';
-                error.textContent = 'Tanggal harus diisi';
-                tanggalInput.parentNode.appendChild(error);
-                isValid = false;
-            }
-            else if (tanggalInput.value > today) {
-                tanggalInput.classList.add('border-red-500');
-                const error = document.createElement('span');
-                error.className = 'text-red-500 text-xs';
-                error.textContent = 'Tanggal tidak boleh lebih dari hari ini';
-                tanggalInput.parentNode.appendChild(error);
-                isValid = false;
-            }
-
             if (!isValid) {
                 e.preventDefault();
                 Swal.fire({
@@ -268,9 +250,6 @@
                 });
             }
         });
-
-        // Set max date to today
-        document.getElementById('tanggal').max = new Date().toISOString().split('T')[0];
 
         // Tampilkan pesan error jika ada
         @if(session('error'))

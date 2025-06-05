@@ -36,7 +36,7 @@
         </div>
         <a href="{{ route('users.add') }}">
             <button class="bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
-                + Tambah User
+                <i class="fas fa-plus mr-2"></i> Tambah User
             </button>
         </a>
     </div>

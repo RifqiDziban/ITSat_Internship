@@ -8,8 +8,8 @@
         @if(!isset($message) && isset($absensis))
         <div class="flex items-center gap-2">
             <a href="{{ route('user-add-absensi') }}">
-                <button class="bg-gray-900 text-white px-4 py-2 hover:bg-gray-900 rounded-md transition duration-300">
-                    Tambah Absensi
+                <button class="bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
+                    <i class="fas fa-plus mr-2"></i> Tambah Absensi
                 </button>
             </a>
         </div>

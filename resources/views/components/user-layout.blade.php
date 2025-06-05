@@ -8,7 +8,6 @@
     <title>Internship ITsat</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/ITsat-Logo.png') }}">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @vite('resources/css/app.css')
@@ -22,6 +21,10 @@
         .active-nav-link { background: #1C2938; }
         .nav-item:hover { background: #B6252A; }
         .account-link:hover { background: #B6252A; }
+        .mobile-menu { display: none; }
+        .mobile-menu.active { display: flex; }
+        .profile-dropdown { display: none; }
+        .profile-dropdown.active { display: block; }
     </style>
 </head>
 <body class="bg-gray-100 font-family-karla flex">
@@ -66,9 +69,11 @@
 
     <div class="relative w-full flex flex-col h-screen overflow-y-hidden">
         <header class="w-full items-center bg-white py-2 px-6 hidden sm:flex">
-            <div class="w-1/2"></div>
-            <div x-data="{ isOpen: false }" class="relative w-1/2 flex justify-end">
-                <button @click="isOpen = !isOpen" class="relative z-10 w-12 h-12 rounded-full overflow-hidden border-2 border-gray-400 hover:border-gray-300 focus:border-gray-300 focus:outline-none">
+            <div class="w-1/2 flex items-center">
+                 <span id="currentTime" class="text-gray-900 text-sm ml-4"></span>
+            </div>
+            <div class="relative w-1/2 flex justify-end">
+                <button id="profileBtn" class="relative z-10 w-12 h-12 rounded-full overflow-hidden border-2 border-gray-400 hover:border-gray-300 focus:border-gray-300 focus:outline-none">
                     <img
                         class="object-cover w-full h-full"
                         src="{{ auth()->user()->profile && auth()->user()->profile->photo_profile
@@ -76,7 +81,7 @@
                             : 'https://via.placeholder.com/100' }}"
                         alt="Foto {{ auth()->user()->name }}">
                 </button>
-                <div x-show="isOpen" class="absolute right-0 w-40 bg-white rounded-lg shadow-lg py-2 mt-4 z-50">
+                <div id="profileDropdown" class="profile-dropdown absolute right-0 w-40 bg-white rounded-lg shadow-lg py-2 mt-16 z-50 transform -translate-y-2">
                     <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-500 hover:text-white transition rounded-t-lg">
                         <i class="fas fa-user mr-2"></i> Account
                     </a>
@@ -89,17 +94,17 @@
                 </div>
             </div>
         </header>
-        <header x-data="{ isOpen: false }" class="w-full bg-sidebar py-5 px-6 sm:hidden">
+
+        <header class="w-full bg-sidebar py-5 px-6 sm:hidden">
             <div class="flex items-center justify-between">
                 <a href="#" class="flex items-center">
                     <img src="{{ asset('assets/images/ITsat-mobile.png') }}" alt="Logo ITsat" class="w-35 h-15">
                 </a>
-                <button @click="isOpen = !isOpen" class="text-white text-3xl focus:outline-none">
-                    <i x-show="!isOpen" class="fas fa-bars"></i>
-                    <i x-show="isOpen" class="fas fa-times"></i>
+                <button id="mobileMenuBtn" class="text-white text-3xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
                 </button>
             </div>
-            <nav :class="isOpen ? 'flex' : 'hidden'" class="flex flex-col pt-4">
+            <nav id="mobileMenu" class="mobile-menu flex-col pt-4">
                 <a href="{{ route('user-dashboard') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
                 </a>
@@ -131,14 +136,71 @@
             </footer>
         </div>
     </div>
-    <!-- AlpineJS -->
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+
     <!-- Font Awesome -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" integrity="sha256-KzZiKy0DWYsnwMF+X1DvQngQ2/FxF7MF3Ff72XcpuPs=" crossorigin="anonymous"></script>
     <!-- Font SweetAlert -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- MomentJS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Mobile Menu Toggle
+            $('#mobileMenuBtn').click(function() {
+                $('#mobileMenu').toggleClass('active');
+                $(this).find('i').toggleClass('fa-bars fa-times');
+            });
+
+            // Profile Dropdown Toggle
+            $('#profileBtn').click(function(e) {
+                e.stopPropagation();
+                $('#profileDropdown').toggleClass('active');
+            });
+
+            // Close dropdown when clicking outside
+            $(document).click(function(e) {
+                if (!$(e.target).closest('#profileBtn, #profileDropdown').length) {
+                    $('#profileDropdown').removeClass('active');
+                }
+            });
+
+            // Close mobile menu when clicking outside
+            $(document).click(function(e) {
+                if (!$(e.target).closest('#mobileMenuBtn, #mobileMenu').length) {
+                    $('#mobileMenu').removeClass('active');
+                    $('#mobileMenuBtn i').removeClass('fa-times').addClass('fa-bars');
+                }
+            });
+
+            // Active Link Handler
+            function setActiveLink() {
+                const currentPath = window.location.pathname;
+                // Remove active class from all links first
+                $('.nav-item').removeClass('active');
+                
+                // Add active class to the link that matches the current path
+                $('.nav-item[href="' + currentPath + '"]').addClass('active');
+            }
+
+            // Set active link on page load
+            setActiveLink();
+
+            // Function to update current time
+            function updateCurrentTime() {
+                const now = new Date();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                $('#currentTime').text('Waktu Saat Ini : ' + hours + ':' + minutes + ':' + seconds);
+            }
+
+            // Update time immediately and then every second
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+
+        });
+    </script>
     @else
     <script>window.location = "/login";</script>
     @endif
