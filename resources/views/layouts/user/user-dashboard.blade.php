@@ -9,8 +9,8 @@
         </h1>
         <p class="text-gray-600 mt-1">Welcome, <span class="font-medium text-[#B6252A]">{{ Auth::user()->name }}</span>!</p>
     </div>
-    <div class="mb-8 bg-[#1C2938] p-6 rounded-lg shadow-md">
-        <p class="text-2xl text-center text-white">
+    <div class="mb-8 bg-[#1C2938] p-4 sm:p-6 rounded-lg shadow-md">
+        <p class="text-lg sm:text-2xl text-center text-white leading-relaxed">
             Selamat datang di Aplikasi Internship ITsat! Melalui aplikasi ini, Anda dapat mengelola dan melihat kegiatan magang Anda untuk mengoptimalkan pengalaman magang Anda.
         </p>
     </div>
