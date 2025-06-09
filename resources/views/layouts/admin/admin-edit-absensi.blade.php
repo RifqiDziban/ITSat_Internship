@@ -33,6 +33,7 @@
                         <label for="keterangan" class="block text-sm font-medium text-gray-700 mb-2">Keterangan Kehadiran</label>
                         <select name="keterangan" id="keterangan"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg transition duration-200 bg-white" required>
+                            <option value="">Pilih Keterangan</option>
                             <option value="Hadir" {{ $absensi->keterangan == 'Hadir' ? 'selected' : '' }}>
                                 <i class="fas fa-check-circle mr-2"></i> Hadir
                             </option>
@@ -132,6 +133,24 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     $(document).ready(function() {
+        // Handle keterangan change
+        $('#keterangan').change(function() {
+            const keterangan = $(this).val();
+            
+            // Show/hide jam masuk and keluar fields
+            if (keterangan === 'Hadir') {
+                $('#jamMasukContainer, #jamKeluarContainer').removeClass('hidden');
+                $('#catatanContainer').addClass('hidden');
+                $('#jam_masuk, #jam_keluar').prop('required', true);
+                $('#catatan').prop('required', false);
+            } else {
+                $('#jamMasukContainer, #jamKeluarContainer').addClass('hidden');
+                $('#catatanContainer').removeClass('hidden');
+                $('#jam_masuk, #jam_keluar').prop('required', false);
+                $('#catatan').prop('required', true);
+            }
+        });
+
         $('#editAbsensiForm').submit(function(e) {
             const keterangan = $('#keterangan').val();
             let isValid = true;
@@ -165,6 +184,15 @@
                         .addClass('text-red-500 text-xs')
                         .text('Jam keluar harus setelah jam masuk')
                         .insertAfter('#jam_keluar');
+                    isValid = false;
+                }
+            } else if (keterangan !== '') {
+                if (!$('#catatan').val()) {
+                    $('#catatan').addClass('border-red-500');
+                    $('<span>')
+                        .addClass('text-red-500 text-xs')
+                        .text('Catatan harus diisi')
+                        .insertAfter('#catatan');
                     isValid = false;
                 }
             }
