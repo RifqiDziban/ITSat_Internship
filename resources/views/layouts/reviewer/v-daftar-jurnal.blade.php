@@ -7,7 +7,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">Daftar Log</h2>
-                    <p class="text-gray-500 mt-1">Monitoring Log Kegiatan Magang</p>
+                    <p class="text-gray-500 mt-1">Monitoring dan Kelola Log Kegiatan Magang</p>
                 </div>
                 <div class="mt-4 md:mt-0">
                     <div class="relative">
@@ -69,34 +69,31 @@
 </div>
 
 <script>
-    // Search functionality with debounce
-    let searchTimer;
+    $(document).ready(function() {
+        // Search functionality with debounce (using jQuery)
+        let searchTimer;
 
-    document.getElementById('searchInput').addEventListener('input', function() {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => {
-            const searchValue = this.value.toLowerCase();
-            const rows = document.querySelectorAll('#logTableBody tr');
+        $('#searchInput').on('input', function() {
+            clearTimeout(searchTimer);
+            const searchValue = $(this).val().toLowerCase();
 
-            rows.forEach(row => {
-                const name = row.querySelector('td:nth-child(2) .text-sm.font-medium').textContent.toLowerCase();
-                const email = row.querySelector('td:nth-child(2) .text-sm.text-gray-500').textContent.toLowerCase();
+            searchTimer = setTimeout(() => {
+                $('#logTableBody tr').each(function() {
+                    const row = $(this);
+                    const name = row.find('td:nth-child(2) .text-sm.font-medium').text().toLowerCase();
+                    const email = row.find('td:nth-child(2) .text-sm.text-gray-500').text().toLowerCase();
 
-                if (name.includes(searchValue) || email.includes(searchValue)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        }, 300); // 300ms debounce delay
-    });
-
-    // Initialize all rows as visible when page loads
-    document.addEventListener('DOMContentLoaded', function() {
-        const rows = document.querySelectorAll('#logTableBody tr');
-        rows.forEach(row => {
-            row.style.display = '';
+                    if (name.includes(searchValue) || email.includes(searchValue)) {
+                        row.show();
+                    } else {
+                        row.hide();
+                    }
+                });
+            }, 300); // 300ms debounce delay
         });
+
+        // Initial display: ensure all rows are visible (they should be by default, but this can help if initial state is different)
+        $('#logTableBody tr').show();
     });
 </script>
 @endsection

@@ -42,6 +42,7 @@
                         <i class="fas fa-camera mr-2"></i>
                         Update Foto
                     </button>
+                    <small class="text-gray-500 mt-1 italic">*Max 2MB</small>
                 </div>
             </div>
         </div>
@@ -129,8 +130,8 @@
                     <small class="text-gray-500 block mb-2">*Kosongkan jika tidak ingin mengubah password</small>
                     <div class="relative">
                         <input type="password" name="password" id="password"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300" inputmode="text" maxlength="255">
-                        <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
+                            class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-600 transition-all duration-300" inputmode="text" maxlength="255">
+                        <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
                             <svg id="eyeOpen" class="w-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
                                 <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"></path>
@@ -286,6 +287,18 @@ $(document).ready(function () {
     $('#photoProfile').on('change', function (e) {
         const [file] = this.files;
         if (file) {
+            // Validasi ukuran file (2MB = 2 * 1024 * 1024 bytes)
+            if (file.size > 2 * 1024 * 1024) {
+                Swal.fire({
+                    title: 'Ukuran File Terlalu Besar!',
+                    text: 'Ukuran file maksimal 2MB',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                this.value = ''; // Reset input file
+                return;
+            }
             const previewUrl = URL.createObjectURL(file);
             $('#profileImage').attr('src', previewUrl);
         }
