@@ -143,7 +143,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- MomentJS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    
+
     <script>
         $(document).ready(function() {
             // Mobile Menu Toggle
@@ -178,7 +178,7 @@
                 const currentPath = window.location.pathname;
                 // Remove active class from all links first
                 $('.nav-item').removeClass('active');
-                
+
                 // Add active class to the link that matches the current path
                 $('.nav-item[href="' + currentPath + '"]').addClass('active');
             }
