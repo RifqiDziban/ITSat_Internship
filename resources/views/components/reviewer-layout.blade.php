@@ -97,8 +97,8 @@
 
         <header class="w-full bg-sidebar py-5 px-6 sm:hidden">
             <div class="flex items-center justify-between">
-                <a href="#" class="flex items-center">
-                    <img src="{{ asset('assets/images/ITsat-mobile.png') }}" alt="Logo ITsat" class="w-35 h-15">
+                <a href="{{ route('v-dashboard') }}" class="flex items-center">
+                    <img src="{{ asset('assets/images/ITsat-Logo.png') }}" alt="Logo ITsat" class="w-15 h-15">
                 </a>
                 <button id="mobileMenuBtn" class="text-white text-3xl focus:outline-none">
                     <i class="fas fa-bars"></i>

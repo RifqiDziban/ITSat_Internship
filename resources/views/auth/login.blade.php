@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internship-ITsat</title>
+    <title>Internship ITsat</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/ITsat-Logo.png') }}">
     @vite('resources/css/app.css')
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

@@ -123,7 +123,7 @@
                         <tbody class="bg-white divide-y divide-gray-200">
                             @if(isset($recentActivities) && $recentActivities->count() > 0)
                                 @foreach($recentActivities as $activity)
-                                <tr class="hover:bg-gray-50" data-jobdesk="{{ strtolower(str_replace(' ', '_', $activity->title)) }}">
+                                <tr class="hover:bg-gray-50" data-jobdesk="{{ strtolower(str_replace([' ', '/'], ['_', '_'], $activity->title)) }}">
                                     <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                         <div class="flex items-center">
                                             <div class="flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10">
