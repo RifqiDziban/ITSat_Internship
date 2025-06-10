@@ -120,8 +120,8 @@
     // Delete confirmation
     function confirmDelete(absensiId) {
         Swal.fire({
-            title: 'Yakin ingin menghapus data ini?',
-            text: 'Data yang dihapus tidak bisa dikembalikan!',
+            title: 'Apakah Anda Yakin?',
+            text: 'Data ini akan dihapus secara permanen.',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',

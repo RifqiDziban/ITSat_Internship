@@ -31,14 +31,18 @@
 
     <!-- Search and Add User -->
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-        <div class="w-full md:w-1/3 mb-4 md:mb-0">
+        <!-- Add User Button - Will be on top in mobile, right in desktop -->
+        <div class="w-full md:w-auto mb-4 md:mb-0 order-1 md:order-2">
+            <a href="{{ route('users.add') }}" class="block w-full md:w-auto">
+                <button class="w-full md:w-auto bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
+                    <i class="fas fa-plus mr-2"></i> Tambah User
+                </button>
+            </a>
+        </div>
+        <!-- Search Input - Will be below in mobile, left in desktop -->
+        <div class="w-full md:w-1/3 order-2 md:order-1">
             <input type="text" id="searchInput" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-gray-900">
         </div>
-        <a href="{{ route('users.add') }}">
-            <button class="bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition duration-300">
-                <i class="fas fa-plus mr-2"></i> Tambah User
-            </button>
-        </a>
     </div>
 
     <!-- User Table -->

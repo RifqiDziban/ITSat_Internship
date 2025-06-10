@@ -47,8 +47,14 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-lock text-gray-400"></i>
                             </div>
-                            <input type="password" name="password" id="password" class="w-full pl-10 px-4 py-2 border border-gray-400 rounded-lg transition duration-200" required>
+                            <input type="password" name="password" id="password" class="w-full pl-10 pr-10 px-4 py-2 border border-gray-400 rounded-lg transition duration-200" required minlength="8">
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <button type="button" class="toggle-password text-gray-400 hover:text-gray-600 focus:outline-none">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
+                        <div id="passwordError" class="text-red-500 text-sm mt-1 hidden">Password harus minimal 8 karakter</div>
                     </div>
 
                     <div class="space-y-2">
@@ -83,50 +89,85 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    document.getElementById('addUserForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        const form = this;
-        const formData = new FormData(form);
-
-        $.ajax({
-            url: form.action,
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json'
-            },
-            success: function(response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Berhasil!',
-                    text: response.message,
-                    timer: 2000,
-                    showConfirmButton: false
-                }).then(() => {
-                    window.location.href = "{{ route('users.index') }}";
-                });
-            },
-            error: function(xhr) {
-                let messages = '';
-                if (xhr.responseJSON && xhr.responseJSON.errors) {
-                    Object.values(xhr.responseJSON.errors).forEach(function(msgArray) {
-                        msgArray.forEach(function(msg) {
-                            messages += msg + '<br>';
-                        });
-                    });
-                } else {
-                    messages = 'Terjadi kesalahan.';
-                }
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    html: messages
-                });
+    $(document).ready(function() {
+        // Toggle Password Visibility
+        $('.toggle-password').click(function() {
+            const passwordInput = $(this).closest('.relative').find('input');
+            const icon = $(this).find('i');
+            
+            if (passwordInput.attr('type') === 'password') {
+                passwordInput.attr('type', 'text');
+                icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                passwordInput.attr('type', 'password');
+                icon.removeClass('fa-eye-slash').addClass('fa-eye');
             }
+        });
+
+        document.getElementById('addUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Reset error states
+            $('#passwordError').addClass('hidden');
+            $('#password').removeClass('border-red-500');
+
+            // Validasi password
+            const password = $('#password').val();
+            if (password.length < 8) {
+                $('#password').addClass('border-red-500');
+                $('#passwordError').removeClass('hidden');
+                Swal.fire({
+                    title: 'Password Tidak Valid!',
+                    text: 'Password harus minimal 8 karakter',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                return;
+            }
+
+            const form = this;
+            const formData = new FormData(form);
+
+            $.ajax({
+                url: form.action,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                success: function(response) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: response.message,
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = "{{ route('users.index') }}";
+                    });
+                },
+                error: function(xhr) {
+                    let messages = '';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        Object.values(xhr.responseJSON.errors).forEach(function(msgArray) {
+                            msgArray.forEach(function(msg) {
+                                messages += msg + '<br>';
+                            });
+                        });
+                    } else {
+                        messages = 'Terjadi kesalahan.';
+                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal!',
+                        html: messages
+                    });
+                }
+            });
         });
     });
 </script>
