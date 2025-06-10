@@ -12,7 +12,11 @@ class Perencanaan extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'jobdesk', 'tanggal_mulai', 'tanggal_akhir', 'fee'
+        'user_id',
+        'jobdesk',
+        'tanggal_mulai',
+        'tanggal_akhir',
+        'fee'
     ];
 
     public function perencanaan()
@@ -34,11 +38,4 @@ class Perencanaan extends Model
     {
         return $this->hasMany(Jurnal::class);
     }
-
-        public function penilaian()
-    {
-        return $this->hasOne(Penilaian::class);
-    }
-
 }
-

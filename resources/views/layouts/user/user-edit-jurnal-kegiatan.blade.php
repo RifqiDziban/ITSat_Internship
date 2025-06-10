@@ -80,7 +80,7 @@
                         </div>
                         <div>
                             <h2 class="text-xl font-bold text-gray-800">Detail Task</h2>
-                            <p class="text-gray-600 text-sm">Deskripsi kegiatan yang dilakukan</p>
+                            <p class="text-gray-600 text-sm">Deskripsikan kegiatan yang dilakukan</p>
                         </div>
                     </div>
                     <div class="form-group">
@@ -143,7 +143,7 @@
                 success: function(response) {
                     Swal.fire({
                         title: 'Berhasil!',
-                        text: 'Jurnal kegiatan berhasil diperbarui',
+                        text: 'Log Kegiatan berhasil diperbarui',
                         icon: 'success',
                         confirmButtonColor: '#2563eb',
                         timer: 3000

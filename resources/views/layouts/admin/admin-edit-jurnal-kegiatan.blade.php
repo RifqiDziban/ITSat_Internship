@@ -118,7 +118,7 @@
                     if (response.success) {
                         Swal.fire({
                             title: 'Berhasil!',
-                            text: response.message || 'Data jurnal berhasil diperbarui',
+                            text: response.message || 'Data Log Kegiatan berhasil diperbarui',
                             icon: 'success',
                             confirmButtonColor: '#3085d6',
                             confirmButtonText: 'OK'

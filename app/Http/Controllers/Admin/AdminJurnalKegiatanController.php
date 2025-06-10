@@ -85,12 +85,12 @@ class AdminJurnalKegiatanController extends Controller
         if ($request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Jurnal berhasil diperbarui'
+                'message' => 'Log Kegiatan berhasil diperbarui'
             ]);
         }
 
         return redirect()->route('admin-detail-jurnal-kegiatan', $jurnal->id)
-            ->with('success', 'Jurnal berhasil diperbarui');
+            ->with('success', 'Log Kegiatan berhasil diperbarui');
     }
 
 
@@ -103,11 +103,11 @@ class AdminJurnalKegiatanController extends Controller
         if (request()->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Jurnal berhasil dihapus'
+                'message' => 'Log Kegiatan berhasil dihapus'
             ]);
         }
 
         return redirect()->route('admin-data-jurnal-kegiatan', $user_id)
-            ->with('success', 'Jurnal berhasil dihapus');
+            ->with('success', 'Log Kegiatan berhasil dihapus');
     }
 }
