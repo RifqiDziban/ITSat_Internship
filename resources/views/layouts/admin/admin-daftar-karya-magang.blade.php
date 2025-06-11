@@ -71,7 +71,6 @@
     </div>
 </div>
 
-@push('scripts')
 <script>
 $(document).ready(function() {
     $("#searchInput").on("keyup", function() {
@@ -84,5 +83,4 @@ $(document).ready(function() {
     });
 });
 </script>
-@endpush
 @endsection

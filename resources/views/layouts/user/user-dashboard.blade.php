@@ -75,6 +75,7 @@
                     <ul class="list-disc list-inside ml-6 space-y-1">
                         <li>Absensi harian untuk mencatat kehadiran</li>
                         <li>Log kegiatan untuk laporan taks mingguan</li>
+                        <li>Upload Laporan Karya untuk laporan akhir magang</li>
                     </ul>
                 </ol>
                 <p class="mt-2 text-sm italic">Pastikan semua data yang Anda masukkan akurat dan sesuai dengan kegiatan magang Anda.</p>

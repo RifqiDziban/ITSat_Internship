@@ -91,7 +91,6 @@
     </div>
 </div>
 
-@push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 $(document).ready(function() {
@@ -190,5 +189,4 @@ function deleteKarya(id) {
     });
 }
 </script>
-@endpush
 @endsection
