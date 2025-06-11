@@ -74,7 +74,7 @@
             if (result.isConfirmed) {
                 // Kirim request delete dengan Ajax
                 $.ajax({
-                    url: `/jurnal-kegiatan/delete/${id}`,
+                    url: `/admin/jurnal-kegiatan/delete/${id}`,
                     type: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -105,7 +105,7 @@
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMessage = xhr.responseJSON.message;
                         }
-                        
+
                         Swal.fire({
                             title: 'Error!',
                             text: errorMessage,

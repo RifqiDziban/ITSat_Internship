@@ -6,7 +6,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
             <div>
                 <h2 class="text-2xl font-bold text-gray-800">Daftar Laporan Magang</h2>
-                <p class="text-gray-500 mt-1">Monitoring Laporan Mahasiswa Magang</p>
+                <p class="text-gray-500 mt-1">Monitoring Laporan Karya Mahasiswa Magang</p>
             </div>
             <div class="mt-4 md:mt-0">
                 <div class="relative">
@@ -54,7 +54,7 @@
                                 {{ $user->karyas->count() }} File
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('reviewer-daftar-karya.show', $user) }}" 
+                                <a href="{{ route('reviewer-daftar-karya.show', $user) }}"
                                    class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-[#B6252A] hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2">
                                     View Laporan
                                 </a>
@@ -71,7 +71,6 @@
     </div>
 </div>
 
-@push('scripts')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
@@ -85,5 +84,4 @@ $(document).ready(function() {
     });
 });
 </script>
-@endpush
 @endsection
