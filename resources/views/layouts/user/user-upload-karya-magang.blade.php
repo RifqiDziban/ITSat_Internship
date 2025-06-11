@@ -131,7 +131,7 @@ window.confirmDelete = function(karyaId) {
 
 function deleteKarya(karyaId) {
     $.ajax({
-        url: "{{ route('user-delete-karya', '') }}"/ + karyaId,
+        url: `/user/daftar-karya/${karyaId}`,
         type: 'DELETE',
         success: function(response) {
             Swal.fire({
