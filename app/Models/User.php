@@ -47,4 +47,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Jurnal::class);
     }
+
+    public function karyas()
+    {
+        return $this->hasMany(Karya::class);
+    }
 }
