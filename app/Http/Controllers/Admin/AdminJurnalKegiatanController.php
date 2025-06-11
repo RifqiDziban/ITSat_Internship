@@ -88,13 +88,13 @@ class AdminJurnalKegiatanController extends Controller
         if ($request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Log Kegiatan berhasil diperbarui dan status kembali ke "Belum verifikasi"',
+                'message' => 'Log Kegiatan berhasil diperbarui',
                 'redirect' => route('admin-detail-jurnal-kegiatan', $jurnal->id)
             ]);
         }
 
         return redirect()->route('admin-detail-jurnal-kegiatan', $jurnal->id)
-            ->with('success', 'Log Kegiatan berhasil diperbarui dan status kembali ke "Belum verifikasi"');
+            ->with('success', 'Log Kegiatan berhasil diperbarui');
     }
 
 

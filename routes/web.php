@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminDataUserController;
 use App\Http\Controllers\Admin\AdminJurnalKegiatanController;
 use App\Http\Controllers\Admin\AdminPerencanaanController;
 use App\Http\Controllers\Admin\AdminProfileController;
+use App\Http\Controllers\Admin\AdminDaftarKaryaController;
 
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
@@ -20,7 +21,9 @@ use App\Http\Controllers\Reviewer\ReviewerDashboardController;
 use App\Http\Controllers\Reviewer\ReviewerProfileController;
 use App\Http\Controllers\Reviewer\ReviewerPerencanaanController;
 use App\Http\Controllers\Reviewer\ReviewerAbsensiController;
+use App\Http\Controllers\Reviewer\ReviewerDaftarKaryaController;
 use App\Http\Controllers\Reviewer\ReviewerJurnalController;
+use App\Http\Controllers\User\UserUploadKaryaController;
 use Illuminate\Support\Facades\Auth;
 
 // Halaman login
@@ -54,6 +57,10 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
     Route::get('/user/jurnal/{jurnal}/edit', [UserJurnalKegiatanController::class, 'edit'])->name('user-jurnal-kegiatan.edit');
     Route::put('/user/jurnal/{jurnal}/update', [UserJurnalKegiatanController::class, 'update'])->name('user-jurnal-kegiatan.update');
     Route::get('/user/jurnal/{id}/{pekan}/detail', [UserJurnalKegiatanController::class, 'detail'])->name('user-jurnal-kegiatan.detail');
+
+    Route::get('/user/daftar-karya', [UserUploadKaryaController::class, 'index'])->name('user-upload-karya-magang');
+    Route::post('/user/daftar-karya/store', [UserUploadKaryaController::class, 'store'])->name('user-upload-karya.store');
+    Route::delete('/user/daftar-karya/{karya}', [UserUploadKaryaController::class, 'destroy'])->name('user-upload-karya.destroy');
 });
 
 // ADMIN ROUTES
@@ -85,6 +92,10 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::put('/jurnal-kegiatan/update/{id}', [AdminJurnalKegiatanController::class, 'update'])->name('admin-update-jurnal-kegiatan');
     Route::delete('/jurnal-kegiatan/delete/{id}', [AdminJurnalKegiatanController::class, 'destroy'])->name('admin-delete-jurnal-kegiatan');
 
+    Route::get('/admin/daftar-karya', [AdminDaftarKaryaController::class, 'index'])->name('admin-daftar-karya-magang');
+    Route::get('/admin/daftar-karya/{user}', [AdminDaftarKaryaController::class, 'show'])->name('admin-daftar-karya.show');
+    Route::get('/admin/daftar-karya/{karya}/download', [AdminDaftarKaryaController::class, 'download'])->name('admin-daftar-karya.download');
+
     Route::get('/admin/daftar-users', [AdminDataUserController::class, 'index'])->name('admin-daftar-user');
     Route::get('/admin/users', [AdminDataUserController::class, 'index'])->name('users.index');
     Route::get('/admin/users/add', [AdminDataUserController::class, 'add'])->name('users.add');
@@ -115,4 +126,8 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::get('/reviewer/jurnal/{id}/detail', [ReviewerJurnalController::class, 'showDetail'])->name('reviewer.v-detail-jurnal-kegiatan');
     Route::post('/reviewer/jurnal/{id}/comment', [ReviewerJurnalController::class, 'addComment'])->name('reviewer.add-comment');
     Route::post('/reviewer/journals/block/{block}', [ReviewerJurnalController::class, 'approveJournalBlock'])->name('reviewer.approve-journal-block');
+
+    Route::get('/reviewer/daftar-karya', [ReviewerDaftarKaryaController::class, 'index'])->name('v-daftar-karya-magang');
+    Route::get('/reviewer/daftar-karya/{user}', [ReviewerDaftarKaryaController::class, 'show'])->name('reviewer-daftar-karya.show');
+    Route::get('/reviewer/daftar-karya/{karya}/download', [ReviewerDaftarKaryaController::class, 'download'])->name('reviewer-daftar-karya.download');
 });

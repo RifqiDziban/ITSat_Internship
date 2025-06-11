@@ -58,6 +58,10 @@
                 <i class="fas fa-book-open mr-3"></i>
                 Daftar Log Kegiatan
             </a>
+            <a href="{{ route('v-daftar-karya-magang') }}" class="flex items-center text-white py-4 pl-6 nav-item">
+                <i class="fas fa-upload mr-3"></i>
+                Daftar Laporan
+            </a>
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="absolute w-full bottom-0">
             @csrf
@@ -119,6 +123,9 @@
                 </a>
                 <a href="{{ route('v-daftar-jurnal') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-book-open mr-3"></i> Daftar Log Kegiatan
+                </a>
+                <a href="{{ route('v-daftar-karya-magang') }}" class="flex items-center text-white py-2 pl-4 nav-item">
+                    <i class="fas fa-upload mr-3"></i> Daftar Laporan
                 </a>
                 <a href="/" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-sign-out-alt mr-3"></i>
