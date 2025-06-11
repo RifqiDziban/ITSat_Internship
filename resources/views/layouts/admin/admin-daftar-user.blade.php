@@ -41,7 +41,7 @@
         </div>
         <!-- Search Input - Will be below in mobile, left in desktop -->
         <div class="w-full md:w-1/3 order-2 md:order-1">
-            <input type="text" id="searchInput" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-gray-900">
+            <input type="text" id="searchInput" placeholder="Search users..." class="w-full px-4 py-2 rounded-md border border-gray-400 bg-white focus:outline-none">
         </div>
     </div>
 
