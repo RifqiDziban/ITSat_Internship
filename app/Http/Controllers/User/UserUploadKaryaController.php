@@ -37,18 +37,20 @@ class UserUploadKaryaController extends Controller
             'file_size' => $file->getSize()
         ]);
 
-        return redirect()->route('user-upload-karya-magang')->with('success', 'Karya berhasil diupload');
+        return redirect()->route('user-upload-karya-magang')->with('success', 'berhasil diuploadddddddddddddd');
     }
 
-    public function destroy(Karya $karya)
+    public function destroy($id)
     {
-        if ($karya->user_id !== auth()->id()) {
-            return redirect()->back()->with('error', 'Unauthorized action');
-        }
+        $karya = Karya::where('id', $id)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
 
-        Storage::disk('public')->delete($karya->file_path);
         $karya->delete();
 
-        return redirect()->route('user-upload-karya-magang')->with('success', 'Karya berhasil dihapus');
+        return response()->json([
+            'success' => true,
+            'message' => 'Data Berhasil dihapus'
+        ]);
     }
 }

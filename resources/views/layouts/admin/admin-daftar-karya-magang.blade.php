@@ -6,13 +6,13 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
             <div>
                 <h2 class="text-2xl font-bold text-gray-800">Daftar Laporan Magang</h2>
-                <p class="text-gray-500 mt-1">Monitoring Laporan Mahasiswa Magang</p>
+                <p class="text-gray-500 mt-1">Monitoring Laporan Karya Mahasiswa Magang</p>
             </div>
             <div class="mt-4 md:mt-0">
                 <div class="relative">
                     <input type="text"
                         placeholder="Cari Mahasiswa"
-                        class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
+                        class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B6252A] focus:border-transparent"
                         id="searchInput">
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -54,7 +54,7 @@
                                 {{ $user->karyas->count() }} File
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('admin-daftar-karya.show', $user) }}" 
+                                <a href="{{ route('admin-daftar-karya.show', $user) }}"
                                    class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-[#B6252A] hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2">
                                     View Laporan
                                 </a>
@@ -70,15 +70,20 @@
         </div>
     </div>
 </div>
-
 <script>
 $(document).ready(function() {
     $("#searchInput").on("keyup", function() {
         var value = $(this).val().toLowerCase();
-        $("#userTable tbody tr").filter(function() {
-            var name = $(this).find("td:nth-child(2)").text().toLowerCase();
-            var email = $(this).find("td:nth-child(2) .text-gray-500").text().toLowerCase();
-            $(this).toggle(name.indexOf(value) > -1 || email.indexOf(value) > -1);
+        $("#userTable tbody tr").each(function() {
+            var $row = $(this);
+            var name = $row.find("td:nth-child(2) .text-sm.font-medium").text().toLowerCase();
+            var email = $row.find("td:nth-child(2) .text-gray-500").text().toLowerCase();
+
+            if (name.includes(value) || email.includes(value)) {
+                $row.show();
+            } else {
+                $row.hide();
+            }
         });
     });
 });
