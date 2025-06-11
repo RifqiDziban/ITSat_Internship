@@ -59,7 +59,7 @@
                 Daftar Log Kegiatan
             </a>
             <a href="{{ route('v-daftar-karya-magang') }}" class="flex items-center text-white py-4 pl-6 nav-item">
-                <i class="fas fa-upload mr-3"></i>
+                <i class="fas fa-file-alt mr-3"></i>
                 Daftar Laporan
             </a>
         </nav>
@@ -125,7 +125,7 @@
                     <i class="fas fa-book-open mr-3"></i> Daftar Log Kegiatan
                 </a>
                 <a href="{{ route('v-daftar-karya-magang') }}" class="flex items-center text-white py-2 pl-4 nav-item">
-                    <i class="fas fa-upload mr-3"></i> Daftar Laporan
+                    <i class="fas fa-file-alt mr-3"></i> Daftar Laporan
                 </a>
                 <a href="/" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-sign-out-alt mr-3"></i>
