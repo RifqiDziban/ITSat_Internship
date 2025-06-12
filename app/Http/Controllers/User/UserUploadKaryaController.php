@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Karya;
 use App\Models\Perencanaan;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\User\StoreUserKaryaRequest;
 
 class UserUploadKaryaController extends Controller
 {
@@ -25,14 +25,8 @@ class UserUploadKaryaController extends Controller
         return view('layouts.user.user-upload-karya-magang', compact('karyas'));
     }
 
-    public function store(Request $request)
+    public function store(StoreUserKaryaRequest $request)
     {
-        $request->validate([
-            'judul' => 'required|string|max:255',
-            'deskripsi' => 'nullable|string',
-            'file' => 'required|file|mimes:pdf,zip,rar,jpg,jpeg|max:15360'
-        ]);
-
         $file = $request->file('file');
         $fileName = time() . '_' . $file->getClientOriginalName();
         $filePath = $file->storeAs('karya', $fileName, 'public');
