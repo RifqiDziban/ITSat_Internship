@@ -95,6 +95,7 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/daftar-karya', [AdminDaftarKaryaController::class, 'index'])->name('admin-daftar-karya-magang');
     Route::get('/admin/daftar-karya/{user}', [AdminDaftarKaryaController::class, 'show'])->name('admin-daftar-karya.show');
     Route::get('/admin/daftar-karya/{karya}/download', [AdminDaftarKaryaController::class, 'download'])->name('admin-daftar-karya.download');
+    Route::get('/admin/daftar-karya/{karya}/preview', [AdminDaftarKaryaController::class, 'preview'])->name('admin-daftar-karya.preview');
 
     Route::get('/admin/daftar-users', [AdminDataUserController::class, 'index'])->name('admin-daftar-user');
     Route::get('/admin/users', [AdminDataUserController::class, 'index'])->name('users.index');
@@ -130,4 +131,5 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::get('/reviewer/daftar-karya', [ReviewerDaftarKaryaController::class, 'index'])->name('v-daftar-karya-magang');
     Route::get('/reviewer/daftar-karya/{user}', [ReviewerDaftarKaryaController::class, 'show'])->name('reviewer-daftar-karya.show');
     Route::get('/reviewer/daftar-karya/{karya}/download', [ReviewerDaftarKaryaController::class, 'download'])->name('reviewer-daftar-karya.download');
+    Route::get('/reviewer/daftar-karya/{karya}/preview', [ReviewerDaftarKaryaController::class, 'preview'])->name('reviewer-daftar-karya.preview');
 });
