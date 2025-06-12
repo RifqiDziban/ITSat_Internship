@@ -104,7 +104,7 @@
                                         @endif
                                     @else
                                         <p class="text-gray-400 italic text-sm sm:text-base">
-                                            Tidak ada data jurnal untuk pekan ini
+                                            Tidak ada Task untuk pekan ini
                                         </p>
                                     @endif
                                 </div>
@@ -212,7 +212,7 @@
                     Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Mohon isi komentar untuk jurnal yang ditolak!',
+                        text: 'Mohon isi komentar untuk task yang ditolak!',
                         confirmButtonColor: '#d33',
                         confirmButtonText: 'OK'
                     });
@@ -238,7 +238,7 @@
                         Swal.fire({
                             icon: 'success',
                             title: 'Berhasil!',
-                            text: 'Status jurnal berhasil diperbarui',
+                            text: 'Status Log Kegiatan berhasil diperbarui',
                             confirmButtonColor: '#3085d6',
                             confirmButtonText: 'OK'
                         }).then((result) => {
@@ -251,7 +251,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Oops...',
-                            text: 'Terjadi kesalahan saat memperbarui status jurnal',
+                            text: 'Terjadi kesalahan saat memperbarui status Log Kegiatan',
                             confirmButtonColor: '#d33',
                             confirmButtonText: 'OK'
                         });

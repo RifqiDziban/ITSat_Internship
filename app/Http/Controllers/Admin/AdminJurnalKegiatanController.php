@@ -78,19 +78,23 @@ class AdminJurnalKegiatanController extends Controller
     public function update(UpdateJurnalRequest $request, $id)
     {
         $jurnal = Jurnal::findOrFail($id);
+
         $jurnal->update([
             'task' => $request->task,
+            'status' => Jurnal::STATUS_PENDING, // Reset status to pending
+            'reviewer_comment' => null // Clear any previous reviewer comments
         ]);
 
         if ($request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Jurnal berhasil diperbarui'
+                'message' => 'Log Kegiatan berhasil diperbarui',
+                'redirect' => route('admin-detail-jurnal-kegiatan', $jurnal->id)
             ]);
         }
 
         return redirect()->route('admin-detail-jurnal-kegiatan', $jurnal->id)
-            ->with('success', 'Jurnal berhasil diperbarui');
+            ->with('success', 'Log Kegiatan berhasil diperbarui');
     }
 
 
@@ -103,11 +107,11 @@ class AdminJurnalKegiatanController extends Controller
         if (request()->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Jurnal berhasil dihapus'
+                'message' => 'Log Kegiatan berhasil dihapus'
             ]);
         }
 
         return redirect()->route('admin-data-jurnal-kegiatan', $user_id)
-            ->with('success', 'Jurnal berhasil dihapus');
+            ->with('success', 'Log Kegiatan berhasil dihapus');
     }
 }

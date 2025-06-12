@@ -10,8 +10,8 @@
         <p class="text-gray-600 mt-1">Welcome Back, <span class="font-medium text-[#B6252A]">{{ Auth::user()->name }}</span>!</p>
     </div>
 
-    <div class="mb-8 bg-[#1C2938] p-6 rounded-lg shadow-md">
-        <p class="text-2xl text-center text-white">
+    <div class="mb-8 bg-[#1C2938] px-4 py-3 sm:px-6 sm:py-4 md:p-6 rounded-lg shadow-md">
+        <p class="text-base sm:text-lg md:text-2xl text-center text-white leading-relaxed">
             Selamat datang di Aplikasi Internship ITsat! Sebagai Reviewer, Anda dapat memantau, mengevaluasi, dan memberikan feedback terhadap kegiatan magang mahasiswa untuk memastikan kualitas para mahasiswa magang.
         </p>
     </div>
@@ -123,7 +123,7 @@
                         <tbody class="bg-white divide-y divide-gray-200">
                             @if(isset($recentActivities) && $recentActivities->count() > 0)
                                 @foreach($recentActivities as $activity)
-                                <tr class="hover:bg-gray-50">
+                                <tr class="hover:bg-gray-50" data-jobdesk="{{ strtolower(str_replace([' ', '/'], ['_', '_'], $activity->title)) }}">
                                     <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                                         <div class="flex items-center">
                                             <div class="flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10">
@@ -188,7 +188,7 @@
                 <div class="mt-2 max-h-[calc(100vh-200px)] overflow-y-auto">
                     <!-- Information Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="space-y-4">
+                        <div class="space-y-2">
                             <div class="p-2">
                                 <span class="text-sm text-gray-500 block mb-1">Nama Lengkap</span>
                                 <p id="modalName" class="text-gray-800 break-words"></p>
@@ -214,7 +214,7 @@
                                 <p id="modalLamaMagang" class="text-gray-800"></p>
                             </div>
                         </div>
-                        <div class="space-y-4">
+                        <div class="space-y-2">
                             <div class="p-2">
                                 <span class="text-sm text-gray-500 block mb-1">Tempat Lahir</span>
                                 <p id="modalTempatLahir" class="text-gray-800 break-words"></p>
@@ -257,17 +257,16 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        // Toggle Filter Dropdown
-        document.getElementById('filterButton').addEventListener('click', function() {
-            document.getElementById('filterDropdown').classList.toggle('hidden');
+        $(document).ready(function() {
+            // Toggle Filter Dropdown
+            $('#filterButton').click(function() {
+            $('#filterDropdown').toggleClass('hidden');
         });
 
         // Close Filter Dropdown when clicking outside
-        document.addEventListener('click', function(event) {
-            const filterDropdown = document.getElementById('filterDropdown');
-            const filterButton = document.getElementById('filterButton');
-            if (!filterButton.contains(event.target) && (!filterDropdown || !filterDropdown.contains(event.target))) {
-                document.getElementById('filterDropdown').classList.add('hidden');
+        $(document).click(function(event) {
+            if (!$(event.target).closest('#filterButton, #filterDropdown').length) {
+                $('#filterDropdown').addClass('hidden');
             }
         });
 
@@ -276,137 +275,120 @@
 
         // Combined search and filter function
         function applyCombinedFilters() {
-            const searchValue = document.getElementById('searchInput').value.toLowerCase();
-            const selectedJobdesk = document.getElementById('jobdeskFilter').value.toLowerCase();
-            const rows = document.querySelectorAll('tbody tr');
+            const searchValue = $('#searchInput').val().toLowerCase();
+            const selectedJobdesk = $('#jobdeskFilter').val().toLowerCase();
+            const rows = $('tbody tr');
 
-            rows.forEach(row => {
-                if (row.querySelector('td[colspan="4"]')) return; // Skip the "no data" row
+            rows.each(function() {
+                if ($(this).find('td[colspan="4"]').length) return; // Skip the "no data" row
 
-                const name = row.querySelector('td:nth-child(1) .text-sm.font-medium').textContent.toLowerCase();
-                const email = row.querySelector('td:nth-child(1) .text-xs.sm\\:text-sm.text-gray-500').textContent.toLowerCase();
-                const jobdesk = row.querySelector('td:nth-child(2) .text-sm').textContent.toLowerCase();
-                const rowJobdesk = row.getAttribute('data-jobdesk')?.toLowerCase() || '';
+                const name = $(this).find('td:nth-child(1) .text-sm.font-medium').text().toLowerCase();
+                const email = $(this).find('td:nth-child(1) .text-xs.sm\\:text-sm.text-gray-500').text().toLowerCase();
+                const jobdesk = $(this).find('td:nth-child(2) .text-sm').text().toLowerCase();
+                const rowJobdesk = $(this).attr('data-jobdesk')?.toLowerCase() || '';
 
                 const matchesSearch = name.includes(searchValue) || email.includes(searchValue) || jobdesk.includes(searchValue);
                 const matchesFilter = selectedJobdesk === '' || rowJobdesk.includes(selectedJobdesk);
 
-                if (matchesSearch && matchesFilter) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+                $(this).toggle(matchesSearch && matchesFilter);
             });
 
             // Check if any rows are visible
-            const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
-            const noDataRow = document.querySelector('tbody tr td[colspan="4"]');
+            const visibleRows = rows.filter(function() {
+                return $(this).css('display') !== 'none';
+            });
+            const noDataRow = $('tbody tr td[colspan="4"]').parent();
             
-            if (visibleRows.length === 0 && noDataRow) {
-                noDataRow.parentElement.style.display = '';
-            } else if (noDataRow) {
-                noDataRow.parentElement.style.display = 'none';
+            if (visibleRows.length === 0 && noDataRow.length) {
+                noDataRow.show();
+            } else if (noDataRow.length) {
+                noDataRow.hide();
             }
         }
 
         // Search functionality with debounce
-        document.getElementById('searchInput').addEventListener('input', function() {
+        $('#searchInput').on('input', function() {
             clearTimeout(searchTimer);
             searchTimer = setTimeout(applyCombinedFilters, 300);
         });
 
         // Filter functionality
-        document.getElementById('applyFilter').addEventListener('click', function() {
+        $('#applyFilter').click(function() {
             applyCombinedFilters();
-            document.getElementById('filterDropdown').classList.add('hidden');
+            $('#filterDropdown').addClass('hidden');
         });
 
         // Reset filters
-        document.getElementById('resetFilter').addEventListener('click', function() {
-            document.getElementById('jobdeskFilter').value = '';
-            document.getElementById('searchInput').value = '';
+        $('#resetFilter').click(function() {
+            $('#jobdeskFilter').val('');
+            $('#searchInput').val('');
             applyCombinedFilters();
-            document.getElementById('filterDropdown').classList.add('hidden');
+            $('#filterDropdown').addClass('hidden');
         });
 
         // Initialize the table with all rows visible
-        document.addEventListener('DOMContentLoaded', function() {
-            applyCombinedFilters();
-        });
+        applyCombinedFilters();
+    });
 
-        function showUserProfile(userId) {
+    function showUserProfile(userId) {
         // Show modal
-        const modal = document.getElementById('userProfileModal');
-        modal.classList.remove('hidden');
+        $('#userProfileModal').removeClass('hidden');
 
         // Set placeholder while loading
-        document.querySelectorAll('#userProfileModal p, #userProfileModal h4').forEach(el => {
-            el.textContent = 'Memuat...';
-        });
+        $('#userProfileModal p, #userProfileModal h4').text('Memuat...');
 
-        fetch(`/reviewer/dashboard/profile/${userId}`, {
+        $.ajax({
+            url: `/reviewer/dashboard/profile/${userId}`,
+            method: 'GET',
             headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                 'Accept': 'application/json'
+            },
+            success: function(response) {
+                if (!response.success) {
+                    throw new Error(response.message || 'Gagal memuat data profil');
+                }
+
+                const user = response.data.user;
+                const profile = response.data.profile;
+
+                $('#modalName').text(user.name);
+                $('#modalEmail').text(user.email);
+
+                // Set profile data
+                $('#modalKampus').text(profile.asal_kampus);
+                $('#modalJurusan').text(profile.jurusan);
+                $('#modalSemester').text(profile.semester);
+                $('#modalPhone').text(profile.no_handphone);
+                $('#modalTempatLahir').text(profile.tempat_lahir);
+                $('#modalLamaMagang').text(profile.lama_magang);
+                $('#modalTanggalLahir').text(profile.tanggal_lahir);
+                $('#modalAddress').text(profile.alamat);
+                $('#modalGender').text(profile.gender);
+
+                // Handle KTP
+                const ktpSection = $('#ktpSection');
+                const ktpDownload = $('#ktpDownload');
+                if (profile.ktp_path) {
+                    ktpSection.removeClass('hidden');
+                    ktpDownload.attr('href', profile.ktp_path);
+                } else {
+                    ktpSection.addClass('hidden');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                $('#modalName').text('Error');
+                $('#modalEmail').text(error.message || 'Terjadi kesalahan saat memuat data');
+
+                $('#userProfileModal p:not(#modalEmail)').text('-');
+                $('#ktpSection').addClass('hidden');
             }
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log('Profile data:', data); // Debug log
-
-            if (!data.success) {
-                throw new Error(data.message || 'Gagal memuat data profil');
-            }
-
-            // Set data ke modal
-            const user = data.data.user;
-            const profile = data.data.profile;
-
-            document.getElementById('modalName').textContent = user.name;
-            document.getElementById('modalEmail').textContent = user.email;
-
-            // Set profile data
-            document.getElementById('modalKampus').textContent = profile.asal_kampus;
-            document.getElementById('modalJurusan').textContent = profile.jurusan;
-            document.getElementById('modalSemester').textContent = profile.semester;
-            document.getElementById('modalPhone').textContent = profile.no_handphone;
-            document.getElementById('modalTempatLahir').textContent = profile.tempat_lahir;
-            document.getElementById('modalLamaMagang').textContent = profile.lama_magang;
-            document.getElementById('modalTanggalLahir').textContent = profile.tanggal_lahir;
-            document.getElementById('modalAddress').textContent = profile.alamat;
-            document.getElementById('modalGender').textContent = profile.gender;
-
-            // Handle KTP
-            const ktpSection = document.getElementById('ktpSection');
-            const ktpDownload = document.getElementById('ktpDownload');
-            if (profile.ktp_path) {
-                ktpSection.classList.remove('hidden');
-                ktpDownload.href = profile.ktp_path;
-            } else {
-                ktpSection.classList.add('hidden');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-
-            // Tampilkan error di modal
-            document.getElementById('modalName').textContent = 'Error';
-            document.getElementById('modalEmail').textContent = error.message;
-
-            // Set default untuk field lainnya
-            document.querySelectorAll('#userProfileModal p:not(#modalEmail)').forEach(el => {
-                el.textContent = '-';
-            });
         });
-        }
+    }
 
-        function closeUserProfile() {
-            document.getElementById('userProfileModal').classList.add('hidden');
-        }
-    </script>
+    function closeUserProfile() {
+        $('#userProfileModal').addClass('hidden');
+    }
+</script>
 @endsection

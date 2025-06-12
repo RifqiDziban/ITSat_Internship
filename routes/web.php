@@ -7,21 +7,22 @@ use App\Http\Controllers\Admin\AdminAbsensiController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminDataUserController;
 use App\Http\Controllers\Admin\AdminJurnalKegiatanController;
-use App\Http\Controllers\Admin\AdminPenilaianController;
 use App\Http\Controllers\Admin\AdminPerencanaanController;
 use App\Http\Controllers\Admin\AdminProfileController;
+use App\Http\Controllers\Admin\AdminDaftarKaryaController;
 
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserPerencanaanController;
 use App\Http\Controllers\User\UserAbsensiController;
 use App\Http\Controllers\User\UserJurnalKegiatanController;
-use App\Http\Controllers\User\UserPenilaianController;
+use App\Http\Controllers\User\UserUploadKaryaController;
 
 use App\Http\Controllers\Reviewer\ReviewerDashboardController;
 use App\Http\Controllers\Reviewer\ReviewerProfileController;
 use App\Http\Controllers\Reviewer\ReviewerPerencanaanController;
 use App\Http\Controllers\Reviewer\ReviewerAbsensiController;
+use App\Http\Controllers\Reviewer\ReviewerDaftarKaryaController;
 use App\Http\Controllers\Reviewer\ReviewerJurnalController;
 use Illuminate\Support\Facades\Auth;
 
@@ -57,10 +58,9 @@ Route::middleware(['auth', 'userOnly'])->group(function () {
     Route::put('/user/jurnal/{jurnal}/update', [UserJurnalKegiatanController::class, 'update'])->name('user-jurnal-kegiatan.update');
     Route::get('/user/jurnal/{id}/{pekan}/detail', [UserJurnalKegiatanController::class, 'detail'])->name('user-jurnal-kegiatan.detail');
 
-    Route::get('/user/nilai', [UserPenilaianController::class, 'nilai'])->name('user-nilai');
-    Route::get('/user/sertifikat', [UserPenilaianController::class, 'sertifikat'])->name('user-sertifikat');
-    Route::get('/user/download-nilai/{id}', [UserPenilaianController::class, 'downloadNilai'])->name('user.download.nilai');
-    Route::get('/user/download-sertifikat/{id}', [UserPenilaianController::class, 'downloadSertifikat'])->name('user.download.sertifikat');
+    Route::get('/user/daftar-karya', [UserUploadKaryaController::class, 'index'])->name('user-upload-karya-magang');
+    Route::post('/user/daftar-karya/store', [UserUploadKaryaController::class, 'store'])->name('user-upload-karya.store');
+    Route::delete('/user/daftar-karya/{id}', [UserUploadKaryaController::class, 'destroy'])->name('user-delete-karya');
 });
 
 // ADMIN ROUTES
@@ -88,13 +88,13 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/daftar-jurnal', [AdminJurnalKegiatanController::class, 'index'])->name('admin-daftar-jurnal-kegiatan');
     Route::get('/admin/jurnal/{id}/data', [AdminJurnalKegiatanController::class, 'show'])->name('admin-data-jurnal-kegiatan');
     Route::get('/admin/jurnal/{id}/detail', [AdminJurnalKegiatanController::class, 'showDetail'])->name('admin-detail-jurnal-kegiatan');
-    Route::get('/jurnal-kegiatan/edit/{id}', [AdminJurnalKegiatanController::class, 'edit'])->name('admin-edit-jurnal-kegiatan');
-    Route::put('/jurnal-kegiatan/update/{id}', [AdminJurnalKegiatanController::class, 'update'])->name('admin-update-jurnal-kegiatan');
-    Route::delete('/jurnal-kegiatan/delete/{id}', [AdminJurnalKegiatanController::class, 'destroy'])->name('admin-delete-jurnal-kegiatan');
+    Route::get('/admin/jurnal-kegiatan/edit/{id}', [AdminJurnalKegiatanController::class, 'edit'])->name('admin-edit-jurnal-kegiatan');
+    Route::put('/admin/jurnal-kegiatan/update/{id}', [AdminJurnalKegiatanController::class, 'update'])->name('admin-update-jurnal-kegiatan');
+    Route::delete('/admin/jurnal-kegiatan/delete/{id}', [AdminJurnalKegiatanController::class, 'destroy'])->name('admin-delete-jurnal-kegiatan');
 
-    Route::get('/admin/penilaian', [AdminPenilaianController::class, 'index'])->name('admin.penilaian.index');
-    Route::get('/admin/penilaian/add/{perencanaan}', [AdminPenilaianController::class, 'add'])->name('admin.penilaian.add');
-    Route::post('/admin/penilaian/store/{perencanaan}', [AdminPenilaianController::class, 'store'])->name('admin.penilaian.store');
+    Route::get('/admin/daftar-karya', [AdminDaftarKaryaController::class, 'index'])->name('admin-daftar-karya-magang');
+    Route::get('/admin/daftar-karya/{user}', [AdminDaftarKaryaController::class, 'show'])->name('admin-daftar-karya.show');
+    Route::get('/admin/daftar-karya/{karya}/download', [AdminDaftarKaryaController::class, 'download'])->name('admin-daftar-karya.download');
 
     Route::get('/admin/daftar-users', [AdminDataUserController::class, 'index'])->name('admin-daftar-user');
     Route::get('/admin/users', [AdminDataUserController::class, 'index'])->name('users.index');
@@ -102,7 +102,7 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::post('/admin/users/store', [AdminDataUserController::class, 'store'])->name('users.store');
     Route::get('/admin/users/{id}/edit', [AdminDataUserController::class, 'edit'])->name('users.edit');
     Route::put('/admin/users/{id}/update', [AdminDataUserController::class, 'update'])->name('users.update');
-    Route::delete('admin/users/{id}', [AdminDataUserController::class, 'destroy'])->name('users.destroy');
+    Route::delete('/admin/users/{id}', [AdminDataUserController::class, 'destroy'])->name('users.destroy');
 });
 
 // REVIEWER ROUTES
@@ -126,4 +126,8 @@ Route::middleware(['auth', 'reviewerOnly'])->group(function () {
     Route::get('/reviewer/jurnal/{id}/detail', [ReviewerJurnalController::class, 'showDetail'])->name('reviewer.v-detail-jurnal-kegiatan');
     Route::post('/reviewer/jurnal/{id}/comment', [ReviewerJurnalController::class, 'addComment'])->name('reviewer.add-comment');
     Route::post('/reviewer/journals/block/{block}', [ReviewerJurnalController::class, 'approveJournalBlock'])->name('reviewer.approve-journal-block');
+
+    Route::get('/reviewer/daftar-karya', [ReviewerDaftarKaryaController::class, 'index'])->name('v-daftar-karya-magang');
+    Route::get('/reviewer/daftar-karya/{user}', [ReviewerDaftarKaryaController::class, 'show'])->name('reviewer-daftar-karya.show');
+    Route::get('/reviewer/daftar-karya/{karya}/download', [ReviewerDaftarKaryaController::class, 'download'])->name('reviewer-daftar-karya.download');
 });

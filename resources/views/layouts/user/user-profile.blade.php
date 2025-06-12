@@ -28,7 +28,7 @@
                 </div>
                 <div class="flex flex-col items-center sm:items-start gap-2">
                     <input
-                        type="file"
+                    type="file"
                         name="photo_profile"
                         id="photoProfile"
                         accept="image/*"
@@ -38,10 +38,11 @@
                         type="button"
                         onclick="document.getElementById('photoProfile').click();"
                         class="inline-flex items-center px-6 py-3 bg-white text-gray-700 text-sm font-medium rounded-full shadow-lg hover:bg-gray-50 transition-all duration-300"
-                    >
+                        >
                         <i class="fas fa-camera mr-2"></i>
                         Update Foto
                     </button>
+                    <small class="text-gray-500 mt-1 italic">*Max 2MB</small>
                 </div>
             </div>
         </div>
@@ -209,7 +210,7 @@
                             </label>
                             <p class="pl-1">atau drag and drop</p>
                         </div>
-                        <p class="text-xs text-gray-500">PDF, JPG, PNG (maks. 2MB)</p>
+                        <p class="text-xs text-gray-500">PDF, JPG, PNG (Max. 2MB)</p>
                     </div>
                 </div>
                 @error('ktp')
@@ -225,8 +226,8 @@
                     <small class="text-gray-500 block mb-2">*Kosongkan jika tidak ingin mengubah password</small>
                     <div class="relative">
                         <input type="password" name="password" id="password"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-600 transition-all duration-300" inputmode="text" maxlength="255">
-                        <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer">
+                            class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-600 transition-all duration-300" inputmode="text" maxlength="255" minlength="8">
+                        <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
                             <svg id="eyeOpen" class="w-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
                                 <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"></path>
@@ -238,6 +239,7 @@
                             </svg>
                         </button>
                     </div>
+                    <div id="passwordError" class="text-red-500 text-sm mt-1 hidden">Password harus minimal 8 karakter</div>
                     @error('password')
                         <span class="text-red-500 text-sm">{{ $message }}</span>
                     @enderror
@@ -276,6 +278,7 @@ $(document).ready(function () {
         // Reset border dan pesan error sebelumnya
         $('input, select, textarea').removeClass('border-red-500');
         $('.error-message').remove();
+        $('#passwordError').addClass('hidden');
 
         // Check if all required fields are filled
         const requiredFields = [
@@ -298,6 +301,21 @@ $(document).ready(function () {
         if (!$('input[name="ktp"]')[0].files.length && !$('#ktp-file-info').is(':visible') && !'{{ $profile->ktp_path }}') {
             isValid = false;
             $('#ktp-upload-container').append('<span class="error-message text-red-500 text-sm">KTP Perlu di Upload!</span>');
+        }
+
+        // Validasi password jika diisi
+        const password = $('#password').val();
+        if (password && password.length < 8) {
+            $('#password').addClass('border-red-500');
+            $('#passwordError').removeClass('hidden');
+            Swal.fire({
+                title: 'Password Tidak Valid!',
+                text: 'Password harus minimal 8 karakter',
+                icon: 'error',
+                confirmButtonColor: '#dc2626',
+                confirmButtonText: 'Tutup'
+            });
+            return;
         }
 
         if (!isValid) {
@@ -375,6 +393,18 @@ $(document).ready(function () {
     $('#photoProfile').on('change', function (e) {
         const [file] = this.files;
         if (file) {
+            // Validasi ukuran file (2MB = 2 * 1024 * 1024 bytes)
+            if (file.size > 2 * 1024 * 1024) {
+                Swal.fire({
+                    title: 'Ukuran File Terlalu Besar!',
+                    text: 'Ukuran file maksimal 2MB',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                this.value = ''; // Reset input file
+                return;
+            }
             const previewUrl = URL.createObjectURL(file);
             $('#profileImage').attr('src', previewUrl);
         }

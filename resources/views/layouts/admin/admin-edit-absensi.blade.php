@@ -4,7 +4,6 @@
 <div class="container mx-auto px-4 py-8">
     <!-- Header Card -->
     <div class="bg-[#1C2938] rounded-t-xl p-6 shadow-lg">
-
         <div class="flex items-center gap-4">
             <div class="bg-white/20 p-3 rounded-full">
                 <i class="fas fa-calendar-check text-3xl text-white"></i>
@@ -34,6 +33,7 @@
                         <label for="keterangan" class="block text-sm font-medium text-gray-700 mb-2">Keterangan Kehadiran</label>
                         <select name="keterangan" id="keterangan"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg transition duration-200 bg-white" required>
+                            <option value="">Pilih Keterangan</option>
                             <option value="Hadir" {{ $absensi->keterangan == 'Hadir' ? 'selected' : '' }}>
                                 <i class="fas fa-check-circle mr-2"></i> Hadir
                             </option>
@@ -109,15 +109,12 @@
                 </h3>
                 <div class="relative">
                     <input type="date" name="tanggal" id="tanggal"
-                        class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg transition duration-200"
-                        value="{{ old('tanggal', \Carbon\Carbon::parse($absensi->tanggal)->format('Y-m-d')) }}" required>
+                        class="w-full px-4 py-3 pl-10 border border-gray-400 rounded-lg transition duration-200 bg-gray-100"
+                        value="{{ \Carbon\Carbon::parse($absensi->tanggal)->format('Y-m-d') }}" readonly>
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-calendar text-gray-400"></i>
+                        <i class="fas fa-calendar text-gray-800"></i>
                     </div>
                 </div>
-                @error('tanggal')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
             </div>
 
             <!-- Button Group -->
@@ -135,101 +132,69 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const keteranganSelect = document.getElementById('keterangan');
-        const jamMasukContainer = document.getElementById('jamMasukContainer');
-        const jamKeluarContainer = document.getElementById('jamKeluarContainer');
-        const catatanContainer = document.getElementById('catatanContainer');
-        const jamMasukInput = document.getElementById('jam_masuk');
-        const jamKeluarInput = document.getElementById('jam_keluar');
-        const catatanInput = document.getElementById('catatan');
-
-        function toggleFields() {
-            const keterangan = keteranganSelect.value;
-
+    $(document).ready(function() {
+        // Handle keterangan change
+        $('#keterangan').change(function() {
+            const keterangan = $(this).val();
+            
+            // Show/hide jam masuk and keluar fields
             if (keterangan === 'Hadir') {
-                jamMasukContainer.style.display = 'block';
-                jamKeluarContainer.style.display = 'block';
-                catatanContainer.style.display = 'none';
-
-                jamMasukInput.required = true;
-                jamKeluarInput.required = true;
-                catatanInput.required = false;
+                $('#jamMasukContainer, #jamKeluarContainer').removeClass('hidden');
+                $('#catatanContainer').addClass('hidden');
+                $('#jam_masuk, #jam_keluar').prop('required', true);
+                $('#catatan').prop('required', false);
+            } else {
+                $('#jamMasukContainer, #jamKeluarContainer').addClass('hidden');
+                $('#catatanContainer').removeClass('hidden');
+                $('#jam_masuk, #jam_keluar').prop('required', false);
+                $('#catatan').prop('required', true);
             }
-            else {
-                jamMasukContainer.style.display = 'none';
-                jamKeluarContainer.style.display = 'none';
-                catatanContainer.style.display = 'block';
+        });
 
-                jamMasukInput.required = false;
-                jamKeluarInput.required = false;
-                catatanInput.required = true;
-            }
-        }
-
-        // Initialize on load
-        toggleFields();
-
-        // Add event listener
-        keteranganSelect.addEventListener('change', toggleFields);
-
-        // Form validation
-        document.getElementById('editAbsensiForm').addEventListener('submit', function(e) {
-            const keterangan = keteranganSelect.value;
+        $('#editAbsensiForm').submit(function(e) {
+            const keterangan = $('#keterangan').val();
             let isValid = true;
 
             // Reset error states
-            document.querySelectorAll('.text-red-500').forEach(el => el.remove());
-            document.querySelectorAll('input, select, textarea').forEach(el => {
-                el.classList.remove('border-red-500');
-            });
+            $('.text-red-500').remove();
+            $('input, select, textarea').removeClass('border-red-500');
 
             // Validate based on keterangan
             if (keterangan === 'Hadir') {
-                if (!jamMasukInput.value) {
-                    jamMasukInput.classList.add('border-red-500');
-                    const error = document.createElement('span');
-                    error.className = 'text-red-500 text-xs';
-                    error.textContent = 'Jam masuk harus diisi';
-                    jamMasukInput.parentNode.appendChild(error);
+                if (!$('#jam_masuk').val()) {
+                    $('#jam_masuk').addClass('border-red-500');
+                    $('<span>')
+                        .addClass('text-red-500 text-xs')
+                        .text('Jam masuk harus diisi')
+                        .insertAfter('#jam_masuk');
                     isValid = false;
                 }
-                if (!jamKeluarInput.value) {
-                    jamKeluarInput.classList.add('border-red-500');
-                    const error = document.createElement('span');
-                    error.className = 'text-red-500 text-xs';
-                    error.textContent = 'Jam keluar harus diisi';
-                    jamKeluarInput.parentNode.appendChild(error);
+                if (!$('#jam_keluar').val()) {
+                    $('#jam_keluar').addClass('border-red-500');
+                    $('<span>')
+                        .addClass('text-red-500 text-xs')
+                        .text('Jam keluar harus diisi')
+                        .insertAfter('#jam_keluar');
                     isValid = false;
                 }
-                if (jamMasukInput.value && jamKeluarInput.value && jamKeluarInput.value <= jamMasukInput.value) {
-                    jamKeluarInput.classList.add('border-red-500');
-                    const error = document.createElement('span');
-                    error.className = 'text-red-500 text-xs';
-                    error.textContent = 'Jam keluar harus setelah jam masuk';
-                    jamKeluarInput.parentNode.appendChild(error);
+                if ($('#jam_masuk').val() && $('#jam_keluar').val() && 
+                    $('#jam_keluar').val() <= $('#jam_masuk').val()) {
+                    $('#jam_keluar').addClass('border-red-500');
+                    $('<span>')
+                        .addClass('text-red-500 text-xs')
+                        .text('Jam keluar harus setelah jam masuk')
+                        .insertAfter('#jam_keluar');
                     isValid = false;
                 }
-            }
-            else {
-                if (!catatanInput.value) {
-                    catatanInput.classList.add('border-red-500');
-                    const error = document.createElement('span');
-                    error.className = 'text-red-500 text-xs';
-                    error.textContent = 'Catatan harus diisi';
-                    catatanInput.parentNode.appendChild(error);
+            } else if (keterangan !== '') {
+                if (!$('#catatan').val()) {
+                    $('#catatan').addClass('border-red-500');
+                    $('<span>')
+                        .addClass('text-red-500 text-xs')
+                        .text('Catatan harus diisi')
+                        .insertAfter('#catatan');
                     isValid = false;
                 }
-            }
-
-            // Validate tanggal
-            if (!document.getElementById('tanggal').value) {
-                document.getElementById('tanggal').classList.add('border-red-500');
-                const error = document.createElement('span');
-                error.className = 'text-red-500 text-xs';
-                error.textContent = 'Tanggal harus diisi';
-                document.getElementById('tanggal').parentNode.appendChild(error);
-                isValid = false;
             }
 
             if (!isValid) {

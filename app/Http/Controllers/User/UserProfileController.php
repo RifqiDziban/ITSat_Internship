@@ -81,5 +81,4 @@ class UserProfileController extends Controller
             ], 500);
         }
     }
-
 }

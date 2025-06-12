@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internship-ITsat</title>
+    <title>Internship ITsat</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/ITsat-Logo.png') }}">
     @vite('resources/css/app.css')
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
     <div class="flex min-h-screen w-full flex-wrap items-stretch bg-white dark:bg-gray-800 max-md:pb-20 max-md:pt-32">
@@ -28,8 +29,8 @@
                             <span>Password</span>
                         </label>
                         <div class="relative">
-                            <input id="password" name="password" class="block w-full px-4 py-3 border border-gray-300 bg-gray-100 text-gray-800 placeholder-gray-500 dark:bg-gray-700 dark:text-white dark:border-gray-600 transition-colors focus:border-[#B6252A] focus:outline-0 focus:ring focus:ring-[#B6252A]/20 dark:focus:ring-[#B6252A]/20" type="password" placeholder="Your password" required>
-                            <button class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer" type="button" id="togglePassword">
+                            <input id="password" name="password" class="block w-full px-4 py-3 pr-12 border border-gray-300 bg-gray-100 text-gray-800 placeholder-gray-500 dark:bg-gray-700 dark:text-white dark:border-gray-600 transition-colors focus:border-[#B6252A] focus:outline-0 focus:ring focus:ring-[#B6252A]/20 dark:focus:ring-[#B6252A]/20" type="password" placeholder="Your password" required>
+                            <button class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200" type="button" id="togglePassword">
                                 <svg id="eyeOpen" class="w-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
                                     <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"></path>
@@ -87,20 +88,22 @@
     </div>
 
     <script>
-        document.getElementById('togglePassword').addEventListener('click', function() {
-            const passwordField = document.getElementById('password');
-            const eyeOpen = document.getElementById('eyeOpen');
-            const eyeClosed = document.getElementById('eyeClosed');
+        $(document).ready(function() {
+            $('#togglePassword').on('click', function() {
+                const passwordField = $('#password');
+                const eyeOpen = $('#eyeOpen');
+                const eyeClosed = $('#eyeClosed');
 
-            if (passwordField.type === 'password') {
-                passwordField.type = 'text';
-                eyeOpen.classList.remove('hidden');
-                eyeClosed.classList.add('hidden');
-            } else {
-                passwordField.type = 'password';
-                eyeOpen.classList.add('hidden');
-                eyeClosed.classList.remove('hidden');
-            }
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    eyeOpen.removeClass('hidden');
+                    eyeClosed.addClass('hidden');
+                } else {
+                    passwordField.attr('type', 'password');
+                    eyeOpen.addClass('hidden');
+                    eyeClosed.removeClass('hidden');
+                }
+            });
         });
     </script>
 </body>
