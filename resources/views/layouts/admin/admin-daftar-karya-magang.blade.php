@@ -12,7 +12,7 @@
                 <div class="relative">
                     <input type="text"
                         placeholder="Cari Mahasiswa"
-                        class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B6252A] focus:border-transparent"
+                        class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
                         id="searchInput">
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

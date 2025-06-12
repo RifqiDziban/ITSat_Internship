@@ -5,12 +5,22 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Karya;
+use App\Models\Perencanaan;
 use Illuminate\Support\Facades\Storage;
 
 class UserUploadKaryaController extends Controller
 {
     public function index()
     {
+        $perencanaan = Perencanaan::where('user_id', auth()->id())->first();
+
+        if (!$perencanaan) {
+            return view('layouts.user.user-upload-karya-magang', [
+                'message' => 'Lengkapi perencanaan terlebih dahulu untuk mengakses menu ini.',
+                'karyas' => collect() // Empty collection
+            ]);
+        }
+
         $karyas = Karya::where('user_id', auth()->id())->get();
         return view('layouts.user.user-upload-karya-magang', compact('karyas'));
     }
@@ -20,7 +30,7 @@ class UserUploadKaryaController extends Controller
         $request->validate([
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
-            'file' => 'required|file|mimes:pdf,doc,docx,ppt,pptx,zip,rar|max:10240'
+            'file' => 'required|file|mimes:pdf,zip,rar,jpg,jpeg|max:15360'
         ]);
 
         $file = $request->file('file');
@@ -37,7 +47,7 @@ class UserUploadKaryaController extends Controller
             'file_size' => $file->getSize()
         ]);
 
-        return redirect()->route('user-upload-karya-magang')->with('success', 'berhasil diuploadddddddddddddd');
+        return redirect()->route('user-upload-karya-magang')->with('success', 'File Berhasil diupload');
     }
 
     public function destroy($id)
@@ -50,7 +60,7 @@ class UserUploadKaryaController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Data Berhasil dihapus'
+            'message' => 'File berhasil dihapus'
         ]);
     }
 }

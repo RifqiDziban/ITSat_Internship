@@ -10,7 +10,6 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    @stack('scripts')
     @vite('resources/css/app.css')
     <style>
         @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
@@ -61,7 +60,7 @@
                 Daftar Log Kegiatan
             </a>
             <a href="{{ route('admin-daftar-karya-magang') }}" class="flex items-center text-white py-4 pl-6 nav-item">
-                <i class="fas fa-upload mr-3"></i>
+                <i class="fas fa-file-alt mr-3"></i>
                 Daftar Laporan
             </a>
             <a href="{{ route('admin-daftar-user') }}" class="flex items-center text-white py-4 pl-6 nav-item">
@@ -131,7 +130,7 @@
                     <i class="fas fa-book-open mr-3"></i> Daftar Log Kegiatan
                 </a>
                 <a href="{{ route('admin-daftar-karya-magang') }}" class="flex items-center text-white py-2 pl-4 nav-item">
-                    <i class="fas fa-upload mr-3"></i> Daftar Laporan
+                    <i class="fas fa-file-alt mr-3"></i> Daftar Laporan
                 </a>
                 <a href="{{ route('admin-daftar-user') }}" class="flex items-center text-white py-2 pl-4 nav-item">
                     <i class="fas fa-users mr-3"></i>
