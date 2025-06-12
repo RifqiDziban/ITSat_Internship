@@ -6,11 +6,20 @@
         <div class="p-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-bold text-gray-800">Data Log Kegiatan, {{ $user->name }}</h2>
-                <a href="{{ route('admin-daftar-jurnal-kegiatan') }}"
-                    class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
-                    <i class="fas fa-arrow-left mr-2"></i>
-                    Kembali
-                </a>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center space-x-4">
+                        <a href="{{ route('admin-download-rekap-jurnal', $user->id) }}"
+                            class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all duration-300 text-sm sm:text-base shadow-sm">
+                            <i class="fas fa-download mr-2"></i>
+                            Unduh Rekap
+                        </a>
+                    </div>
+                    <a href="{{ route('admin-daftar-jurnal-kegiatan') }}"
+                        class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Kembali
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -44,12 +53,14 @@
                             </td>
                             <td class="px-6 py-4 text-center text-sm font-medium">
                                 @if($jurnal['jurnal_id'])
-                                    <a href="{{ route('admin-edit-jurnal-kegiatan', $jurnal['jurnal_id']) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
+                                <div class="flex justify-center space-x-2">
+                                    <a href="{{ route('admin-edit-jurnal-kegiatan', $jurnal['jurnal_id']) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
                                     <form action="{{ route('admin-delete-jurnal-kegiatan', $jurnal['jurnal_id']) }}" method="POST" class="inline" id="delete-form-{{ $jurnal['jurnal_id'] }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="button" class="text-red-600 hover:text-red-900" onclick="confirmDelete({{ $jurnal['jurnal_id'] }})">Delete</button>
                                     </form>
+                                </div>
                                 @endif
                             </td>
                         </tr>
@@ -125,16 +136,6 @@
             text: '{{ session('success') }}',
             icon: 'success',
             confirmButtonColor: '#3085d6',
-            confirmButtonText: 'OK'
-        });
-    @endif
-
-    @if(session('error'))
-        Swal.fire({
-            title: 'Gagal!',
-            text: '{{ session('error') }}',
-            icon: 'error',
-            confirmButtonColor: '#d33',
             confirmButtonText: 'OK'
         });
     @endif

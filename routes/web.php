@@ -84,6 +84,7 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/absensi/{id}/edit', [AdminAbsensiController::class, 'edit'])->name('admin-edit-absensi');
     Route::put('/admin/absensi/{id}/update', [AdminAbsensiController::class, 'update'])->name('admin-update-absensi');
     Route::delete('/admin/absensi/{id}/{userId}/destroy', [AdminAbsensiController::class, 'destroy'])->name('admin-delete-absensi');
+    Route::get('/admin/absensi/{userId}/download-rekap', [AdminAbsensiController::class, 'downloadAbsensiRekap'])->name('admin-download-rekap-absensi');
 
     Route::get('/admin/daftar-jurnal', [AdminJurnalKegiatanController::class, 'index'])->name('admin-daftar-jurnal-kegiatan');
     Route::get('/admin/jurnal/{id}/data', [AdminJurnalKegiatanController::class, 'show'])->name('admin-data-jurnal-kegiatan');
@@ -91,6 +92,9 @@ Route::middleware(['auth', 'adminOnly'])->group(function () {
     Route::get('/admin/jurnal-kegiatan/edit/{id}', [AdminJurnalKegiatanController::class, 'edit'])->name('admin-edit-jurnal-kegiatan');
     Route::put('/admin/jurnal-kegiatan/update/{id}', [AdminJurnalKegiatanController::class, 'update'])->name('admin-update-jurnal-kegiatan');
     Route::delete('/admin/jurnal-kegiatan/delete/{id}', [AdminJurnalKegiatanController::class, 'destroy'])->name('admin-delete-jurnal-kegiatan');
+    Route::get('/admin/jurnal-kegiatan/{id}/download-rekap', [AdminJurnalKegiatanController::class, 'downloadRekap'])->name('admin-download-rekap-jurnal');
+    Route::post('/admin/jurnal-kegiatan/{id}/archive', [AdminJurnalKegiatanController::class, 'archive'])->name('admin-archive-jurnal-kegiatan');
+    Route::post('/admin/jurnal-kegiatan/{id}/unarchive', [AdminJurnalKegiatanController::class, 'unarchive'])->name('admin-unarchive-jurnal-kegiatan');
 
     Route::get('/admin/daftar-karya', [AdminDaftarKaryaController::class, 'index'])->name('admin-daftar-karya-magang');
     Route::get('/admin/daftar-karya/{user}', [AdminDaftarKaryaController::class, 'show'])->name('admin-daftar-karya.show');

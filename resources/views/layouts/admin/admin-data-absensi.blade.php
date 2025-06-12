@@ -4,11 +4,20 @@
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
         <h1 class="text-2xl font-semibold text-gray-800 mb-4 md:mb-0">Data Kehadiran</h1>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <a href="{{ route('admin-download-rekap-absensi', ['userId' => $absensis[0]->user_id]) }}"
+                    class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all duration-300 text-sm sm:text-base shadow-sm">
+                    <i class="fas fa-download mr-2"></i>
+                    Unduh Rekap
+                </a>
+            </div>
             <a href="{{ route('admin-daftar-absensi') }}"
                 class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
                 <i class="fas fa-arrow-left mr-2"></i>
                 Kembali
             </a>
+        </div>
     </div>
 
     <div class="overflow-x-auto bg-white rounded-lg shadow">
