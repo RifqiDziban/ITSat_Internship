@@ -15,7 +15,7 @@ class UpdateUserPerencanaanRequest extends FormRequest
     {
         return [
             'jobdesk' => 'required|array|min:1|max:5',
-            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX',
+            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX,IT Enterprise,IT Governance',
             'tanggal_mulai' => 'required|date',
             'tanggal_akhir' => 'required|date|after_or_equal:tanggal_mulai',
         ];

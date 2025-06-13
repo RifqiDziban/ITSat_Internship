@@ -22,7 +22,7 @@
                         $jobdesks = [
                             'IT Support', 'IT Operation', 'Full Stack Developer',
                             'Web Developer', 'Mobile Developer', 'Data Science',
-                            'Data Analyst', 'System Analyst', 'UI/UX'
+                            'Data Analyst', 'System Analyst', 'UI/UX', 'IT Enterprise','IT Governance'
                         ];
                         $selectedJobdesks = $perencanaan ? json_decode($perencanaan->jobdesk) : [];
                     @endphp
