@@ -63,10 +63,10 @@ class UserProfileController extends Controller
                 $extension = strtolower($file->getClientOriginalExtension());
 
                 // Validasi ekstensi file
-                if (!in_array($extension, ['jpg', 'jpeg', 'png'])) {
+                if (!in_array($extension, ['jpg', 'jpeg', 'png', 'pdf'])) {
                     return response()->json([
                         'success' => false,
-                        'message' => 'Format file tidak didukung. Gunakan format JPG, JPEG, atau PNG.'
+                        'message' => 'Format file tidak didukung. Gunakan format JPG, JPEG, PNG, atau PDF.'
                     ], 422);
                 }
 
