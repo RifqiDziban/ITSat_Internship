@@ -18,7 +18,7 @@
             line-height: 1.4;
             font-size: 11px; /* Meningkatkan ukuran font dasar */
         }
-        
+
         .container {
             width: 98%; /* Sedikit tingkatkan lebar container, agar pas di tengah */
             margin: 0 auto;
@@ -27,27 +27,27 @@
             border-radius: 5px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.08);
         }
-        
+
         .header {
             text-align: center;
             margin-bottom: 10px; /* Mengurangi margin bottom */
             padding-bottom: 8px; /* Mengurangi padding bottom */
             border-bottom: 1px solid #ddd;
         }
-        
+
         .header h2 {
             margin: 0;
             font-size: 22px; /* Meningkatkan ukuran font heading */
             color: #2c3e50;
             margin-bottom: 3px;
         }
-        
+
         .header p {
             margin: 0;
             font-size: 14px; /* Meningkatkan ukuran font */
             color: #7f8c8d;
         }
-        
+
         .user-info {
             background-color: #f8f8f8;
             padding: 8px; /* Mengurangi padding info user */
@@ -55,13 +55,13 @@
             margin-bottom: 10px; /* Mengurangi margin bottom */
             border: 1px solid #eee;
         }
-        
+
         .user-info p {
             margin: 4px 0;
             font-size: 13px; /* Meningkatkan ukuran font */
             line-height: 1.4; /* Menyesuaikan line height */
         }
-        
+
         .user-info strong {
             font-weight: bold;
             color: #2c3e50;
@@ -69,14 +69,14 @@
             width: 130px; /* Menyesuaikan lebar untuk label agar titik dua sejajar dan periode magang satu baris */
             vertical-align: top;
         }
-        
+
         table {
             width: 100%; /* Menggunakan lebar penuh */
             margin: 0 auto 8px auto; /* Mengurangi margin bottom tabel */
             border-collapse: collapse;
             table-layout: fixed;
         }
-        
+
         th, td {
             border: 1px solid #ddd;
             padding: 8px 10px;
@@ -86,34 +86,34 @@
             vertical-align: top;
             line-height: 1.2; /* Menyesuaikan line height */
         }
-        
+
         th {
             background-color: #f2f2f2;
             color: #2c3e50;
             font-weight: bold;
             text-transform: uppercase;
         }
-        
+
         tr:nth-child(even) {
             background-color: #fafafa;
         }
-        
+
         tr {
             page-break-inside: avoid; /* Mencegah baris tabel terpisah di antara halaman */
         }
-        
+
         /* Lebar Kolom - Total harus 100% */
         .col-no {
             width: 7%;
             text-align: center;
         }
-        
+
         .col-tanggal {
             width: 15%;
             white-space: normal;
             line-height: 1.1;
         }
-        
+
         .col-jam-masuk {
             width: 13%;
             text-align: center;
@@ -123,16 +123,16 @@
             width: 13%;
             text-align: center;
         }
-        
+
         .col-keterangan {
             width: 15%;
             text-align: center;
         }
-        
+
         .col-catatan {
             width: 40%; /* Lebih banyak ruang untuk catatan */
         }
-        
+
         /* Status Badges */
         .status-hadir,
         .status-sakit,
@@ -148,7 +148,7 @@
         .status-hadir { background-color: #d4edda; color: #155724; }
         .status-sakit { background-color: #fff3cd; color: #856404; }
         .status-izin { background-color: #a1b2ea; color: #24277b; }
-        
+
         .footer {
             text-align: center;
             margin-top: 20px;
@@ -215,4 +215,4 @@
         </div>
     </div>
 </body>
-</html> 
+</html>

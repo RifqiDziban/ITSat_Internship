@@ -15,7 +15,7 @@ class UpdatePerencanaanRequest extends FormRequest
     {
         return [
             'jobdesk' => 'required|array|min:1|max:5',
-            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX',
+            'jobdesk.*' => 'required|string|in:IT Support,IT Operation,Full Stack Developer,Web Developer,Mobile Developer,Data Science,Data Analyst,System Analyst,UI/UX,IT Enterprise,IT Governance',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'fee' => 'nullable|string|max:20' // hanya validasi tipe string di sini, proses pembersihan nanti di controller
