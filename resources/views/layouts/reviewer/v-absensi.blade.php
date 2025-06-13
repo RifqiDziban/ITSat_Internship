@@ -43,7 +43,7 @@
                     </td>
                     <td class="py-3 px-6 text-start">
                         @if($absensi->keterangan !== 'Hadir')
-                            <button onclick="showNoteModal('{{ $absensi->catatan }}', '{{ $absensi->perencanaan->jobdesk ?? 'Tidak ada data' }}')"
+                            <button onclick="showNoteModal('{{ base64_encode($absensi->catatan) }}')"
                                     class="text-red-600 hover:text-red-800 flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -85,8 +85,9 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     // Enhanced Note Modal Functions
-    function showNoteModal(content, jobdesk) {
-        document.getElementById('noteContent').textContent = content;
+    function showNoteModal(content) {
+        const decodedContent = atob(content);
+        document.getElementById('noteContent').textContent = decodedContent;
         document.getElementById('noteModal').classList.remove('hidden');
     }
 

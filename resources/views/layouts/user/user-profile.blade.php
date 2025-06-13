@@ -367,7 +367,7 @@ $(document).ready(function () {
 
                     Swal.fire({
                         title: 'Data Belum Lengkap!',
-                        text: 'Harap perbaiki kesalahan pada form.',
+                        text: 'Harap perbaiki kesalahan pada data.',
                         icon: 'error',
                         confirmButtonColor: '#dc2626',
                         confirmButtonText: 'Tutup'
@@ -423,6 +423,31 @@ $(document).ready(function () {
     ktpInput.addEventListener('change', function(e) {
         if (this.files.length) {
             const file = this.files[0];
+            // Validasi tipe file
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (!allowedTypes.includes(file.type)) {
+                Swal.fire({
+                    title: 'Format File Tidak Didukung!',
+                    text: 'File KTP harus berformat JPG, JPEG, atau PNG',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                this.value = ''; // Reset input file
+                return;
+            }
+            // Validasi ukuran file (2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                Swal.fire({
+                    title: 'Ukuran File Terlalu Besar!',
+                    text: 'Ukuran file maksimal 2MB',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                this.value = ''; // Reset input file
+                return;
+            }
             updateKTPFileInfo(file);
         }
     });
@@ -459,6 +484,30 @@ $(document).ready(function () {
         const dt = e.dataTransfer;
         const files = dt.files;
         if (files.length) {
+            const file = files[0];
+            // Validasi tipe file
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (!allowedTypes.includes(file.type)) {
+                Swal.fire({
+                    title: 'Format File Tidak Didukung!',
+                    text: 'File KTP harus berformat JPG, JPEG, atau PNG',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                return;
+            }
+            // Validasi ukuran file (2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                Swal.fire({
+                    title: 'Ukuran File Terlalu Besar!',
+                    text: 'Ukuran file maksimal 2MB',
+                    icon: 'error',
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Tutup'
+                });
+                return;
+            }
             ktpInput.files = files;
             updateKTPFileInfo(files[0]);
         }

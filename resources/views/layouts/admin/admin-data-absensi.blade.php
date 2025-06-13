@@ -4,11 +4,20 @@
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-center mb-6">
         <h1 class="text-2xl font-semibold text-gray-800 mb-4 md:mb-0">Data Kehadiran</h1>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <a href="{{ route('admin-download-rekap-absensi', ['userId' => $absensis[0]->user_id]) }}"
+                    class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all duration-300 text-sm sm:text-base shadow-sm">
+                    <i class="fas fa-download mr-2"></i>
+                    Unduh Rekap
+                </a>
+            </div>
             <a href="{{ route('admin-daftar-absensi') }}"
                 class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 text-sm sm:text-base shadow-sm">
                 <i class="fas fa-arrow-left mr-2"></i>
                 Kembali
             </a>
+        </div>
     </div>
 
     <div class="overflow-x-auto bg-white rounded-lg shadow">
@@ -44,7 +53,7 @@
                     </td>
                     <td class="py-3 px-6 text-start">
                         @if($absensi->keterangan !== 'Hadir')
-                            <button onclick="showNoteModal('{{ $absensi->catatan }}', '{{ $absensi->perencanaan->jobdesk ?? 'Tidak ada data' }}')"
+                            <button onclick="showNoteModal('{{ base64_encode($absensi->catatan) }}')"
                                     class="text-red-600 hover:text-red-800 flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -100,8 +109,9 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     // Enhanced Note Modal Functions
-    function showNoteModal(content, jobdesk) {
-        document.getElementById('noteContent').textContent = content;
+    function showNoteModal(content) {
+        const decodedContent = atob(content);
+        document.getElementById('noteContent').textContent = decodedContent;
         document.getElementById('noteModal').classList.remove('hidden');
     }
 

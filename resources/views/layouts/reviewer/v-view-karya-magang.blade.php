@@ -37,10 +37,19 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ number_format($karya->file_size / 1024, 2) }} KB</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $karya->created_at->format('d/m/Y') }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <a href="{{ route('reviewer-daftar-karya.download', $karya) }}" 
-                                   class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-[#B6252A] hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2">
-                                    Download
-                                </a>
+                                <div class="flex justify-center space-x-2">
+                                    <a href="{{ route('reviewer-daftar-karya.preview', $karya) }}" 
+                                       target="_blank"
+                                       class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2">
+                                        <i class="fas fa-eye mr-2"></i>
+                                        Preview
+                                    </a>
+                                    <a href="{{ route('reviewer-daftar-karya.download', $karya) }}" 
+                                       class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-[#B6252A] hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2">
+                                        <i class="fas fa-download mr-2"></i>
+                                        Download
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
