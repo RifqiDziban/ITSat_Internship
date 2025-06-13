@@ -206,11 +206,11 @@
                         <div class="flex text-sm text-gray-600 justify-center">
                             <label for="ktp" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
                                 <span>{{ $profile->ktp_path ? 'Update file KTP' : 'Upload file KTP' }}</span>
-                                <input id="ktp" name="ktp" type="file" class="sr-only" accept=".pdf,.jpg,.jpeg,.png">
+                                <input id="ktp" name="ktp" type="file" class="sr-only" accept=".jpg,.jpeg,.png">
                             </label>
                             <p class="pl-1">atau drag and drop</p>
                         </div>
-                        <p class="text-xs text-gray-500">PDF, JPG, PNG (Max. 2MB)</p>
+                        <p class="text-xs text-gray-500"> JPG, JPEG, PNG (Max. 2MB)</p>
                     </div>
                 </div>
                 @error('ktp')
