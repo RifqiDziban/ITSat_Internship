@@ -162,9 +162,9 @@
 
         <div class="user-info">
             <p><strong>Nama:</strong> {{ $user->name }}</p>
-            <p><strong>Jobdesk:</strong> {{ $perencanaan->jobdesk }}</p>
+            <p><strong>Jobdesk:</strong> {{ $perencanaan->jobdesk ?? '-' }}</p>
             <p><strong>Periode Magang:</strong> {{ \Carbon\Carbon::parse($perencanaan->tanggal_mulai)->format('d M Y') }} s.d. {{ \Carbon\Carbon::parse($perencanaan->tanggal_akhir)->format('d M Y') }}</p>
-            <p><strong>Asal Kampus:</strong> {{ $profile->asal_kampus }}</p>
+            <p><strong>Asal Kampus:</strong> {{ $profile->asal_kampus ?? '-' }}</p>
         </div>
 
         <table>

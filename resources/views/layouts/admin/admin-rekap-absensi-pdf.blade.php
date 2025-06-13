@@ -168,9 +168,9 @@
 
         <div class="user-info">
             <p><strong>Nama:</strong> {{ $user->name }}</p>
-            <p><strong>Jobdesk:</strong> {{ $user->perencanaan->jobdesk ?? 'Tidak ada data jobdesk' }}</p>
+            <p><strong>Jobdesk:</strong> {{ $user->perencanaan->jobdesk ?? '-' }}</p>
             <p><strong>Periode Magang:</strong> {{ \Carbon\Carbon::parse($user->perencanaan->tanggal_mulai)->format('d M Y') }} s.d. {{ \Carbon\Carbon::parse($user->perencanaan->tanggal_akhir)->format('d M Y') }}</p>
-            <p><strong>Asal Kampus:</strong> {{ $user->profile->asal_kampus ?? 'Tidak ada data kampus' }}</p>
+            <p><strong>Asal Kampus:</strong> {{ $user->profile->asal_kampus ?? '-' }}</p>
         </div>
 
         <table>
