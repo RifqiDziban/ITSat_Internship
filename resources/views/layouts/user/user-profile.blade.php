@@ -424,11 +424,11 @@ $(document).ready(function () {
         if (this.files.length) {
             const file = this.files[0];
             // Validasi tipe file
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
             if (!allowedTypes.includes(file.type)) {
                 Swal.fire({
                     title: 'Format File Tidak Didukung!',
-                    text: 'File KTP harus berformat JPG, JPEG, atau PNG',
+                    text: 'File KTP harus berformat JPG, JPEG, PNG atau PDF',
                     icon: 'error',
                     confirmButtonColor: '#dc2626',
                     confirmButtonText: 'Tutup'
@@ -486,7 +486,7 @@ $(document).ready(function () {
         if (files.length) {
             const file = files[0];
             // Validasi tipe file
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
             if (!allowedTypes.includes(file.type)) {
                 Swal.fire({
                     title: 'Format File Tidak Didukung!',
