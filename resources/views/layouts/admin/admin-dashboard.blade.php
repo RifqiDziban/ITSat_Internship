@@ -106,6 +106,8 @@
                                         <option value="data_analyst">Data Analyst</option>
                                         <option value="system_analyst">System Analyst</option>
                                         <option value="ui_ux">UI/UX</option>
+                                        <option value="it_enterprise">IT Enterprise</option>
+                                        <option value="it_governance">IT Governance</option>
                                     </select>
                                 </div>
                                 <button id="applyFilter" class="w-full bg-[#B6252A] text-white px-4 py-2 rounded-md hover:bg-gray-900 transition-colors text-sm">
