@@ -110,7 +110,7 @@
                 <div class="relative">
                     <input type="date" name="tanggal" id="tanggal"
                         class="w-full px-4 py-3 pl-10 border border-gray-400 rounded-lg transition duration-200 bg-gray-100"
-                        value="{{ \Carbon\Carbon::parse($absensi->tanggal)->format('Y-m-d') }}" readonly>
+                        value="{{ \Carbon\Carbon::parse($absensi->tanggal)->setTimezone('Asia/Jakarta')->format('Y-m-d') }}" readonly>
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <i class="fas fa-calendar text-gray-800"></i>
                     </div>

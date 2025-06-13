@@ -7,6 +7,7 @@ use App\Models\Jurnal;
 use App\Models\User;
 use Carbon\Carbon;
 use App\Http\Requests\Admin\UpdateJurnalRequest;
+use PDF;
 
 class AdminJurnalKegiatanController extends Controller
 {
@@ -55,11 +56,34 @@ class AdminJurnalKegiatanController extends Controller
                 'tanggal_akhir' => $endOfWeek,
                 'bulan' => $startOfWeek->format('F Y'),
                 'task' => $jurnal ? $jurnal->task : null,
-                'jurnal_id' => $jurnal ? $jurnal->id : null,
+                'jurnal_id' => $jurnal ? $jurnal->id : null
             ];
         }
 
         return view('layouts.admin.admin-data-jurnal-kegiatan', compact('user', 'jurnals'));
+    }
+
+    public function downloadRekap($id)
+    {
+        $user = User::with(['perencanaan', 'profile'])->findOrFail($id);
+
+        // Ambil data jurnal berdasarkan periode magang
+        $jurnals = Jurnal::where('user_id', $id)
+            ->whereBetween('tanggal_mulai', [
+                $user->perencanaan->tanggal_mulai,
+                $user->perencanaan->tanggal_akhir
+            ])
+            ->orderBy('tanggal_mulai', 'asc')
+            ->get();
+
+        $pdf = PDF::loadView('layouts.admin.admin-rekap-jurnal-pdf', [
+            'user' => $user,
+            'jurnals' => $jurnals,
+            'perencanaan' => $user->perencanaan,
+            'profile' => $user->profile
+        ]);
+
+        return $pdf->download('rekap-jurnal-' . $user->name . '.pdf');
     }
 
     public function showDetail($id)
@@ -96,7 +120,6 @@ class AdminJurnalKegiatanController extends Controller
         return redirect()->route('admin-detail-jurnal-kegiatan', $jurnal->id)
             ->with('success', 'Log Kegiatan berhasil diperbarui');
     }
-
 
     public function destroy($id)
     {

@@ -32,7 +32,7 @@ class AdminAbsensiController extends Controller
         return view('layouts.admin.admin-edit-absensi', compact('absensi'));
     }
 
-   public function update(UpdateAdminAbsensiRequest $request, $id)
+    public function update(UpdateAdminAbsensiRequest $request, $id)
     {
         $absensi = Absensi::findOrFail($id);
 
@@ -81,5 +81,38 @@ class AdminAbsensiController extends Controller
             ->get();
 
         return view('admin-data-absensi', compact('absensis'));
+    }
+
+    public function downloadAbsensiRekap($userId)
+    {
+        $user = User::with(['profile', 'perencanaan'])->findOrFail($userId);
+
+        // Ambil data absensi berdasarkan periode magang
+        $absensis = Absensi::where('user_id', $userId)
+            ->whereBetween('tanggal', [
+                $user->perencanaan->tanggal_mulai,
+                $user->perencanaan->tanggal_akhir
+            ])
+            ->orderBy('tanggal', 'asc')
+            ->get();
+
+        // Load Dompdf
+        $options = new \Dompdf\Options();
+        $options->set('isHtml5ParserEnabled', true);
+        $options->set('isRemoteEnabled', true);
+        $dompdf = new \Dompdf\Dompdf($options);
+
+        // Render view to HTML
+        $html = view('layouts.admin.admin-rekap-absensi-pdf', compact('user', 'absensis'))->render();
+        $dompdf->loadHtml($html);
+
+        // (Optional) Setup the paper size and orientation
+        $dompdf->setPaper('A4', 'portrait');
+
+        // Render the HTML as PDF
+        $dompdf->render();
+
+        // Output the generated PDF to Browser
+        return $dompdf->stream('rekap_absensi_' . $user->name . '.pdf');
     }
 }

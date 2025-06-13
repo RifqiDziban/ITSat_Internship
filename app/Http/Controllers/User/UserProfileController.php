@@ -60,7 +60,16 @@ class UserProfileController extends Controller
                 }
 
                 $file = $request->file('ktp');
-                $extension = $file->getClientOriginalExtension();
+                $extension = strtolower($file->getClientOriginalExtension());
+
+                // Validasi ekstensi file
+                if (!in_array($extension, ['jpg', 'jpeg', 'png'])) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Format file tidak didukung. Gunakan format JPG, JPEG, atau PNG.'
+                    ], 422);
+                }
+
                 $fileName = 'ktp_' . Auth::id() . '_' . time() . '.' . $extension;
                 $path = $file->storeAs('ktp', $fileName, 'public');
                 $profile->ktp_path = $path;

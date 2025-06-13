@@ -14,18 +14,18 @@ class UpdateUserProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'photo_profile' => 'nullable|image|max:2048',
-            'asal_kampus' => 'required',
+            'photo_profile' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'asal_kampus' => 'required|string|max:100',
             'jurusan' => 'required|string|max:100',
-            'semester' => 'required|string|max:20',
-            'lama_magang' => 'nullable|string|max:50',
-            'no_handphone' => 'required',
-            'tempat_lahir' => 'required',
+            'semester' => 'required|string|max:2',
+            'lama_magang' => 'required|string|max:50',
+            'no_handphone' => 'required|string|max:15',
+            'tempat_lahir' => 'required|string|max:75',
             'tanggal_lahir' => 'required|date',
-            'gender' => 'required',
-            'alamat' => 'required',
-            'ktp' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
-            'password' => 'nullable|min:6',
+            'gender' => 'required|in:Laki-laki,Perempuan',
+            'alamat' => 'required|string|max:255',
+            'ktp' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+            'password' => 'nullable|min:8',
         ];
     }
 }
