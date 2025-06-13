@@ -24,7 +24,7 @@ class UpdateUserProfileRequest extends FormRequest
             'tanggal_lahir' => 'required|date',
             'gender' => 'required|in:Laki-laki,Perempuan',
             'alamat' => 'required|string|max:255',
-            'ktp' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+            'ktp' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'password' => 'nullable|min:8',
         ];
     }
