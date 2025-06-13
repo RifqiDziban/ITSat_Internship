@@ -116,6 +116,7 @@
         
         .col-task {
             width: 42%;
+            white-space: pre-line; /* Menambahkan ini untuk mempertahankan format baris baru */
         }
         
         .col-status {

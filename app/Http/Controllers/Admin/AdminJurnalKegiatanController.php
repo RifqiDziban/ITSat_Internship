@@ -83,7 +83,7 @@ class AdminJurnalKegiatanController extends Controller
             'profile' => $user->profile
         ]);
 
-        return $pdf->download('rekap-jurnal-' . $user->name . '.pdf');
+        return $pdf->download('rekap-log-kegiatan-' . $user->name . '.pdf');
     }
 
     public function showDetail($id)
