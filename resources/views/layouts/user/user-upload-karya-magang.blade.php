@@ -35,7 +35,7 @@
             <div class="space-y-2">
                 <label for="judul" class="block text-base font-medium text-gray-700">Judul Laporan</label>
                     <input type="text" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm py-3 px-4 text-base @error('judul') @enderror"
-                    id="judul" name="judul" value="{{ old('judul') }}" required>
+                    id="judul" name="judul" maxlength="255" value="{{ old('judul') }}" required>
                 @error('judul')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -44,7 +44,7 @@
             <div class="space-y-2">
                 <label for="deskripsi" class="block text-base font-medium text-gray-700">Deskripsi</label>
                     <textarea class="mt-1 block w-full rounded-md border-gray-300 shadow-sm py-3 px-4 text-base @error('deskripsi') @enderror"
-                    id="deskripsi" name="deskripsi" rows="4">{{ old('deskripsi') }}</textarea>
+                    id="deskripsi" name="deskripsi" rows="4" maxlength="255">{{ old('deskripsi') }}</textarea>
                 @error('deskripsi')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -183,7 +183,7 @@ $(document).ready(function() {
         if (file && file.size > MAX_FILE_SIZE) {
             Swal.fire({
                 icon: 'error',
-                title: 'Oops...', 
+                title: 'Oops...',
                 text: 'Ukuran file terlalu besar! Maksimal 15 MB.',
                 confirmButtonText: 'Oke'
             });
@@ -197,7 +197,7 @@ $(document).ready(function() {
             if (!ALLOWED_EXTENSIONS.includes(fileExtension)) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Oops...', 
+                    title: 'Oops...',
                     text: 'Ekstensi file tidak diizinkan! Hanya PDF, ZIP, RAR, JPG, JPEG yang diizinkan.',
                     confirmButtonText: 'Oke'
                 });
