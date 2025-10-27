@@ -30,7 +30,7 @@
                     @foreach ($jobdesks as $job)
                         <div class="flex items-center">
                             <input type="checkbox" id="jobdesk_{{ $loop->index }}" name="jobdesk[]" value="{{ $job }}"
-                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded jobdesk-checkbox"
+                                class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded jobdesk-checkbox"
                                 {{ in_array($job, old('jobdesk', $selectedJobdesks)) ? 'checked' : '' }}>
                             <label for="jobdesk_{{ $loop->index }}" class="ml-2 block text-sm text-gray-700">
                                 {{ $job }}
@@ -67,7 +67,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
+  <script>
         $(document).ready(function () {
             // Add event listener to checkboxes
             $('.jobdesk-checkbox').change(function() {
@@ -137,7 +137,7 @@
                     $('#tanggal_akhir').after('<span class="text-red-500 text-sm">Tanggal selesai harus diisi</span>');
                 }
 
-                // Check if end date is before start date
+                // Check if end date is before start date or same date
                 if (tanggalMulai && tanggalAkhir) {
                     const startDate = new Date(tanggalMulai);
                     const endDate = new Date(tanggalAkhir);
@@ -150,6 +150,18 @@
                         Swal.fire({
                             title: 'Perhatian!',
                             text: 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+                            icon: 'warning',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'Oke'
+                        });
+                    } else if (endDate.getTime() === startDate.getTime()) {
+                        isValid = false;
+                        $('#tanggal_akhir').addClass('border-red-500');
+                        $('#tanggal_akhir').after('<span class="text-red-500 text-sm">Tanggal selesai tidak boleh sama dengan tanggal mulai</span>');
+
+                        Swal.fire({
+                            title: 'Perhatian!',
+                            text: 'Tanggal selesai tidak boleh sama dengan tanggal mulai.',
                             icon: 'warning',
                             confirmButtonColor: '#2563eb',
                             confirmButtonText: 'Oke'

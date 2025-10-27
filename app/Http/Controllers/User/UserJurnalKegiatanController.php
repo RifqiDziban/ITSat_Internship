@@ -46,7 +46,7 @@ class UserJurnalKegiatanController extends Controller
                 ->where('pekan_ke', $i + 1)
                 ->first();
 
-            // Periksa apakah tanggal saat ini berada dalam rentang minggu ini
+            // Periksa apakah tanggal apakah di rentang minggu ini/ masuk minggunya
             $isCurrentWeek = $currentDate->between($startOfWeek, $endOfWeek);
             $isPastWeek = $currentDate->gt($endOfWeek);
 
